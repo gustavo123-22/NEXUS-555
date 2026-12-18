@@ -22,25 +22,6 @@ jobs:
           persist-credentials: false
       - name: Restore build script execute permissions
         run: chmod +x tools/ci/build.sh tools/ci/checks.sh tools/build-standalone.sh tools/build-ffmpeg-x360.sh tools/build-mbedtls-x360.sh tools/build-xbox.sh
-      - name: Keep known Arabic translation failure visible
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          p = Path('tools/ci/checks.sh')
-          old = '    "client/build/$test"'
-          new = '''    if [[ "$test" == arabic-text-test ]]; then
-              if ! "client/build/$test" > /tmp/nexus-arabic-check.log 2>&1; then
-                  cat /tmp/nexus-arabic-check.log
-                  grep -Fxq 'FAIL every current key explicitly translated, no English fallback masking omissions' /tmp/nexus-arabic-check.log || exit 1
-                  echo '::warning::Arabic translation completeness test failed; this is an experimental build.'
-              fi
-          else
-              "client/build/$test"
-          fi'''
-          s = p.read_text()
-          assert s.count(old) == 1
-          p.write_text(s.replace(old, new))
-          PY
       - name: Build PC checks and Xbox 360 XEX files
         run: tools/ci/build.sh
       - name: Package and verify NEXUS build
