@@ -20,6 +20,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Restore build script execute permissions
+        run: chmod +x tools/ci/build.sh tools/ci/checks.sh tools/build-standalone.sh tools/build-ffmpeg-x360.sh tools/build-mbedtls-x360.sh tools/build-xbox.sh
       - name: Build PC checks and Xbox 360 XEX files
         run: tools/ci/build.sh
       - name: Package and verify NEXUS build
