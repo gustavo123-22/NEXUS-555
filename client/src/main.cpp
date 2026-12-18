@@ -41,6 +41,7 @@
 #include "player_extras.hpp"
 #include "downloads.hpp"
 #include "disk_cache.hpp"
+#include "cache_storage.hpp"
 #include "prefetch.hpp"
 #include "sponsorblock_worker.hpp"
 #include "player_text.hpp"
@@ -3491,6 +3492,10 @@ int run(int argc, char** argv) {
   bool canWrite=startup::writable();
   boot_event(canWrite?"end":"error","storage.writable","ok=%d errno=%d",canWrite,canWrite?0:errno);
   if(!canWrite)return startup::fail(K::StartupFolder,assets,K::StartupStorage);
+  std::string cacheDirectory = cache_storage::selectDirectory(assets);
+  const bool cacheOnHdd = cacheDirectory == cache_storage::preferredDirectory();
+  boot_event("end","cache.storage","selected=%s",cacheOnHdd ? "hdd" : "title volume");
+  LOG("cache: armazenamento %s", cacheOnHdd ? "hdd:/Cache/NEXUS-555/" : "pasta do app (game: no Xbox)");
   boot_event("begin","fonts.preflight","four bundled TTF headers");
   auto missingFonts=startup::missingFonts(assets);
   boot_event(missingFonts.empty()?"end":"error","fonts.preflight","missing=%s",missingFonts.empty()?"none":missingFonts.c_str());
@@ -3575,15 +3580,16 @@ int run(int argc, char** argv) {
   gfx::DecodePool videoPool(g);
   boot_event("end","video.memory","mapped_capable=%d; allocation failure uses staging",videoPool.enabled);
   boot_event("begin","audio.init","PCM and controller workers");
-  Downloads downloads; downloads.dir = assets; downloads.cacheBase = assets + "yt-base"; downloads.load(); downloads.start();
-  // Cache em disco (Configurações → Caché): 200 MB de miniaturas decodificadas + 480 MB de pedaços de vídeo/áudio.
+  // Cache descartável: usa o HDD se houver 712 MiB livres e escrita verificada; caso contrário, permanece ao lado do app.
   constexpr long long thumbsCacheBytes = 200LL << 20, mediaCacheBytes = 480LL << 20;
-  diskcache::thumbs.open(assets, "thumbs", thumbsCacheBytes); diskcache::media.open(assets, "media", mediaCacheBytes);
+  diskcache::thumbs.open(cacheDirectory, "thumbs", thumbsCacheBytes); diskcache::media.open(cacheDirectory, "media", mediaCacheBytes);
   LOG("cache: miniaturas %s %lld MB, video %s %lld MB", diskcache::thumbs.ready() ? "ok" : "falhou", diskcache::thumbs.used() >> 20,
       diskcache::media.ready() ? "ok" : "falhou", diskcache::media.used() >> 20);
-  Prefetch prefetch; prefetch.cacheBase = assets + "yt-base"; prefetch.start();
+  const std::string ytCacheBase = cacheDirectory + "yt-base";
+  Downloads downloads; downloads.dir = assets; downloads.cacheBase = ytCacheBase; downloads.load(); downloads.start();
+  Prefetch prefetch; prefetch.cacheBase = ytCacheBase; prefetch.start();
   unsigned downloadsSeen = 0;
-  music::Player pl; pl.cacheBase = assets + "yt-base"; pl.init(); if(!pl.mu || !pl.cv || !pl.nmu || !pl.audio)return startup::fail(K::StartupSDL,SDL_GetError()); pl.setAudioMode(settings.surround); pl.upmix.tune(settings.surroundLevel, settings.spkCenter, settings.spkRear, settings.spkSub); pl.setVolumePercent(settings.volume); pl.videoMetrics = g.videoMetrics; pl.directSpeaker.init(assets);
+  music::Player pl; pl.cacheBase = ytCacheBase; pl.init(); if(!pl.mu || !pl.cv || !pl.nmu || !pl.audio)return startup::fail(K::StartupSDL,SDL_GetError()); pl.setAudioMode(settings.surround); pl.upmix.tune(settings.surroundLevel, settings.spkCenter, settings.spkRear, settings.spkSub); pl.setVolumePercent(settings.volume); pl.videoMetrics = g.videoMetrics; pl.directSpeaker.init(assets);
   pl.videoBuffers = videoPool.enabled ? &videoPool : nullptr;
   pl.h264FullFilter=settings.h264FullFilter;
   if (FILE* f = std::fopen((assets + "decode-config.txt").c_str(),"r")) {
@@ -3670,7 +3676,7 @@ int run(int argc, char** argv) {
     j.native = !offset && (shelf.kind == "search" || (shelf.kind == "home" && !account.signedIn()));
     worker.add(j, front);
   };
-  auto homeCachePath = [&]() { return assets + "cache-home.txt"; };
+  auto homeCachePath = [&]() { return cacheDirectory + "cache-home.txt"; };
   auto saveHomeCache = [&](const Feed& feed) {
     std::string tmp = homeCachePath() + ".tmp";
     std::FILE* f = std::fopen(tmp.c_str(), "wb"); if (!f) return;
@@ -3963,7 +3969,6 @@ int run(int argc, char** argv) {
 #ifdef __XSDK__
   if (SDL_Thread* t = SDL_CreateThread(auroraArtMain, "aurora-art", new std::string(assets))) SDL_DetachThread(t);
 #endif
-  notices::UsbNotice usbNotice; usbNotice.sound = &uiSound; usbNotice.begin();  // aberto de um pendrive: pedir para copiar ao HD
   notices::CacheNotice cacheNotice; cacheNotice.sound = &uiSound;              // cache acima de 90%: oferecer esvaziar
   bool thanksNotesSaved = false;
   if ((settings.existed && settings.seenBuild < unsigned(updates::buildId)) || std::getenv("XT_THANKS")) {
@@ -4730,10 +4735,9 @@ int run(int argc, char** argv) {
       updates::Thanks::save(assets, updateUI.status.app); thanksNotesSaved = true;  // a janela de "obrigado" mostra depois do reinício
     }
     {
-      // Ordem na Home livre: aviso do USB, depois o "obrigado" da atualização, depois o do cache cheio.
+      // Ordem na Home livre: "obrigado" da atualização e, depois, o aviso de cache cheio.
       const bool homeFree = introMode != 1 && screen == HOME && !updateUI.open && !loginPanel && !logoutPanel && !accountsPanel;
-      if (usbNotice.pending && homeFree) usbNotice.show();
-      if (homeFree && !recap.open && !recap.prompt && !recapPromptAt && !usbNotice.pending && !usbNotice.open && !thanksUI.pending && !thanksUI.open && !progressUI.welcomePending && !progressUI.welcomeOpen && !progressUI.open) {
+      if (homeFree && !recap.open && !recap.prompt && !recapPromptAt && !thanksUI.pending && !thanksUI.open && !progressUI.welcomePending && !progressUI.welcomeOpen && !progressUI.open) {
         recapPromptAt = 1;  // uma vez por sessão: do 1 de dezembro ao 15 de janeiro, se houver dados e ainda não viu
         const prog::Date d = prog::today(); const int y = recapYear();
         if (y && (d.m == 12 || (d.m == 1 && d.d <= 15)) && !recapSeen(y)) {
@@ -4741,10 +4745,10 @@ int run(int argc, char** argv) {
           if (data.total >= 600 || std::getenv("XT_RECAP")) { recap.prompt = true; recapPromptAt = now; }
         }
       }
-      if (thanksUI.pending && introMode != 1 && screen == HOME && !updateUI.open && !usbNotice.pending && !usbNotice.open) thanksUI.show();
-      if (progressUI.welcomePending && homeFree && !recap.prompt && !recap.open && !usbNotice.pending && !usbNotice.open && !thanksUI.pending && !thanksUI.open) progressUI.showWelcome();
-      if (homeFree && !saverOn && !recap.prompt && !recap.open && !usbNotice.pending && !usbNotice.open && !thanksUI.pending && !thanksUI.open && !cacheNotice.open && progressUI.chestDue()) progressUI.showChest();
-      if (homeFree && !usbNotice.pending && !usbNotice.open && !thanksUI.pending && !thanksUI.open && !progressUI.welcomePending && !progressUI.welcomeOpen && cacheNotice.due(now))
+      if (thanksUI.pending && introMode != 1 && screen == HOME && !updateUI.open) thanksUI.show();
+      if (progressUI.welcomePending && homeFree && !recap.prompt && !recap.open && !thanksUI.pending && !thanksUI.open) progressUI.showWelcome();
+      if (homeFree && !saverOn && !recap.prompt && !recap.open && !thanksUI.pending && !thanksUI.open && !cacheNotice.open && progressUI.chestDue()) progressUI.showChest();
+      if (homeFree && !thanksUI.pending && !thanksUI.open && !progressUI.welcomePending && !progressUI.welcomeOpen && cacheNotice.due(now))
         cacheNotice.check(diskcache::thumbs.used() + diskcache::media.used(), thumbsCacheBytes + mediaCacheBytes);
       if (cacheNotice.clearRequested) {
         cacheNotice.clearRequested = false;
@@ -4773,7 +4777,7 @@ int run(int argc, char** argv) {
       if (progress.active && progress.accent == prog::ACCENT_RAINBOW && !ui::fxOff()) { const float h = float(std::fmod(now / 1000.0 * 0.04, 1.0)); ui::A1 = hsv(h, .85f, 1); ui::A2 = hsv(h + .12f, .7f, 1); }
       barSkin = progress.active ? progress.bar : 0;
       if (progressUI.loginRequested) { progressUI.loginRequested = false; progressUI.open = false; screen = SETTINGS; beginLogin(); }
-      progressUI.pump(screen != PLAYER && introMode != 1 && !usbNotice.open && !thanksUI.open && !progressUI.welcomeOpen && !progressUI.chestOpen, progressUI.chipVisible());
+      progressUI.pump(screen != PLAYER && introMode != 1 && !thanksUI.open && !progressUI.welcomeOpen && !progressUI.chestOpen, progressUI.chipVisible());
       progressUI.sync();
       progress.tick(now);
     }
@@ -5461,7 +5465,6 @@ int run(int argc, char** argv) {
       if (in.hit(Input::A)) { recap.prompt = false; markRecapSeen(recapYear()); openRecap(now); uiSound.play(uisound::SELECT); }
       else if (in.hit(Input::B) || in.hit(Input::BACK)) { recap.prompt = false; markRecapSeen(recapYear()); uiSound.play(uisound::BACK); }
       for (int b = 0; b < Input::N; ++b) in.fired[b] = false;
-    } else if (usbNotice.input(in)) {
     } else if (progressUI.welcomeInput(in)) {
     } else if (progressUI.chestInput(in)) {
     } else if (cacheNotice.input(in)) {
@@ -9649,12 +9652,12 @@ int run(int argc, char** argv) {
     thanksUI.draw(g,settings.lang);  // por cima de tudo menos da intro
     {
       const bool guideSpot = (screen == HOME || screen == SETTINGS || screen == SEARCH || screen == NAV) && introMode != 1 && !progressUI.welcomeOpen && !progressUI.open &&
-                             !usbNotice.open && !thanksUI.open && !cacheNotice.open && !updateUI.showing() && !quitPanel && !phonePanel && !loginPanel && !logoutPanel && !accountsPanel;
+                             !thanksUI.open && !cacheNotice.open && !updateUI.showing() && !quitPanel && !phonePanel && !loginPanel && !logoutPanel && !accountsPanel;
       progressUI.drawGuide(g, settings.lang, guideSpot);
       progressUI.drawLevelBanner(g, settings.lang, t);
       progressUI.drawToast(g, settings.lang, t);
     }
-    usbNotice.draw(g,settings.lang); cacheNotice.draw(g,settings.lang);
+    cacheNotice.draw(g,settings.lang);
     progressUI.drawWelcome(g, settings.lang, t);
     progressUI.drawGuestToast(g, settings.lang, t);
     progressUI.drawChest(g, settings.lang, t);

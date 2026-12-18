@@ -123,6 +123,9 @@ add_executable(arabic-text-test EXCLUDE_FROM_ALL ../bench/arabic/test.cpp)
 target_include_directories(arabic-text-test PRIVATE src)
 target_link_libraries(arabic-text-test PRIVATE tube360-text)
 
+add_executable(cache-storage-test EXCLUDE_FROM_ALL ../tests/ci/cache-storage-test.cpp)
+target_include_directories(cache-storage-test PRIVATE src)
+
 add_executable(search-test EXCLUDE_FROM_ALL ../bench/search/test.cpp)
 target_include_directories(search-test PRIVATE src third_party)
 target_link_libraries(search-test PRIVATE tube360-yt)
