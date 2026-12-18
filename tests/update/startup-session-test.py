@@ -22,7 +22,7 @@ native=replace_once(native,'uint64_t tube360_boot_test_time_base(void){return UI
     'static uint64_t ticks=UINT64_C(49875000)*100;\nuint64_t tube360_boot_test_time_base(void){return ticks;}')
 native+='''
 void review_prepare_image(void) {
- strcpy(image,"\\\\Device\\\\Mass0\\\\Apps\\\\Tube360\\\\tube360.xex");
+ strcpy(image,"\\\\Device\\\\Mass0\\\\Apps\\\\Tube360\\\\Nexus.xex");
  strcpy(expected,"\\\\Device\\\\Mass0\\\\Apps\\\\Tube360\\\\session.txt");
 }
 void review_system_exit(void) {

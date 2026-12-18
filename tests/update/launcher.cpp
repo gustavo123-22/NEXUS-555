@@ -37,12 +37,12 @@ int main(int argc,char** argv) {
     if(argc!=2)return 2;
     string base=string(argv[1])+"/",key=read(base+"public.txt"),error;
     auto bytes=read(base+"app.json"),sig=read(base+"app.json.sig"),payload=read(base+"download.xex",64*1024*1024);
-    auto scenario=[&](const char* name){string dir=base+name+"/";check(::mkdir(dir.c_str(),0700)==0,"isolated scenario directory");check(write(dir+"tube360.xex","XEX2old-good"),"installed known good executable");return dir;};
+    auto scenario=[&](const char* name){string dir=base+name+"/";check(::mkdir(dir.c_str(),0700)==0,"isolated scenario directory");check(write(dir+"Nexus.xex","XEX2old-good"),"installed known good executable");return dir;};
     auto dir=scenario("launcher-initial");
     write(dir+"default.log","app log sentinel");
     {
         Host host(dir);
-        check(launchApp(dir,key,host)==1 && host.paths==std::vector<string>{dir+"tube360.xex"},"first boot needs no journal and returns after one failed launch");
+        check(launchApp(dir,key,host)==1 && host.paths==std::vector<string>{dir+"Nexus.xex"},"first boot needs no journal and returns after one failed launch");
         check(host.saw("journal ausente") && host.saw("errno="+std::to_string(ENOEXEC)),"first boot and exact launch error logged over network sink");
         check(!host.saw("hash inicio"),"first boot never hashes a 10 MB app");
         check(read(dir+"default.log")=="app log sentinel","launcher never writes app log");
@@ -50,7 +50,7 @@ int main(int argc,char** argv) {
     auto before=read(dir+"launcher.log");
     {Host host(dir);launchApp(dir,key,host);}
     check(read(dir+"launcher.log").size()>before.size() && read(dir+"launcher.log").find(before)==0,"launcher log survives a second boot");
-    dir=scenario("launcher-missing");std::remove((dir+"tube360.xex").c_str());
+    dir=scenario("launcher-missing");std::remove((dir+"Nexus.xex").c_str());
     {Host host(dir);check(launchApp(dir,key,host)==1 && host.closed && host.paths.empty() && host.saw("missing_app") && host.failures==1,"missing app shows failure without launch");}
     dir=scenario("launcher-fonts");
     {Host host(dir);host.missing="inter-400.ttf, inter-600.ttf";check(launchApp(dir,key,host)==1 && host.paths.empty() && host.failures==1 && host.closed,"missing fonts show error before handoff");}
@@ -64,14 +64,14 @@ int main(int argc,char** argv) {
     AppUpdate staged(dir,key);check(write(staged.pending(),payload) && staged.stage(bytes,sig,error),"signed 10 MiB candidate staged");
     {
         Host host(dir);launchApp(dir,key,host);
-        check(host.paths==std::vector<string>{dir+"tube360.xex",dir+"tube360.xex"},"failed new launch restores backup and attempts it once");
-        check(read(dir+"tube360.xex")=="XEX2old-good" && read(dir+"tube360.failed.xex",64*1024*1024)==payload,"launch failure preserves both original and failed candidate");
+        check(host.paths==std::vector<string>{dir+"Nexus.xex",dir+"Nexus.xex"},"failed new launch restores backup and attempts it once");
+        check(read(dir+"Nexus.xex")=="XEX2old-good" && read(dir+"tube360.failed.xex",64*1024*1024)==payload,"launch failure preserves both original and failed candidate");
         check(host.saw("rollback fim") && host.count("hash inicio")==2,"candidate and renamed app verified exactly once each");
         check(host.count("hash bytes=")>=20,"large hash progress reaches persistent and network logs");
         std::cout<<"10 MiB prepare + failed launch + rollback: "<<read(dir+"launcher.log").size()<<" log bytes\n";
     }
     dir=scenario("launcher-path");
     check(::chdir(dir.c_str())==0,"console-like working directory");
-    {Host host("");launchApp("",key,host);check(host.paths==std::vector<string>{"game:\\tube360.xex"},"console launch uses explicit game drive");}
+    {Host host("");launchApp("",key,host);check(host.paths==std::vector<string>{"game:\\Nexus.xex"},"console launch uses explicit game drive");}
     std::cout<<checks<<" launcher checks passed\n";
 }

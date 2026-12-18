@@ -85,7 +85,7 @@ static void* worker_checkpoint(void* unused) {
 int main(int argc,char** argv) {
     assert(argc==3);
     const char* mode=argv[2];
-    snprintf(image,sizeof(image),"%stube360.xex",argv[1]);
+    snprintf(image,sizeof(image),"%sNexus.xex",argv[1]);
     snprintf(expected,sizeof(expected),"%ssession.txt",argv[1]);
     boot_open("","app");boot_session_version(33,"0.3.3");
     xsdk_on_terminate(boot_session_terminated);

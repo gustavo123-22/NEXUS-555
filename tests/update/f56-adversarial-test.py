@@ -72,7 +72,7 @@ NTSTATUS NtFlushBuffersFile(HANDLE h,IO_STATUS_BLOCK* io){assert(in_callback && 
 NTSTATUS NtClose(HANDLE h){assert(in_callback && h==77);assert(!close(raw));raw=-1;return 0;}
 int main(int argc,char** argv) {
     assert(argc==3);
-    snprintf(image,sizeof(image),"%stube360.xex",argv[1]);
+    snprintf(image,sizeof(image),"%sNexus.xex",argv[1]);
     snprintf(expected,sizeof(expected),"%ssession.txt",argv[1]);
     boot_open("","app");boot_session_version(33,"0.3.3");
     // Same registration as main.cpp; exercise xsdk's real dispatch/unregister too.
@@ -167,7 +167,7 @@ void xsdk_log_close(void){assert(!registration);++closes;}
 NTSTATUS xsdk_thread_sleep(uint32_t ms){(void)ms;assert(0);return 0;}
 void XamLoaderLaunchTitle(const char* path,uint32_t flags) {
     assert(!registration && !callbacks && closes==4 && !flags);
-    assert(!strcmp(path,"game:\\tube360.xex"));longjmp(finished,1);
+    assert(!strcmp(path,"game:\\Nexus.xex"));longjmp(finished,1);
 }
 void XamLoaderTerminateTitle(void) {
     // Model the kernel notification; xsdk's registration and removal code is real.
@@ -181,7 +181,7 @@ int main(int argc,char** argv) {
     if(!setjmp(finished)) {
         xsdk_on_terminate(callback);
         if(!strcmp(mode,"system") || !strcmp(mode,"direct-xam"))XamLoaderTerminateTitle();
-        if(!strcmp(mode,"launch"))xsdk_exit_launching("game:\\tube360.xex");
+        if(!strcmp(mode,"launch"))xsdk_exit_launching("game:\\Nexus.xex");
         if(!strcmp(mode,"abort"))reviewed_sdk_kill(1,6);
         reviewed_newlib_exit(0);
     }
@@ -238,7 +238,7 @@ class Adversarial(unittest.TestCase):
 
     def terminate(self, mode, root='\\Device\\Mass0\\Apps with spaces\\Tube360\\'):
         folder = Path(tempfile.mkdtemp(dir=self.base, prefix=mode + '-'))
-        (folder / 'tube360.xex').write_bytes(b'XEX2fixture')
+        (folder / 'Nexus.xex').write_bytes(b'XEX2fixture')
         subprocess.run([str(self.native), root, mode], cwd=folder, check=True)
         marker = (folder / 'session.txt').read_text()
         result = self.query(op='launch', dir=str(folder) + '/')

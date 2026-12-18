@@ -99,7 +99,7 @@ NTSTATUS xsdk_thread_sleep(uint32_t ms){slept=ms;return 0;}
 void XamLoaderTerminateTitle(){assert(!gpu && !present && !text && slept==20000);mark("terminated.txt","deadline 20000");std::_Exit(124);}
 int xsdk_launch(const char* path,const void*,size_t){
     assert(!gpu && !present && !text && deadline);
-    assert(!std::strcmp(path,"game:\\tube360.xex"));
+    assert(!std::strcmp(path,"game:\\Nexus.xex"));
     mark("launched.txt",path);
     if(mode("hang"))deadline(deadlineData);
     errno=ENOEXEC;return -1;
@@ -129,7 +129,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
         folder = base / str(index)
         folder.mkdir()
         (folder / 'settings.txt').write_text('lang=' + lang + '\n')
-        (folder / 'tube360.xex').write_bytes(b'XEX2simulated')
+        (folder / 'Nexus.xex').write_bytes(b'XEX2simulated')
         for weight in ('300','400','600','700'):
             (folder / f'inter-{weight}.ttf').write_bytes(b'\0\1\0\0')
         (folder / 'default.log').write_text('app sentinel')
@@ -141,7 +141,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
         assert (folder/'startup.log').exists(), 'failure remains visible and persists until B'
         assert (folder / 'default.log').read_text() == 'app sentinel'
         if not fail or fail == 'hang':
-            assert (folder / 'launched.txt').read_text().strip() == r'game:\tube360.xex'
+            assert (folder / 'launched.txt').read_text().strip() == r'game:\Nexus.xex'
         else:
             assert not (folder / 'launched.txt').exists(), fail
         if label:
@@ -156,7 +156,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
     report_modes = ('receipt','dns-hang','slow','offline','garbage','huge-code','control-code','opt-out','settings-opt-out')
     for mode in report_modes:
         folder=base/('report-'+mode);folder.mkdir()
-        (folder/'tube360.xex').write_bytes(b'XEX2simulated')
+        (folder/'Nexus.xex').write_bytes(b'XEX2simulated')
         (folder/'session.txt').write_text('open\n')
         (folder/'boot-app.log').write_text('boot app error gpu.fence status=dead\n')
         if mode=='opt-out':(folder/'no-error-reports.txt').touch()

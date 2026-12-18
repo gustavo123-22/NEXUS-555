@@ -29,14 +29,16 @@ assert set(files) == set(manifest['files']) | {'manifest.json'}
 for name, expected in manifest['files'].items():
     assert hashlib.sha256(files[name]).hexdigest() == expected, name
     assert not name.endswith(('.pem', '.key')) and 'private/' not in name
-assert files['default.xex'].startswith(b'XEX2') and files['tube360.xex'].startswith(b'XEX2')
-assert files['default.xex'] != files['tube360.xex']
-assert files['tube360.xex'] == (a.zip.parent / 'tube360.xex').read_bytes()
-assert manifest['packaged_xex_sha256'] == hashlib.sha256(files['tube360.xex']).hexdigest()
+assert 'tube360.xex' not in files and 'Nexus.xex' in files
+assert files['default.xex'].startswith(b'XEX2') and files['Nexus.xex'].startswith(b'XEX2')
+assert b'Nexus.xex' in files['default.xex'], 'default.xex must launch Nexus.xex'
+assert files['default.xex'] != files['Nexus.xex']
+assert files['Nexus.xex'] == (a.zip.parent / 'Nexus.xex').read_bytes()
+assert manifest['packaged_xex_sha256'] == hashlib.sha256(files['Nexus.xex']).hexdigest()
 assert manifest['packaged_launcher_sha256'] == hashlib.sha256(files['default.xex']).hexdigest()
 assert ('TEST-ONLY.txt' in files) == a.test
-assert (b'TUBE360-DISPOSABLE-UPDATE-TEST' in files['tube360.xex']) == a.test
-for name in ('default.xex', 'tube360.xex'):
+assert (b'TUBE360-DISPOSABLE-UPDATE-TEST' in files['Nexus.xex']) == a.test
+for name in ('default.xex', 'Nexus.xex'):
     for marker in (b'f40-playback.txt', b'f33-playback.txt', b'F40 APP', b'mudo.txt', b'bancada: mudo'):
         assert marker not in files[name], f'{name}: benchmark/mute marker {marker.decode()!r}'
 if not a.test:
@@ -44,8 +46,8 @@ if not a.test:
     keys = (root / 'client/src/update/public_key.hpp').read_bytes()
     production_key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"', keys)[1]
     app_key = re.search(rb'appKeyHex = "([0-9a-f]{64})"', keys)[1]
-    assert production_key in files['tube360.xex'], 'tube360.xex: missing rules public key'
-    for name in ('default.xex', 'tube360.xex'):
+    assert production_key in files['Nexus.xex'], 'Nexus.xex: missing rules public key'
+    for name in ('default.xex', 'Nexus.xex'):
         assert app_key in files[name], f'{name}: missing app public key'
 for weight in (300, 400, 600, 700):
     assert f'inter-{weight}.ttf' in files
@@ -59,4 +61,4 @@ with tempfile.TemporaryDirectory(prefix='tube360-archive-proof-') as temporary:
     top = next(Path(temporary).iterdir())
     extracted = {str(f.relative_to(top)): f.read_bytes() for f in top.rglob('*') if f.is_file()}
     assert files == extracted, 'ZIP and 7z must have identical file contents'
-print('PASS package:', a.zip, len(files), 'members; ZIP = 7z; launcher/app distinct; all file hashes and detached payload match')
+print('PASS package:', a.zip, len(files), 'members; ZIP = 7z; default.xex + Nexus.xex distinct; hashes and detached payload match')

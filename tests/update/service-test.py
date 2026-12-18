@@ -84,7 +84,7 @@ def main():
                 target = Path(run_folder) / (scenario + '-' + mode)
                 target.mkdir()
                 if mode != 'legacy':
-                    (target / 'tube360.xex').write_bytes(b'XEX2original')
+                    (target / 'Nexus.xex').write_bytes(b'XEX2original')
                 if mode == 'auto':
                     (target / 'update-auto.txt').write_text('on\n')
                 if mode == 'corrupt':

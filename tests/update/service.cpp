@@ -19,7 +19,7 @@ int main(int argc,char** argv) {
         if(mode=="auto") {
             check(wait([&]{return status.state==State::READY;}),"test file alone downloads and stages without controller input");
             check(read(dir+"update.log").find("TEST auto-download requested build=")!=string::npos,"file trigger logged");
-            check(read(dir+"tube360.xex")=="XEX2original","automatic download preserves running app");
+            check(read(dir+"Nexus.xex")=="XEX2original","automatic download preserves running app");
             return 0;
         }
         if(mode=="reject") {check(wait(idle),"untrusted manifest not offered");return 0;}
@@ -39,12 +39,12 @@ int main(int argc,char** argv) {
             check(wait([&]{return status.state==State::ERROR;}),"bad transfer/state refused");
             if(mode=="legacy")check(status.error=="setup","legacy installation gets migration hint");
             if(mode=="corrupt")check(status.error=="state","corrupt journal blocks staging");
-            check(read(dir+"tube360.xex")=="XEX2original" || mode=="legacy","installed app untouched");
+            check(read(dir+"Nexus.xex")=="XEX2original" || mode=="legacy","installed app untouched");
             check(!exists(dir+"tube360.next.xex") && !exists(dir+"tube360.next.xex.part"),"bad payload not staged");
             return 0;
         }
         check(wait([&]{return status.state==State::READY;}),"real Range HTTP, SHA256 and signature stage candidate");
-        check(read(dir+"tube360.xex")=="XEX2original","staging never replaces running app");
+        check(read(dir+"Nexus.xex")=="XEX2original","staging never replaces running app");
         service.requestCheck();
         SDL_Delay(250);rev=service.poll(status,rev);
         check(status.state==State::READY,"checking again keeps staged candidate ready");

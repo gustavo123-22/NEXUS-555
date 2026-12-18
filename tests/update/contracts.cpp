@@ -89,7 +89,7 @@ int main(int argc,char** argv) {
         "https://github.com.evil.example/revive360/tube360/releases/x", "https://github.com@evil.example/revive360/tube360/releases/x",
         "https://raw.githubusercontent.com/attacker/tube360/rules/x", "https://raw.githubusercontent.com:443/revive360/tube360/rules/x"})
         check(!updateUrl(url),"foreign owner, authority tricks, HTTP and API remain rejected");
-    auto scenario=[&](const string& name){string p=dir+name+"/";::mkdir(p.c_str(),0700);write(p+"tube360.xex","XEX2old-good");return p;};
+    auto scenario=[&](const string& name){string p=dir+name+"/";::mkdir(p.c_str(),0700);write(p+"Nexus.xex","XEX2old-good");return p;};
     auto p=scenario("boot");
     AppUpdate app(p,key);write(app.pending(),payload+"corrupt");
     check(!app.stage(appBytes,appSig,error) && error=="hash","hash mismatch cannot stage executable");
@@ -112,7 +112,7 @@ int main(int argc,char** argv) {
     p=scenario("tampered");AppUpdate tampered(p,key);write(tampered.pending(),payload);tampered.stage(appBytes,appSig,error);write(tampered.pending(),"XEX2tampered");
     check(tampered.prepare(error)==tampered.executable() && read(tampered.executable())=="XEX2old-good","pending rechecked at boot before replacing old app");
     p=scenario("bad-journal");write(p+"tube360.previous.xex","XEX2old-good");
-    write(p+"tube360.xex",payload);write(p+"tube360.next.xex",payload);
+    write(p+"Nexus.xex",payload);write(p+"tube360.next.xex",payload);
     write(p+"update-app-state.json","truncated journal");
     AppUpdate badJournal(p,key);
     check(badJournal.prepare(error)==p+"tube360.previous.xex" && read(p+"tube360.next.xex",64*1024*1024)==payload,"corrupt journal boots installed backup without promoting pending payload");

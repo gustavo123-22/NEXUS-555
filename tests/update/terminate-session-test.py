@@ -104,7 +104,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-f56-terminate-') as temporary:
     for index, (root, mode, clean) in enumerate(cases):
         folder = base / str(index)
         folder.mkdir()
-        (folder / 'tube360.xex').write_bytes(b'XEX2fixture')
+        (folder / 'Nexus.xex').write_bytes(b'XEX2fixture')
         original = 'open\napp_started=1\nversion=0.3.3 build=33\n'
         if mode.endswith('-empty'):
             original = 'open\n\napp_started=1\nversion=0.3.3 build=33\n'
