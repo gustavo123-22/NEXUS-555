@@ -77,7 +77,7 @@ int launchApp(const string& directory,const string& key,LauncherHost& host) {
     host.log("launch falhou; verificando rollback");
     if(app.failed(error))attempt(app.executable());
     host.log("fim erro="+(error.empty()?string("launch"):error)+"; saindo para Aurora/dashboard");
-    host.fail(i18n::Key::StartupLaunch,error.empty()?"tube360.xex (launch failed)":error,i18n::Key::StartupCopy);
+    host.fail(i18n::Key::StartupLaunch,error.empty()?"Nexus.xex (launch failed)":error,i18n::Key::StartupCopy);
     return 1;
 }
 }
