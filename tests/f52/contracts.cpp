@@ -41,6 +41,15 @@ static void settingsContract(const std::string& dir) {
   for (auto lang:{i18n::Lang::EN,i18n::Lang::PT,i18n::Lang::ES,i18n::Lang::AR})
     for (auto key:{K::SettingShowShorts,K::SettingShortsRow,K::SettingShortsHide,K::SettingErrorReports,K::SettingOn,K::SettingOff})
       require(*i18n::get(lang,key) && (lang!=i18n::Lang::AR || i18n::arabic(key)),"F52 strings translated in all four languages");
+  const std::array<std::array<const char*,3>,4> branded{{
+    {{"Exit Nexus?", "Welcome to Nexus Progress!", "Open Nexus every day to keep your streak"}},
+    {{"Sair do Nexus?", "Bem-vindo ao Progresso do Nexus!", "Abra o Nexus todo dia para manter a sequência"}},
+    {{"¿Salir de Nexus?", "¡Bienvenido al Progreso de Nexus!", "Abre Nexus cada día para mantener tu racha"}},
+    {{"الخروج من Nexus؟", "مرحبًا بك في تقدم Nexus!", "افتح Nexus كل يوم للحفاظ على سلسلتك"}}
+  }};
+  const std::array<i18n::Key,3> brandKeys{{K::QuitTitle,K::ProgWelcomeTitle,K::ProgWelcome2}};
+  for (int li=0;li<4;++li) for (int ki=0;ki<3;++ki)
+    require(std::string(i18n::get(static_cast<i18n::Lang>(li),brandKeys[ki]))==branded[li][ki],"Nexus name in exit/progress translations");
   std::cout<<"PASS settings: defaults, row/hide and on/off restart, migration, save failure, four languages\n";
 }
 static void parserContract() {
