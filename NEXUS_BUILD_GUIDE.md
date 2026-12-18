@@ -20,7 +20,7 @@ O conteúdo dos cartões continua vindo do feed/API que já existia na base. “
 
 Este é um pacote de **código-fonte**, não um XEX já compilado. O build de Xbox depende de toolchain externa: XSDK, GCC PowerPC do XSDK, vulkan4xenon e SDL-xenon. Essas dependências não são copiadas para este ZIP. O workflow de GitHub Actions abaixo usa a imagem de build fixada no repositório para tentar gerar os binários.
 
-O executável principal continua se chamando `tube360.xex` e o lançador `default.xex`, porque os scripts de build/instalação da base esperam esses nomes. O pacote de instalação será colocado na pasta `NEXUS/`.
+O compilador ainda gera internamente `client/build-x360/tube360.xex`, mas o empacotador distribui o app como `Nexus.xex`; o lançador continua se chamando `default.xex`. O pacote de instalação fica na pasta `NEXUS/`.
 
 **Atenção ao Title ID:** por compatibilidade com a base, este primeiro build ainda usa o Title ID `0x58545542` (58545542). Isso significa que o Aurora pode tratar NEXUS e a instalação Tube360 anterior como o mesmo título. Faça backup da pasta antiga e não conte com instalação lado a lado. Um Title ID próprio deve ser criado numa etapa separada, atualizando também os metadados, os assets e as rotinas de instalação.
 
@@ -43,8 +43,8 @@ O executável principal continua se chamando `tube360.xex` e o lançador `defaul
    Se o ZIP foi extraído para uma pasta com outro nome, ajuste apenas o caminho usado no `cp -a`.
 
 4. No GitHub, abra **Actions → NEXUS Xbox 360 test build → Run workflow**. O workflow compila o cliente para PC para executar os checks, prepara o build XSDK para Xbox 360, gera os XEX e cria os pacotes.
-5. Quando a execução terminar com sucesso, abra a execução e baixe o artefato **NEXUS-Xbox360-test** em *Artifacts*. Dentro dele estarão `tube360.xex`, `tube360.xex.sha256` e o ZIP de instalação `tube360-v0.4.0-nexus.1-xbox360.zip` (além do `.7z` e outros arquivos de verificação, se a etapa de empacotamento concluir).
-6. Extraia o ZIP de instalação no armazenamento do Xbox e abra **`NEXUS/default.xex`** pelo Aurora. Mantenha `default.xex`, `tube360.xex`, as fontes e os outros arquivos da pasta juntos. Faça backup antes de substituir uma instalação existente.
+5. Quando a execução terminar com sucesso, abra a execução e baixe o artefato **NEXUS-Xbox360-test** em *Artifacts*. Dentro dele estarão `Nexus.xex`, `Nexus.xex.sha256` e o ZIP de instalação `tube360-v0.4.0-nexus.2-xbox360.zip` (além do `.7z` e outros arquivos de verificação, se a etapa de empacotamento concluir).
+6. Extraia o ZIP de instalação no armazenamento do Xbox e abra **`NEXUS/default.xex`** pelo Aurora. Mantenha `default.xex`, `Nexus.xex`, as fontes e os outros arquivos da pasta juntos. Faça backup antes de substituir uma instalação existente.
 
 O workflow pode falhar se a imagem de build não estiver mais disponível, se uma dependência externa mudar ou se houver erro de compilação. Nesse caso, abra a etapa vermelha no GitHub Actions e copie o primeiro erro completo, incluindo o nome do arquivo e a linha. Não use um XEX antigo como se fosse o novo build.
 
@@ -58,7 +58,7 @@ export V4X_DIR="$HOME/src/vulkan4xenon"
 export SDL3_XENON_DIR="$HOME/src/SDL-xenon/build-xsdk"
 export XSDK_TOOLCHAIN="$HOME/xsdk-gcc"
 export APP_NAME=NEXUS
-export TUBE360_VERSION=0.4.0-nexus.1
+export TUBE360_VERSION=0.4.0-nexus.2
 export TUBE360_BUILD_ID=1
 JOBS=2 tools/build-xbox.sh
 python3 tools/package-xbox.py --version "$TUBE360_VERSION" --app-name NEXUS --output-dir out
