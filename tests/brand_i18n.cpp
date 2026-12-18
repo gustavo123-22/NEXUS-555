@@ -35,14 +35,16 @@ int main() {
       }
     }
   }
-  const std::array<std::array<const char*, 2>, 7> direct{{
+  const std::array<std::array<const char*, 2>, 9> direct{{
     {{"client/src/main.cpp", "gfx::text(g, ui::F_SMALL, \"NEXUS\", X, 200"}},
     {{"client/src/startup.hpp", "SDL_CreateWindow(\"Nexus\""}},
     {{"client/src/update/launcher_x360.cpp", "lang==i18n::Lang::AR ? \"Nexus\""}},
     {{"client/src/phone_search.hpp", "<title>Nexus</title>"}},
     {{"client/src/update/launcher.cpp", "tela inicio: Nexus – abrindo…"}},
     {{"site/src/i18n/en.json", "\"player_alt\": \"Nexus player showing football highlights\""}},
-    {{"site/src/i18n/pt-BR.json", "\"player_alt\": \"Player do Nexus com melhores momentos de futebol\""}}
+    {{"site/src/i18n/pt-BR.json", "\"player_alt\": \"Player do Nexus com melhores momentos de futebol\""}},
+    {{"site/src/i18n/en.json", "\"title\": \"Updates from upstream Tube360.\""}},
+    {{"site/src/i18n/pt-BR.json", "\"title\": \"Novidades do Tube360 original.\""}}
   }};
   for (const auto& check : direct) {
     std::ifstream file(check[0]);
