@@ -1571,7 +1571,7 @@ async def sleep_cancel_form(request: Request):
 
 @app.get("/")
 async def index():
-    brand = escape(clean(CONFIG.get("brand") or "Tube360"))
+    brand = escape(clean(CONFIG.get("brand") or "Nexus"))
     status = await account_status()
     state = status["state"]
     account_name = escape(status.get("name") or tr("Conta conectada", "Account connected"))
