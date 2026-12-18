@@ -134,11 +134,11 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
   X(StartupSDL, "Controller or audio initialization failed.", "Falha ao iniciar o controle ou áudio.", "Falló el inicio del mando o audio.") \
   X(StartupVideo, "Video or GPU initialization failed.", "Falha ao iniciar o vídeo ou GPU.", "Falló el inicio del vídeo o GPU.") \
   X(StartupFonts, "Missing or invalid fonts:", "Fontes ausentes ou inválidas:", "Fuentes ausentes o no válidas:") \
-  X(StartupCopy, "Extract the complete app folder again. Keep all eight fonts beside default.xex and tube360.xex.", "Extraia a pasta completa do app de novo. Mantenha as oito fontes junto de default.xex e tube360.xex.", "Extrae de nuevo la carpeta completa. Deja las ocho fuentes junto a default.xex y tube360.xex.") \
+  X(StartupCopy, "Extract the complete app folder again. Keep all eight fonts beside default.xex and Nexus.xex.", "Extraia a pasta completa do app de novo. Mantenha as oito fontes junto de default.xex e Nexus.xex.", "Extrae de nuevo la carpeta completa. Deja las ocho fuentes junto a default.xex y Nexus.xex.") \
   X(StartupRetry, "Restart the console and try again. If it persists, copy the complete app folder again.", "Reinicie o console e tente de novo. Se persistir, copie a pasta completa do app outra vez.", "Reinicia la consola y reintenta. Si persiste, copia de nuevo la carpeta completa de la app.") \
   X(StartupFolder, "App folder is not writable.", "Não é possível gravar na pasta do app.", "No se puede escribir en la carpeta de la app.") \
   X(StartupStorage, "Free storage space and check the app folder permissions.", "Libere espaço e confira as permissões da pasta do app.", "Libera espacio y revisa los permisos de la carpeta de la app.") \
-  X(StartupLaunch, "Could not open tube360.xex.", "Não foi possível abrir tube360.xex.", "No se pudo abrir tube360.xex.") \
+  X(StartupLaunch, "Could not open Nexus.xex.", "Não foi possível abrir Nexus.xex.", "No se pudo abrir Nexus.xex.") \
   X(StartupTimeout, "The app did not start within 20 seconds.", "O app não iniciou em 20 segundos.", "La app no inició en 20 segundos.") \
   X(StartupExit, "Exit", "Sair", "Salir") \
   X(SeekTarget, "Seek to ", "Ir para ", "Ir a ") \
@@ -362,7 +362,7 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
   X(Language, "Language", "Idioma", "Idioma") \
   X(English, "English", "English", "English") \
   X(KeyboardToggle, "Arabic / Latin", "Árabe / Latim", "Árabe / Latín") \
-  X(ArabicFontMissing, "Arabic fonts missing. Copy noto-sans-arabic-300/400/600/700.ttf beside default.xex and tube360.xex.", "Fontes árabes ausentes. Copie noto-sans-arabic-300/400/600/700.ttf junto de default.xex e tube360.xex.", "Faltan fuentes árabes. Copia noto-sans-arabic-300/400/600/700.ttf junto a default.xex y tube360.xex.") \
+  X(ArabicFontMissing, "Arabic fonts missing. Copy noto-sans-arabic-300/400/600/700.ttf beside default.xex and Nexus.xex.", "Fontes árabes ausentes. Copie noto-sans-arabic-300/400/600/700.ttf junto de default.xex e Nexus.xex.", "Faltan fuentes árabes. Copia noto-sans-arabic-300/400/600/700.ttf junto a default.xex y Nexus.xex.") \
   X(Arabic, "العربية", "العربية", "العربية") \
   X(Portuguese, "Português", "Português", "Português") \
   X(SignedOut, "Signed out", "Desconectado", "Sesión cerrada") \

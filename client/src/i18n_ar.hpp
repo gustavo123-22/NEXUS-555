@@ -24,7 +24,7 @@ inline const char* arabic(Key key) {
     case Key::SearchClear: return "مسح الفلاتر";
     case Key::SearchAny: return "أي مدة أو تاريخ";
     case Key::KeyboardToggle: return "عربي / لاتيني";
-    case Key::ArabicFontMissing: return "خطوط العربية مفقودة. انسخ ملفات noto-sans-arabic بجانب default.xex وtube360.xex.";
+    case Key::ArabicFontMissing: return "خطوط العربية مفقودة. انسخ ملفات noto-sans-arabic بجانب default.xex وNexus.xex.";
     case Key::SleepSubtitle: return "سيتوقف Xbox تلقائيًا عند انتهاء الوقت";
     case Key::SleepRemaining: return "متبقٍ";
     case Key::SleepEndShort: return "نهاية";
@@ -1069,11 +1069,11 @@ inline const char* arabic(Key key) {
     case Key::StartupSDL: return "فشلت تهيئة وحدة التحكم أو الصوت.";
     case Key::StartupVideo: return "فشلت تهيئة الفيديو أو معالج الرسومات.";
     case Key::StartupFonts: return "خطوط مفقودة أو غير صالحة:";
-    case Key::StartupCopy: return "استخرج مجلد التطبيق كاملًا مجددًا. ضع ملفات الخطوط الثمانية بجانب default.xex وtube360.xex.";
+    case Key::StartupCopy: return "استخرج مجلد التطبيق كاملًا مجددًا. ضع ملفات الخطوط الثمانية بجانب default.xex وNexus.xex.";
     case Key::StartupRetry: return "أعد تشغيل الجهاز وحاول مجددًا. إن استمرت المشكلة، انسخ مجلد التطبيق كاملًا.";
     case Key::StartupFolder: return "لا يمكن الكتابة في مجلد التطبيق.";
     case Key::StartupStorage: return "أفرغ مساحة تخزين وتحقق من أذونات مجلد التطبيق.";
-    case Key::StartupLaunch: return "تعذّر فتح tube360.xex.";
+    case Key::StartupLaunch: return "تعذّر فتح Nexus.xex.";
     case Key::StartupTimeout: return "لم يبدأ التطبيق خلال 20 ثانية.";
     case Key::StartupExit: return "خروج";
     case Key::SeekTarget: return "الانتقال إلى ";

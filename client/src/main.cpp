@@ -3533,7 +3533,7 @@ int run(int argc, char** argv) {
   if(startupTest && !std::strcmp(startupTest,"video"))return startup::fail(K::StartupVideo,"GPU initialization (fixture)");
 #endif
 #ifndef __XSDK__
-  if(startupTest && !std::strcmp(startupTest,"launch"))return startup::fail(K::StartupLaunch,"tube360.xex",K::StartupCopy);
+  if(startupTest && !std::strcmp(startupTest,"launch"))return startup::fail(K::StartupLaunch,"Nexus.xex",K::StartupCopy);
   if(startupTest && !std::strcmp(startupTest,"timeout"))return startup::fail(K::StartupLaunch,tr(K::StartupTimeout));
 #endif
   boot_event("end","gpu.init","swapchain=%ux%u",g.extent.width,g.extent.height);
