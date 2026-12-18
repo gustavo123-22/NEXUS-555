@@ -31,7 +31,7 @@ path without rebuilding. Build preparation applies `prepare-video-policy.py` aft
 The release title ID is `0x58545542`; the XEX metadata version is currently `1.0.0.0`, separate from the
 distribution version in the ZIP name. Do not infer a public release number from that metadata.
 
-The result is `client/build-x360/tube360.xex`; the packager installs the launcher as `NEXUS/default.xex` and the app as `NEXUS/tube360.xex`. The experimental `tube360-launcher.xex` is not shipped in v0.3.0.
+The internal build result remains `client/build-x360/tube360.xex`; the packager installs the launcher as `NEXUS/default.xex` and the app as `NEXUS/Nexus.xex`. The experimental `tube360-launcher.xex` is not shipped in v0.3.0.
 Set `TUBE360_BUILD_ID=1 TUBE360_VERSION=0.3.0` for this initial signed release. See [signed updates](UPDATES.md).
 
 ```bash
