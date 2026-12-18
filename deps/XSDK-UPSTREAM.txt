@@ -1,0 +1,4 @@
+Upstream: https://github.com/xenosworks/xsdk
+Commit: 9e6de98f6b5d737bce0fecd2864edae94bdd2637
+License: MIT; see deps/xsdk/LICENSE and deps/xsdk/THIRD_PARTY_NOTICES.md
+This is the open-source xSDK source tree, not Microsoft's proprietary Xbox SDK/XDK.

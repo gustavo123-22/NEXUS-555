@@ -1,0 +1,519 @@
+{
+ "schema": 1,
+ "kind": "tube360-history",
+ "entries": [
+  {
+   "build": 61607,
+   "version": "7.1.7",
+   "notes": {
+    "en": "Error reports: turn them on or off in Settings, with an animated preview. Crash reports go only to Tube360 Ultra. Install the full zip to enable sending.",
+    "pt": "Relatórios de erro: ligue ou desligue em Configurações, com prévia animada. Vão só para o Tube360 Ultra. Instale o zip completo para ativar o envio.",
+    "es": "Informes de errores: enciéndelos o apágalos en Configuración, con vista previa animada. Solo van a Tube360 Ultra. Instala el zip completo para activar el envío."
+   }
+  },
+  {
+   "build": 61606,
+   "version": "7.1.6",
+   "notes": {
+    "en": "Phone animations: a Phone connected banner, a green Phone icon while linked and an animated search hint.",
+    "pt": "Animações do celular: aviso de Celular conectado, ícone Celular verde enquanto conectado e dica de busca animada.",
+    "es": "Animaciones del celular: cartel de Teléfono conectado, icono de Teléfono verde mientras está conectado y aviso de Buscar animado."
+   }
+  },
+  {
+   "build": 61605,
+   "version": "7.1.5",
+   "notes": {
+    "en": "Weekly music challenges: 4 goals every Monday with XP, and a weekly chest with a gold sticker.",
+    "pt": "Desafios semanais de música: 4 metas toda segunda com EXP, e um baú semanal com figurinha dourada.",
+    "es": "Retos semanales de música: 4 metas cada lunes con EXP, y un cofre semanal con pegatina dorada."
+   }
+  },
+  {
+   "build": 61604,
+   "version": "7.1.4",
+   "notes": {
+    "en": "Moods and genres as color tiles, with For you now: four big cards picked by the time of day.",
+    "pt": "Humores e gêneros em blocos coloridos, com Para você agora: quatro cartões grandes escolhidos pela hora do dia.",
+    "es": "Ánimos y géneros en mosaicos de color, con Para ti ahora: cuatro tarjetas grandes elegidas según la hora del día."
+   }
+  },
+  {
+   "build": 61603,
+   "version": "7.1.3",
+   "notes": {
+    "en": "Same Music with or without an account: hub without signing in (Y signs in), mood chips on top, your songs as a list. Left on a hub shortcut no longer opens the side menu.",
+    "pt": "Mesma Música com ou sem conta: centro sem entrar (Y entra), chips de humor no topo, suas músicas em lista. Esquerda num atalho do centro não abre mais o menu lateral.",
+    "es": "Misma Música con o sin cuenta: centro sin iniciar sesión (Y inicia sesión), chips de ánimo arriba, tus canciones en lista. Izquierda en un acceso del centro ya no abre el menú lateral."
+   }
+  },
+  {
+   "build": 61602,
+   "version": "7.1.2",
+   "notes": {
+    "en": "Quick picks now show right under the Music hub, and the next shelf peeks at the bottom.",
+    "pt": "As Escolhas rápidas agora aparecem logo abaixo da central da Música, e a próxima prateleira aparece embaixo.",
+    "es": "Selecciones rápidas ahora salen justo debajo del centro de Música, y el siguiente estante asoma abajo."
+   }
+  },
+  {
+   "build": 61601,
+   "version": "7.1.1",
+   "notes": {
+    "en": "Compact music hub: today's mix and 4 shortcuts in one band, songs right below, Top 5 & Album in its own panel.",
+    "pt": "Central da Música compacta: mix de hoje e 4 atalhos numa faixa, as músicas logo abaixo, Top 5 e Álbum num painel próprio.",
+    "es": "Centro de Música compacto: tu mezcla de hoy y 4 accesos en una banda, las canciones justo debajo, Top 5 y Álbum en su propio panel."
+   }
+  },
+  {
+   "build": 61600,
+   "version": "7.1.0",
+   "notes": {
+    "en": "Music hub: today's mix, Discover, Guess the song, Endless radio, your weekly Top 5 and the artist album.",
+    "pt": "Central da Música: mix de hoje, Descobrir, Adivinhe a música, Rádio sem fim, seu Top 5 da semana e o álbum de artistas.",
+    "es": "Centro de Música: tu mezcla de hoy, Modo Descubrir, Adivina la canción, Radio sin fin, tu Top 5 de la semana y el álbum de artistas."
+   }
+  },
+  {
+   "build": 61501,
+   "version": "7.0.1",
+   "notes": {
+    "en": "Accounts: keep up to 6 YouTube accounts, switch between them and remove them, with an animated panel.",
+    "pt": "Contas: guarde até 6 contas do YouTube, troque entre elas e remova-as, com um painel animado.",
+    "es": "Cuentas: guarda hasta 6 cuentas de YouTube, cambia entre ellas y elimínalas, con un panel animado."
+   }
+  },
+  {
+   "build": 61500,
+   "version": "7.0.0",
+   "notes": {
+    "en": "Live Home: a large cover with a preview of the focused video, bouncy cards, faster scrolling, minutes left, open zoom and flying XP.",
+    "pt": "Início vivo: capa grande com prévia do vídeo em foco, cartões com salto, rolagem mais rápida, minutos restantes, zoom ao abrir e EXP que voa.",
+    "es": "Inicio vivo: portada grande con vista previa del video enfocado, tarjetas con rebote, desplazamiento más rápido, minutos restantes, zoom al abrir y EXP que vuela."
+   }
+  },
+  {
+   "build": 61401,
+   "version": "6.6.1",
+   "notes": {
+    "en": "Videos recover on their own when YouTube refuses them or they freeze; damaged cache chunks are downloaded again.",
+    "pt": "Os vídeos se recuperam sozinhos quando o YouTube os recusa ou travam; pedaços estragados do cache são baixados de novo.",
+    "es": "Los videos se recuperan solos cuando YouTube los rechaza o se congelan; los trozos dañados de la caché se vuelven a bajar."
+   }
+  },
+  {
+   "build": 61400,
+   "version": "6.6.0",
+   "notes": {
+    "en": "Deeper 5.1: surround depth (Classic, Normal, Intense), speaker test and center, rear and subwoofer levels.",
+    "pt": "5.1 mais envolvente: envolvência (Clássico, Normal, Intenso), teste dos alto-falantes e níveis do centro, traseiros e subwoofer.",
+    "es": "5.1 más envolvente: Envolvente (Clásico, Normal, Intenso), prueba de parlantes y niveles del centro, traseros y subwoofer."
+   }
+  },
+  {
+   "build": 61302,
+   "version": "6.5.2",
+   "notes": {
+    "en": "Mini player fixes: the music keeps playing and moves to the next song, and the side menu no longer closes it.",
+    "pt": "Correções do miniplayer: a música continua tocando e passa para a próxima, e o menu lateral não o fecha mais.",
+    "es": "Correcciones del mini reproductor: la música sigue sonando y pasa a la siguiente, y el menú lateral ya no lo quita."
+   }
+  },
+  {
+   "build": 61301,
+   "version": "6.5.1",
+   "notes": {
+    "en": "The music mini player, Phone menu and Karaoke/Party hints now fit on 4:3 and SD TVs and with large text.",
+    "pt": "O miniplayer de música, o menu Celular e as dicas de Karaokê/Festa agora cabem em TVs 4:3 e SD e com texto grande.",
+    "es": "El mini reproductor de música, el menú Teléfono y las pistas de Karaoke/Fiesta ahora caben en TVs 4:3 y SD y con texto grande."
+   }
+  },
+  {
+   "build": 61300,
+   "version": "6.5.0",
+   "notes": {
+    "en": "Music mini player: leave the song with B and the music keeps playing while you browse. Card, disc or island style.",
+    "pt": "Miniplayer de música: saia da música com B e ela continua tocando enquanto você navega. Estilo cartão, disco ou ilha.",
+    "es": "Mini reproductor de música: sal de la canción con B y la música sigue sonando mientras navegas. Estilo tarjeta, disco o isla."
+   }
+  },
+  {
+   "build": 61200,
+   "version": "6.4.0",
+   "notes": {
+    "en": "Phone menu: control the Xbox from your phone with the QR. Karaoke and Party stand out and give +20 EXP the first time.",
+    "pt": "Menu Celular: controle o Xbox pelo celular com o QR. Karaokê e Festa em destaque e +20 EXP na primeira vez.",
+    "es": "Menú Teléfono: controla la Xbox desde el celular con el QR. Karaoke y Fiesta resaltan y dan +20 EXP la primera vez."
+   }
+  },
+  {
+   "build": 61101,
+   "version": "6.3.1",
+   "notes": {
+    "en": "Fix: the new menu icons now draw completely on the console.",
+    "pt": "Correção: os ícones novos do menu agora aparecem completos no console.",
+    "es": "Corrección: los iconos nuevos del menú ahora se ven completos en la consola."
+   }
+  },
+  {
+   "build": 61100,
+   "version": "6.3.0",
+   "notes": {
+    "en": "Animated menu icons in four styles (Gamer by default) and the welcome gift band on Music home.",
+    "pt": "Ícones do menu animados em quatro estilos (Gamer por padrão) e a faixa do presente de boas-vindas no início da Música.",
+    "es": "Iconos del menú animados en cuatro estilos (Gamer por defecto) y la franja del regalo de bienvenida en el inicio de Música."
+   }
+  },
+  {
+   "build": 61000,
+   "version": "6.2.0",
+   "notes": {
+    "en": "Music moves like Home: sliding RGB ring, smooth shelves, animated chips, tabs and song screen.",
+    "pt": "A Música se move como o Início: anel RGB deslizante, fileiras suaves, chips, abas e tela da música animados.",
+    "es": "Música se mueve como el Inicio: anillo RGB que corre, filas suaves, categorías, pestañas y pantalla de canción animadas."
+   }
+  },
+  {
+   "build": 60900,
+   "version": "6.1.0",
+   "notes": {
+    "en": "Music settings: choose the song button layout and which visualizer animations you want (Settings → YT Music).",
+    "pt": "Ajustes de música: escolha a disposição dos botões e quais animações do visualizador quer (Configurações → YT Music).",
+    "es": "Ajustes de música: elige cómo van los botones de la canción y qué animaciones del visualizador quieres (Configuración → YT Music)."
+   }
+  },
+  {
+   "build": 60800,
+   "version": "6.0.0",
+   "notes": {
+    "en": "Music: visualizer, karaoke (Y), party mode from your phone (X), daily challenge, achievements and a YT Music tab in Settings.",
+    "pt": "Música: visualizador, karaokê (Y), modo festa pelo celular (X), desafio diário, conquistas e uma aba YT Music nas Configurações.",
+    "es": "Música: visualizador, karaoke (Y), modo fiesta desde el móvil (X), reto diario, logros y una pestaña YT Music en Configuración."
+   }
+  },
+  {
+   "build": 60706,
+   "version": "5.7.6",
+   "notes": {
+    "en": "Your year on Tube360: an animated recap of what you watched (Settings → Storage).",
+    "pt": "Seu ano no Tube360: um resumo animado do que você assistiu (Configurações → Armazenamento).",
+    "es": "Tu año en Tube360: un resumen animado de lo que viste (Configuración → Almacenamiento)."
+   }
+  },
+  {
+   "build": 60705,
+   "version": "5.7.5",
+   "notes": {
+    "en": "Chapters: LB/RB jump between chapters and Up opens the chapter list.",
+    "pt": "Capítulos: LB/RB pulam entre capítulos e ↑ abre a lista de capítulos.",
+    "es": "Capítulos: LB/RB saltan entre capítulos y ↑ abre la lista de capítulos."
+   }
+  },
+  {
+   "build": 60704,
+   "version": "5.7.4",
+   "notes": {
+    "en": "Animated previews for the new player options in Settings → Playback.",
+    "pt": "Prévias animadas das novas opções do reprodutor em Configurações → Reprodução.",
+    "es": "Vistas previas animadas de las opciones nuevas del reproductor en Configuración → Reproducción."
+   }
+  },
+  {
+   "build": 60703,
+   "version": "5.7.3",
+   "notes": {
+    "en": "Animated controller hints in the player, and the seek thumbnail also on quick jumps.",
+    "pt": "Dicas do controle animadas no reprodutor e a miniatura também nos saltos rápidos.",
+    "es": "Pistas del mando animadas en el reproductor y la miniatura también en los saltos rápidos."
+   }
+  },
+  {
+   "build": 60702,
+   "version": "5.7.2",
+   "notes": {
+    "en": "Thumbnail preview while seeking and a 'most watched' curve on the bar (L3 jumps to the peak).",
+    "pt": "Miniatura ao avançar e uma curva de 'mais vistos' na barra (L3 pula para o pico).",
+    "es": "Miniatura al adelantar y una curva de 'lo más visto' en la barra (L3 salta al pico)."
+   }
+  },
+  {
+   "build": 60701,
+   "version": "5.7.1",
+   "notes": {
+    "en": "18 new achievements (45 in all), each medal with its own drawing and Bronze-to-Ultra series. +10 XP for opening Settings once a day and for each option you change for the first time.",
+    "pt": "18 conquistas novas (45 no total), cada medalha com seu desenho e séries de Bronze a Ultra. +10 EXP ao abrir as Configurações uma vez por dia e por cada opção que mudar pela primeira vez.",
+    "es": "18 logros nuevos (45 en total), cada medalla con su dibujo y series de Bronce a Ultra. +10 EXP al entrar en Configuración una vez al día y por cada opción que cambies por primera vez."
+   }
+  },
+  {
+   "build": 60700,
+   "version": "5.7.0",
+   "notes": {
+    "en": "Animated profile photo: every 5 levels unlocks a new animated frame for your YouTube photo, up to Ultra Max at level 99. See them all in Collection > Profile photo.",
+    "pt": "Foto de perfil animada: a cada 5 níveis, um marco animado novo para sua foto do YouTube, até o Ultra Máximo no nível 99. Veja todos em Coleção > Foto de perfil.",
+    "es": "Foto de perfil animada: cada 5 niveles se desbloquea un marco animado nuevo para tu foto de YouTube, hasta Ultra Máximo en el nivel 99. Míralos en Colección > Foto de perfil."
+   }
+  },
+  {
+   "build": 60600,
+   "version": "5.6.0",
+   "notes": {
+    "en": "Play on another Xbox with the same progress: show a code on one console and type it on the other (Progress > Friends > Other Xbox, or Settings > Account). Both keep the same level, streak, items and achievements.",
+    "pt": "Jogue em outro Xbox com o mesmo progresso: mostre um código em um console e digite no outro (Progresso > Amigos > Outro Xbox, ou Configurações > Conta). Os dois ficam com o mesmo nível, sequência, objetos e conquistas.",
+    "es": "Juega en otra Xbox con el mismo progreso: muestra un código en una consola y escríbelo en la otra (Progreso > Amigos > Otra Xbox, o Configuración > Cuenta). Las dos tienen el mismo nivel, racha, objetos y logros."
+   }
+  },
+  {
+   "build": 60501,
+   "version": "5.5.1",
+   "notes": {
+    "en": "Player profiles in the league and global lists, and hearts: every 10 hearts received give +100 XP. Progress shows a countdown to the next save.",
+    "pt": "Perfis dos jogadores na liga e no top global, e corações: cada 10 corações recebidos dão +100 EXP. O Progresso mostra quanto falta para salvar.",
+    "es": "Perfiles de jugadores en la liga y el top global, y corazones: cada 10 corazones recibidos dan +100 EXP. Progreso muestra cuánto falta para el próximo guardado."
+   }
+  },
+  {
+   "build": 60500,
+   "version": "5.5.0",
+   "notes": {
+    "en": "Earn XP before signing in (saved on the console, up to 300). New accounts get a +300 XP welcome gift and a streak shield.",
+    "pt": "Ganhe EXP antes de entrar (salva no console, até 300). Contas novas ganham um presente de +300 EXP e um protetor de sequência.",
+    "es": "Gana EXP antes de iniciar sesión (se guarda en la consola, hasta 300). Las cuentas nuevas reciben un regalo de +300 EXP y un protector de racha."
+   }
+  },
+  {
+   "build": 60402,
+   "version": "5.4.2",
+   "notes": {
+    "en": "Home has a For you today row (chest, goal or mission, league), a video of the day with extra XP, and XP and NEW tags on thumbnails.",
+    "pt": "O Início tem a fileira Para você hoje (baú, meta ou missão, liga), um vídeo do dia com EXP extra e etiquetas de EXP e NOVO nas miniaturas.",
+    "es": "El Inicio tiene la fila Para ti hoy (cofre, meta o misión, liga), un vídeo del día con EXP extra y etiquetas de EXP y NUEVO en las miniaturas."
+   }
+  },
+  {
+   "build": 60401,
+   "version": "5.4.1",
+   "notes": {
+    "en": "Progress has 4 tabs: Today, Compete, Collection and Friends (Y switches views). Red counters on Subscriptions (new videos) and the trophy (pending rewards); over 99 it shows +99.",
+    "pt": "O Progresso tem 4 abas: Hoje, Competir, Coleção e Amigos (Y troca as vistas). Contadores vermelhos em Inscrições (vídeos novos) e no troféu (recompensas pendentes); acima de 99 mostra +99.",
+    "es": "Progreso tiene 4 pestañas: Hoy, Competir, Colección y Amigos (Y cambia la vista). Contadores rojos en Suscripciones (vídeos nuevos) y en el trofeo (recompensas pendientes); si pasa de 99 sale +99."
+   }
+  },
+  {
+   "build": 60400,
+   "version": "5.4.0",
+   "notes": {
+    "en": "New in Progress > Rewards: a daily chest you open by hitting A (7-day calendar), streak shields, and a monthly pass with a frame for each month. Weekly leagues from Bronze to Ultra, item rarities and collections.",
+    "pt": "Novo em Progresso > Recompensas: bau diario que voce abre batendo com A (calendario de 7 dias), protetores de racha e passe do mes com uma moldura para cada mes. Ligas semanais de Bronze a Ultra, raridades e colecoes de itens.",
+    "es": "Nuevo en Progreso > Recompensas: cofre diario que abres a golpes con A (calendario de 7 días), protectores de racha y pase del mes con un marco para cada mes. Ligas semanales de Bronce a Ultra, rarezas y colecciones de objetos."
+   }
+  },
+  {
+   "build": 60306,
+   "version": "5.3.6",
+   "notes": {
+    "en": "New: a screensaver with 8 styles you unlock by leveling up (Cosmos Ultra at level 60 is interactive), more animated the higher your level. Settings > Display: when it starts and a 12/24-hour clock.",
+    "pt": "Novo: protecao de tela com 8 estilos que voce libera subindo de nivel (Cosmos Ultra no nivel 60 e interativo), mais animada quanto maior o nivel. Configuracoes > Tela: quando comeca e relogio de 12/24 horas.",
+    "es": "Nuevo: salvapantallas con 8 estilos que desbloqueas al subir de nivel (Cosmos Ultra en el nivel 60 es interactivo), más animado cuanto más nivel tienes. Ajustes > Pantalla: cuándo empieza y reloj de 12/24 horas."
+   }
+  },
+  {
+   "build": 60305,
+   "version": "5.3.5",
+   "notes": {
+    "en": "Fix: the Aurora cover now shows. Aurora leaves empty cover files and 5.3.4 didn't replace them. Open Tube360 once, wait a few seconds and go back to Aurora (refresh the artwork or restart Aurora if needed).",
+    "pt": "Correcao: a capa no Aurora agora aparece. O Aurora deixa arquivos de capa vazios e a 5.3.4 nao os substituia. Abra o Tube360 uma vez, espere alguns segundos e volte ao Aurora (atualize a arte ou reinicie o Aurora se precisar).",
+    "es": "Arreglo: ahora sí aparece la carátula en Aurora. Aurora deja archivos de carátula vacíos y la 5.3.4 no los reemplazaba. Abre Tube360 una vez, espera unos segundos y vuelve a Aurora (refresca el arte o reinicia Aurora si hace falta)."
+   }
+  },
+  {
+   "build": 60304,
+   "version": "5.3.4",
+   "notes": {
+    "en": "Tube360 Ultra now puts its box cover and background in Aurora on its own: open the app once, then go back to Aurora. If you don't see it, refresh the artwork or restart Aurora.",
+    "pt": "O Tube360 Ultra agora coloca sozinho a capa e o fundo no Aurora: abra o app uma vez e volte ao Aurora. Se nao aparecer, atualize a arte ou reinicie o Aurora.",
+    "es": "Tube360 Ultra ahora pone sola su carátula y su fondo en Aurora: abre la app una vez y vuelve a Aurora. Si no la ves, refresca el arte o reinicia Aurora."
+   }
+  },
+  {
+   "build": 60303,
+   "version": "5.3.3",
+   "notes": {
+    "en": "Tube360 Ultra now has its own icon and name in Aurora and FSD. To see it, copy the new default.xex from the 5.3.3 zip. The zip also has a box cover, background and banner for Aurora (aurora-assets folder).",
+    "pt": "O Tube360 Ultra agora tem icone e nome proprios no Aurora e no FSD. Para ver, copie o novo default.xex do zip 5.3.3. O zip tambem traz capa, fundo e banner para o Aurora (pasta aurora-assets).",
+    "es": "Tube360 Ultra ahora tiene icono y nombre propios en Aurora y FSD. Para verlo, copia el nuevo default.xex del zip 5.3.3. El zip trae también carátula, fondo y banner para Aurora (carpeta aurora-assets)."
+   }
+  },
+  {
+   "build": 60302,
+   "version": "5.3.2",
+   "notes": {
+    "en": "Mini player: press R3 in the video player to keep watching in a small window while you browse. Move it with the right stick; R3 expands it and L3 closes it. It plays at 480p or 360p.",
+    "pt": "Miniatura: aperte R3 no player para continuar assistindo numa janela pequena enquanto navega. Mova com o analógico direito; R3 amplia e L3 fecha. Toca em 480p ou 360p.",
+    "es": "Miniatura: pulsa R3 en el reproductor para seguir viendo en una ventana pequeña mientras navegas. Muévela con el joystick derecho; R3 la amplía y L3 la cierra. Se ve en 480p o 360p."
+   }
+  },
+  {
+   "build": 60301,
+   "version": "5.3.1",
+   "notes": {
+    "en": "Update and earn XP: every new version gives +100 XP the first time you open it. The update notice now stands out.",
+    "pt": "Atualize e ganhe EXP: cada versão nova dá +100 EXP na primeira vez que você a abre. O aviso de atualização agora se destaca.",
+    "es": "Actualiza y gana EXP: cada versión nueva da +100 EXP la primera vez que la abres. El aviso de actualización ahora destaca."
+   }
+  },
+  {
+   "build": 60300,
+   "version": "5.3.0",
+   "notes": {
+    "en": "Achievements and weekly missions in Progress: 3 missions every Monday and 21 achievements that give XP. Invite codes are easier to type, also from your phone.",
+    "pt": "Conquistas e missões semanais em Progresso: 3 missões toda segunda e 21 conquistas que dão XP. O código de convite ficou mais fácil de digitar, também pelo celular.",
+    "es": "Logros y misiones semanales en Progreso: 3 misiones cada lunes y 21 logros que dan EXP. El código de invitación es más fácil de escribir, también desde el móvil."
+   }
+  },
+  {
+   "build": 60200,
+   "version": "5.2.0",
+   "notes": {
+    "en": "Invite friends: share your code from Progress. When a friend enters it, you get +150 XP and they get +100 XP. The Progress item in the menu now stands out.",
+    "pt": "Convide amigos: compartilhe seu código em Progresso. Quando um amigo digitar, você ganha 150 XP e ele 100 XP. O item Progresso no menu agora se destaca.",
+    "es": "Invita a tus amigos: comparte tu código desde Progreso. Cuando un amigo lo escriba, tú ganas 150 EXP y él 100 EXP. La opción Progreso del menú ahora destaca."
+   }
+  },
+  {
+   "build": 60100,
+   "version": "5.1.0",
+   "notes": {
+    "en": "Your level, rank and XP now appear in the Home header with an animated counter and level-up effect. Progress needs a signed-in account and the ranking shows your account name. 63 items: colors, effects, frames, titles and video bar skins.",
+    "pt": "Seu nível, patente e XP agora aparecem no topo da tela inicial com contador animado e efeito ao subir de nível. O progresso exige uma conta conectada e o ranking mostra o nome da conta. 63 itens: cores, efeitos, molduras, títulos e estilos da barra do vídeo.",
+    "es": "Tu nivel, rango y EXP ahora aparecen en la cabecera del inicio con contador animado y efecto al subir de nivel. El progreso necesita una cuenta con sesión iniciada y el ranking muestra el nombre de tu cuenta. 63 objetos: colores, efectos, marcos, títulos y estilos de la barra del vídeo."
+   }
+  },
+  {
+   "build": 60000,
+   "version": "5.0.0",
+   "notes": {
+    "en": "New Progress screen: earn XP, keep a daily streak, climb ranks, unlock colors and effects, and compete in weekly and global rankings. Seasonal themes and a welcome guide.",
+    "pt": "Nova tela de Progresso: ganhe XP, mantenha a sequência diária, suba de patente, desbloqueie cores e efeitos e dispute rankings semanal e global. Temas sazonais e um guia de boas-vindas.",
+    "es": "Nueva pantalla de Progreso: gana EXP, mantén tu racha diaria, sube de rango, desbloquea colores y efectos y compite en rankings semanal y global. Temas de temporada y una guía de bienvenida."
+   }
+  },
+  {
+   "build": 50509,
+   "version": "4.5.9",
+   "notes": {
+    "en": "If Tube360 runs from a USB drive, an animated notice asks you to copy it to the hard drive. When the cache is almost full, a notice offers to clear it.",
+    "pt": "Se o Tube360 rodar de um pendrive, um aviso animado pede para copiá-lo para o disco rígido. Quando o cache está quase cheio, um aviso oferece esvaziá-lo.",
+    "es": "Si Tube360 se abre desde un USB, un aviso animado te pide copiarlo al disco duro. Cuando la caché está casi llena, un aviso te ofrece vaciarla."
+   }
+  },
+  {
+   "build": 50508,
+   "version": "4.5.8",
+   "notes": {
+    "en": "Sign in with a QR code for google.com/device. The update menu shows Verify and Save step by step and ends with Close Tube360: open it again to install. On Xbox the frame rate offers 30, 45 and 60 fps.",
+    "pt": "Entre com um QR para google.com/device. O menu de atualização mostra Verificar e Guardar passo a passo e termina com Fechar o Tube360: abra de novo para instalar. No Xbox os quadros por segundo oferecem 30, 45 e 60.",
+    "es": "Inicia sesión con un QR a google.com/device. El menú de actualización muestra Verificar y Guardar paso a paso y termina con Cerrar Tube360: vuelve a abrirlo para instalar. En la Xbox los fotogramas por segundo ofrecen 30, 45 y 60."
+   }
+  },
+  {
+   "build": 50507,
+   "version": "4.5.7",
+   "notes": {
+    "en": "Fixed the \"Thanks for updating\" window: on the console it now always shows the title, version, notes and buttons, and it fits any resolution and text size.",
+    "pt": "Corrigida a janela \"Obrigado por atualizar\": no console agora sempre mostra o título, a versão, as novidades e os botões, e se ajusta a qualquer resolução e tamanho de texto.",
+    "es": "Arreglada la ventana «¡Gracias por actualizar!»: en la consola ahora siempre muestra el título, la versión, las novedades y los botones, y se adapta a cualquier resolución y tamaño de texto."
+   }
+  },
+  {
+   "build": 50506,
+   "version": "4.5.6",
+   "notes": {
+    "en": "New YouTube Music: Home, Explore, Library and Search tabs; new Now playing screen with queue, lyrics, related, repeat, shuffle and autoplay; vertical Shorts player; player shelf; Live chip on Home; channel sort and verified badge.",
+    "pt": "Novo YouTube Music: abas Início, Explorar, Biblioteca e Buscar; nova tela Tocando agora com fila, letra, relacionadas, repetir, aleatório e reprodução automática; player vertical de Shorts; prateleira no player; chip Ao vivo no Início; ordem e selo de verificado nos canais.",
+    "es": "Nuevo YouTube Music: pestañas Inicio, Explorar, Biblioteca y Buscar; nueva pantalla Reproduciendo ahora con cola, letra, relacionadas, repetir, aleatorio y reproducción automática; reproductor vertical de Shorts; estante en el reproductor; chip En directo en Inicio; orden e insignia de verificado en canales."
+   }
+  },
+  {
+   "build": 50505,
+   "version": "4.5.5",
+   "notes": {
+    "en": "Members-only videos play; phone remote with pause and volume; video volume; three text sizes; channel, views and date on cards; history by day and Your videos; exit confirmation.",
+    "pt": "Vídeos de membros tocam; controle no celular com pausa e volume; volume do vídeo; três tamanhos de texto; canal, visualizações e data nos cards; histórico por dia e Seus vídeos; confirmação ao sair.",
+    "es": "Los vídeos para miembros se reproducen; mando en el móvil con pausa y volumen; volumen del vídeo; tres tamaños de texto; canal, vistas y fecha en las tarjetas; historial por día y Tus vídeos; confirmación al salir."
+   }
+  },
+  {
+   "build": 50504,
+   "version": "4.5.4",
+   "notes": {
+    "en": "Stability fixes: no more crashes on SD TVs, widescreen SD, 5:4 and VGA monitors, or with some video sizes; music queue keeps going; channel tabs load again.",
+    "pt": "Correções de estabilidade: sem travamentos em TVs SD, SD widescreen, monitores 5:4 e VGA ou com alguns tamanhos de vídeo; a fila de música continua; as abas de canal voltam a carregar.",
+    "es": "Arreglos de estabilidad: sin cierres en TV SD, SD panorámica, monitores 5:4 y VGA ni con algunos tamaños de vídeo; la cola de música sigue; las pestañas de canal vuelven a cargar."
+   }
+  },
+  {
+   "build": 50503,
+   "version": "4.5.3",
+   "notes": {
+    "en": "When you update from an older version you now see the changes of every version in between. SponsorBlock skips automatically by default.",
+    "pt": "Ao atualizar de uma versão antiga agora você vê as novidades de todas as versões intermediárias. O SponsorBlock pula sozinho por padrão.",
+    "es": "Al actualizar desde una versión antigua ahora ves los cambios de todas las versiones intermedias. SponsorBlock salta automáticamente por defecto."
+   }
+  },
+  {
+   "build": 50502,
+   "version": "4.5.2",
+   "notes": {
+    "en": "Fixed: A on App updates opens the update menu again. Fixed: A on SponsorBlock opens its settings again (also Account, Find speakers and Storage). Fixed: RB now goes to the next Settings group and LB to the previous one. The Home update notice closes by itself after 15 seconds. Automatic quality shows the Recommended label. New Restart now button when the update is ready. Animated Thanks for updating window with confetti. 75 fps beta with an overheating warning (not recommended; the TV still shows up to 60).",
+    "pt": "Corrigido: A em Atualizações do app volta a abrir o menu de atualização. Corrigido: A no SponsorBlock volta a abrir as configurações (também Conta, Procurar alto-falantes e Armazenamento). Corrigido: RB agora vai para o próximo grupo das Configurações e LB para o anterior. O aviso de atualização do Início fecha sozinho depois de 15 segundos. A qualidade automática mostra a etiqueta Recomendado. Novo botão Reiniciar agora quando a atualização fica pronta. Janela animada Obrigado por atualizar com confete. 75 fps beta com aviso de superaquecimento (não recomendado; a TV continua mostrando até 60).",
+    "es": "Arreglado: A en Actualizaciones de la app vuelve a abrir el menú de actualización. Arreglado: A en SponsorBlock vuelve a abrir sus configuraciones (también Cuenta, Buscar altavoces y Almacenamiento). Arreglado: RB ahora va al grupo siguiente de Configuración y LB al anterior. El aviso de actualización del Inicio se cierra solo a los 15 segundos. La calidad automática muestra la etiqueta Recomendado. Nuevo botón Reiniciar ahora cuando la actualización está lista. Ventana animada Gracias por actualizar con confeti. 75 fps beta con advertencia de sobrecalentamiento (no recomendable; el televisor sigue mostrando hasta 60)."
+   }
+  },
+  {
+   "build": 50501,
+   "version": "4.5.1",
+   "notes": {
+    "en": "Choose your frame rate: 30, 45 or 60 FPS in Settings, Display. 30 frees the console for video and runs cooler.",
+    "pt": "Escolha os quadros por segundo: 30, 45 ou 60 FPS em Configurações, Tela. 30 libera o console para o vídeo e esquenta menos.",
+    "es": "Elige los fotogramas por segundo: 30, 45 o 60 FPS en Configuración, Pantalla. 30 libera la consola para el video y se calienta menos."
+   }
+  },
+  {
+   "build": 50500,
+   "version": "4.5.0",
+   "notes": {
+    "en": "Animated update menu with an illustration for each state, release notes, progress steps and big buttons. Update sounds follow your sound mode: stereo, wide, 3D headphones or 5.1.",
+    "pt": "Menu de atualização animado com ilustração para cada estado, novidades, etapas de progresso e botões grandes. Os sons da atualização seguem o seu modo de som: estéreo, amplo, fones 3D ou 5.1.",
+    "es": "Menú de actualización animado con una ilustración para cada estado, novedades, pasos de progreso y botones grandes. Los sonidos de la actualización siguen tu modo de sonido: estéreo, amplio, auriculares 3D o 5.1."
+   }
+  },
+  {
+   "build": 50406,
+   "version": "4.4.2",
+   "notes": {
+    "en": "Settings grouped in 7 groups with three animated layouts: Tiles (default), Categories and Tabs (LB/RB). Choose it in Settings > Appearance > Settings layout.",
+    "pt": "Configurações em 7 grupos com três layouts animados: Mosaico (padrão), Categorias e Abas (LB/RB). Escolha em Configurações > Aparência > Layout das configurações.",
+    "es": "Configuración en 7 grupos con tres diseños animados: Mosaico (predeterminado), Categorías y Pestañas (LB/RB). Elígelo en Configuración > Apariencia > Diseño de Configuración."
+   }
+  },
+  {
+   "build": 50405,
+   "version": "4.4.1",
+   "notes": {
+    "en": "New defaults for fresh installs (Color sweep intro, Gold Ultra, Wide stereo, Full animations, red Android bar, Bubble sounds). Your current settings are kept.",
+    "pt": "Novos padrões para instalações novas (intro Varredura de cores, Ultra dourado, estéreo amplo, animações completas, barra Android vermelha, sons Bolha). Suas configurações atuais são mantidas.",
+    "es": "Nuevos predeterminados para instalaciones nuevas (intro Barrido de colores, Ultra dorado, estéreo amplio, animaciones completas, barra Android roja, sonidos Burbuja). Tus ajustes actuales se mantienen."
+   }
+  },
+  {
+   "build": 50404,
+   "version": "4.4.0",
+   "notes": {
+    "en": "Animated startup intros with 3D sound, and updates straight from the console.",
+    "pt": "Intros animadas na abertura com som 3D e atualizações direto do console.",
+    "es": "Intros animadas al iniciar con sonido 3D y actualizaciones desde la propia consola."
+   }
+  }
+ ]
+}

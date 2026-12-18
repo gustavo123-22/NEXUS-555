@@ -1,0 +1,37 @@
+name: NEXUS Xbox 360 test build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    container:
+      image: ghcr.io/revive360/devkit@sha256:5a72430529f861857411257c025abc2579b1b3ebefca5738431160f035b26f14
+    defaults:
+      run:
+        shell: bash
+    env:
+      TUBE360_VERSION: 0.4.0-nexus.1
+      TUBE360_BUILD_ID: ${{ github.run_number }}
+      APP_NAME: NEXUS
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build PC checks and Xbox 360 XEX files
+        run: tools/ci/build.sh
+      - name: Package and verify NEXUS build
+        run: |
+          mkdir -p out
+          python3 tools/package-xbox.py --version "$TUBE360_VERSION" --app-name NEXUS --output-dir out
+          python3 tests/update/package-test.py "out/tube360-v${TUBE360_VERSION}-xbox360.zip"
+          (cd out && sha256sum *.zip *.7z *.xex > SHA256SUMS)
+          (cd out && sha256sum -c SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: NEXUS-Xbox360-test
+          path: out/
+          if-no-files-found: error
+          retention-days: 7

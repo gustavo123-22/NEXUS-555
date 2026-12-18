@@ -1,0 +1,5 @@
+{
+  "client/build-x360": "~/xsdk-gcc-52/bin/powerpc-xsdk-elf-g++",
+  "bench/1080p/build-xbox": "~/xsdk-gcc-52/bin/powerpc-xsdk-elf-g++",
+  "bench/cpu-floor/build-xbox": "~/xsdk-gcc-52/bin/powerpc-xsdk-elf-g++"
+}

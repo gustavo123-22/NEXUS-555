@@ -1,0 +1,48 @@
+wait_any	wait-any returns the signalled index
+wait_all	wait-all needs all three objects
+wait_limit	64 waits succeed and 65 are refused
+clear	clear leaves an event unsignalled
+pulse	manual pulse wakes both waiters and leaves clear
+signal_wait	signal-and-wait signals ready and wakes on the pulse; mixed wait-all stays pending while the target thread is gated; pending mixed wait-all completes after the target thread ends
+mutant_recursive	recursive ownership blocks another thread until both releases
+mutant_owner	a non-owner cannot release a mutant
+mutant_abandon	waiting for an abandoned mutant reports abandonment
+timer_due	a 5 ms one-shot fires once within a 2 ms tick
+timer_period	20 periodic firings allow 2 ms lateness per period
+timer_cancel	a cancelled timer stops firing
+list_push	concurrent list pushes pop 2000 unique entries
+list_flush	list flush returns the chain and empties the list
+mixed_wait	wait-all accepts an event, semaphore, mutant and thread
+mixed_pending	mixed wait-all stays pending while the target thread is gated; pending mixed wait-all completes after the target thread ends; pending mixed wait takes the semaphore and owns the mutant
+priority	priorities match kernel limits and restore; raised busy thread share; pseudo-handle previous priority
+priority_previous	pseudo handle sets priority and reports the previous value
+placement	busy, sleeping, std::thread and pseudo-handle placement
+detached_handle	a thread made detached retains its kernel handle
+sem_count	getvalue counts posts and successful takes; host contended count
+sem_try	trywait at zero returns EAGAIN; both timed waits
+sem_deadline	realtime and monotonic deadlines
+sem_overflow	post at the limit returns EOVERFLOW without changing count
+sem_destroy	destroy releases its handle
+sem_arguments	shared and excessive initial counts are refused
+sem_clock	invalid clock and nanoseconds are refused
+pages_zero	anonymous pages are zeroed and accept writes
+pages_readonly	read-only protection reads back and restores writable
+pages_noaccess	no-access protection restores to writable
+pages_decommit	partial unmap preserves neighbours and leaves a hole; host bookkeeping checks
+pages_mmap_execute	executable mappings are refused
+pages_mprotect_execute	executable protection is refused
+pages_arguments	files, fixed and shared mappings are refused
+pages_length	zero length, overflow and unaligned ranges are refused
+heap_trim	freeing 32 MB at the heap top returns its pages
+jit_first	written code returns 42
+jit_rewrite	rewritten code returns 99
+jit_noflush	HOST sequence check must fail; console return checks may still pass
+sem_wait	post wakes a worker in sem_wait; trywait at zero returns EAGAIN
+sem_available	an available token succeeds even past its deadline
+thread_arguments	invalid priority and hardware thread are refused
+pages_physical	physical protection changes and restores
+pages_return	unmap returns committed pages to the kernel; partial unmap hole
+pages_repeat	a repeated unmap of released memory succeeds
+jit_range_end	HOST exact range trace must fail; console return checks may pass
+jit_crossing	unaligned range crossing a line returns 42
+jit_129	129-byte range publishes both lines and returns 99

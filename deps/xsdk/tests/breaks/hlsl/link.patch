@@ -1,0 +1,12 @@
+--- a/src/shader.c
++++ b/src/shader.c
+@@ -450,7 +450,8 @@ NTSTATUS xsdk_shader_link(XsdkShader *vertex, const XsdkShader *pixel)
+ 	uint8_t links[XSDK_XSC_INTERPOLATORS];
+ 	const int32_t exported = xsdk_xsc_link(
+ 		vertex->interpolators, vertex->interpolator_count, pixel->interpolators, pixel->interpolator_count, links);
+-	if (exported == XSDK_XSC_BY_LOCATION)
++	// Broken on purpose: every pair left as it was loaded, each stage's interpolators as it packed them.
++	if (exported == XSDK_XSC_BY_LOCATION || exported >= 0)
+ 		return STATUS_SUCCESS;
+ 	if (exported == XSDK_XSC_UNLINKABLE)
+ 		return reject("one shader's interpolators link by semantic and the other's by location");
