@@ -82,6 +82,8 @@ Every version is in the [CHANGELOG](CHANGELOG.md).
 |:---:|:---:|:---:|
 | Get the zip from the **[latest release](https://github.com/samueljoseramosgomez/tube360-ultra/releases/latest)** and extract it | Copy the `Tube360 Ultra` folder to your console (USB or FTP) | Open `default.xex` from Aurora, FSD or XeXMenu 🎮 |
 
+> **NEXUS users:** The release link and `Tube360 Ultra` folder instructions in this original README refer to the upstream Tube360 Ultra product, not this repository's NEXUS build. For the NEXUS package and USB installation steps, follow [`NEXUS_BUILD_GUIDE.md`](NEXUS_BUILD_GUIDE.md); upstream authorship, credits and license remain unchanged.
+
 > [!NOTE]
 > 🔄 Already have 4.4 or later? Open **Settings → App updates** and the console updates itself.
 > 🔒 Error reports: if the app crashes, a cleaned-up report (no account, IPs, names or tokens) goes to the Tube360 Ultra server — never to the original project — and you get a `T360-…` code to share in an issue. Turn it off in **Settings → Error reports** or with a `no-error-reports.txt` file next to `default.xex`.

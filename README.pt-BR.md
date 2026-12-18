@@ -213,6 +213,8 @@ O **1080p30 nativo** passa a usar os kernels VMX medidos no Xenon, seis workers 
 
 Baixe o ZIP ou .7z em [Releases](https://github.com/revive360/tube360/releases), extraia e copie a pasta `Tube360` inteira para `Hdd1:\Games\Tube360\` ou `Usb0:\Apps\Tube360\`. Mantenha `default.xex` (lançador), `tube360.xex` (app), as quatro fontes `inter-*.ttf` e as quatro `noto-sans-arabic-*.ttf` e as licenças juntos. Os arquivos `.example.txt` ficam inativos até serem renomeados.
 
+> **Quem está usando NEXUS:** o link de Releases e as instruções para a pasta `Tube360` neste README original descrevem o produto Tube360 upstream, não o build NEXUS deste repositório. Para baixar/instalar o pacote NEXUS pelo USB, siga [`NEXUS_BUILD_GUIDE.md`](NEXUS_BUILD_GUIDE.md); autoria, créditos e licença da base permanecem preservados.
+
 ### 2. Abra pelo Aurora, FSD ou XeXMenu
 
 Adicione a pasta aos caminhos do Aurora e faça uma varredura, ou abra `default.xex` no gerenciador de arquivos. O Tube360 tem título próprio: `0x58545542`.
