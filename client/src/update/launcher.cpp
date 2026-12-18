@@ -20,7 +20,7 @@ void LauncherLog::line(const string& message) {
 }
 int launchApp(const string& directory,const string& key,LauncherHost& host) {
     host.log("inicio build="+std::to_string(buildId)+" version="+appVersion);
-    host.log("tela inicio: Tube360 – abrindo…");
+    host.log("tela inicio: Nexus – abrindo…");
     if(!host.screen()){host.log("tela erro");host.closeScreen();if(read(directory+"session.txt").rfind("open\n",0)!=0)boot_session_begin(directory.c_str(),"launcher display failed");host.fail(i18n::Key::StartupVideo,"launcher display",i18n::Key::StartupRetry);return 1;}
     host.log("tela pronta");
     auto reportStarted=millis();
