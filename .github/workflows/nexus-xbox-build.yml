@@ -13,13 +13,17 @@ jobs:
       run:
         shell: bash
     env:
-      TUBE360_VERSION: 0.4.0-nexus.3
+      TUBE360_VERSION: 0.4.0-nexus.4
       TUBE360_BUILD_ID: ${{ github.run_number }}
       APP_NAME: NEXUS
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
+      - name: Test Nexus branding in every interface language
+        run: |
+          g++ -std=c++17 -Iclient/src tests/brand_i18n.cpp -o /tmp/nexus-brand-test
+          /tmp/nexus-brand-test
       - name: Restore build script execute permissions
         run: chmod +x tools/ci/build.sh tools/ci/checks.sh tools/build-standalone.sh tools/build-ffmpeg-x360.sh tools/build-mbedtls-x360.sh tools/build-xbox.sh
       - name: Build PC checks and Xbox 360 XEX files
