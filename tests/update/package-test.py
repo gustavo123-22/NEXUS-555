@@ -41,10 +41,12 @@ for name in ('default.xex', 'tube360.xex'):
         assert marker not in files[name], f'{name}: benchmark/mute marker {marker.decode()!r}'
 if not a.test:
     root = Path(__file__).resolve().parents[2]
-    production_key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"',
-                               (root / 'client/src/update/public_key.hpp').read_bytes())[1]
+    keys = (root / 'client/src/update/public_key.hpp').read_bytes()
+    production_key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"', keys)[1]
+    app_key = re.search(rb'appKeyHex = "([0-9a-f]{64})"', keys)[1]
+    assert production_key in files['tube360.xex'], 'tube360.xex: missing rules public key'
     for name in ('default.xex', 'tube360.xex'):
-        assert production_key in files[name], f'{name}: missing production public key'
+        assert app_key in files[name], f'{name}: missing app public key'
 for weight in (300, 400, 600, 700):
     assert f'inter-{weight}.ttf' in files
     assert f'noto-sans-arabic-{weight}.ttf' in files
