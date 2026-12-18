@@ -28,7 +28,7 @@ for name, config in scenarios.items():
     folder = base / name
     # Nunca sobrescreve uma pasta já usada no console ou contendo logs.
     folder.mkdir()
-    for source, target in [('tube360.xex', 'tube360.xex'), ('tube360-launcher.xex', 'default.xex')]:
+    for source, target in [('tube360.xex', 'Nexus.xex'), ('tube360-launcher.xex', 'default.xex')]:
         shutil.copy(ROOT / 'client/build-x360' / source, folder / target)
     for font in (ROOT / 'client/assets').glob('inter-*.ttf'):
         shutil.copy(font, folder)
