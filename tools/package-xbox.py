@@ -148,7 +148,7 @@ def main():
     launcher, launcher_original, launcher_replacements = clean_xex(
         args.build_dir, args.xex_converter, app_name, "tube360-launcher")
     # O cache pode estar OFF com um XEX antigo: conferir também os bytes que sairão no pacote.
-    for name, data in (("tube360.xex", executable), ("default.xex", launcher)):
+    for name, data in (("Nexus.xex", executable), ("default.xex", launcher)):
         for marker in BENCHMARK_MARKERS:
             if marker in data:
                 raise ValueError(f"{name}: benchmark/mute marker {marker.decode()!r}")
@@ -159,7 +159,7 @@ def main():
     if not args.test_package and (production_key not in executable or app_key not in executable or app_key not in launcher):
         raise ValueError("Public app must embed the rules and app keys, and the launcher the app key")
     files["default.xex"] = launcher
-    files["tube360.xex"] = executable
+    files["Nexus.xex"] = executable
     # Carátula, fondo, banner e ícone para o Aurora (o ícone também vai dentro dos XEX).
     for art in sorted((ROOT / "client/x360/aurora").glob("*.png")):
         files["aurora-assets/" + art.name] = read_file(art)
@@ -180,7 +180,7 @@ def main():
     files["START-HERE.txt"] = (
         f"NEXUS {args.version} - Xbox 360\n\n"
         "EN: Copy this entire NEXUS folder to writable Xbox storage. Open default.xex with Aurora, FSD or XeXMenu.\n"
-        "Keep default.xex (launcher), tube360.xex (app), all eight fonts and the other files together.\n"
+        "Keep default.xex (launcher), Nexus.xex (app), all eight fonts and the other files together.\n"
         "Back up an existing Tube360 folder first. NEXUS currently shares its inherited Title ID (58545542),\n"
         "so Aurora may show it as the same title; do not expect side-by-side installation.\n"
         "NEXUS app-binary auto-updates are disabled until a NEXUS-signed release manifest is configured.\n"
@@ -191,7 +191,7 @@ def main():
         "no-error-reports.txt beside default.xex before launching. Details: docs/PRIVACY.md.\n"
         "Nest and TV-code login/Cast features remain inherited from the community base.\n\n"
         "PT: Copie esta pasta NEXUS inteira para o armazenamento gravavel do Xbox. Abra default.xex no Aurora/FSD/XeXMenu.\n"
-        "Mantenha default.xex (lancador), tube360.xex (app), as oito fontes e os demais arquivos juntos.\n"
+        "Mantenha default.xex (lancador), Nexus.xex (app), as oito fontes e os demais arquivos juntos.\n"
         "Faca backup de uma pasta Tube360 existente. O NEXUS ainda compartilha o Title ID herdado (58545542),\n"
         "entao o Aurora pode identifica-lo como o mesmo titulo; nao conte com instalacao lado a lado.\n"
         "As atualizacoes automaticas do binario NEXUS estao desligadas ate configurar um manifesto assinado pelo NEXUS.\n"
@@ -228,7 +228,7 @@ def main():
             raise ValueError(f"Private home path or 192.168 address found in package member: {name}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    for name, data in (("tube360.xex", executable),):
+    for name, data in (("Nexus.xex", executable),):
         (args.output_dir / name).write_bytes(data)
         (args.output_dir / (name + ".sha256")).write_text(f"{digest(data)}  {name}\n")
     folder_name = "NEXUS Teste" if args.test_package else "NEXUS"
