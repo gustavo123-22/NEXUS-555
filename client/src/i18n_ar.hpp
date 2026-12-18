@@ -88,7 +88,7 @@ inline const char* arabic(Key key) {
     case Key::SettingCache: return "ذاكرة التخزين (A للمسح)";
     case Key::CacheCleared: return "تم مسح ذاكرة التخزين";
     case Key::CacheFullTitle: return "الذاكرة المؤقتة ممتلئة تقريبًا";
-    case Key::CacheFullBody: return "امسحها لتحرير المساحة وإبقاء Tube360 سريعًا. ستُنزَّل الصور المصغرة والفيديوهات مجددًا عند الحاجة.";
+    case Key::CacheFullBody: return "امسحها لتحرير المساحة وإبقاء Nexus سريعًا. ستُنزَّل الصور المصغرة والفيديوهات مجددًا عند الحاجة.";
     case Key::CacheClearNow: return "امسح الذاكرة المؤقتة";
     case Key::ProgStreakDay: return "يوم متتالٍ";
     case Key::ProgNextRank: return "الرتبة التالية";
@@ -143,14 +143,14 @@ inline const char* arabic(Key key) {
     case Key::ProgAchChest: return "افتح الصندوق الكبير في اليوم 7";
     case Key::ProgAchPass: return "اوصل إلى الدرجة %d من تذكرة الشهر";
     case Key::ProgAchLinked: return "اربط جهاز Xbox آخر بتقدمك";
-    case Key::ProgAchUpdated: return "حدّث Tube360 من التطبيق";
+    case Key::ProgAchUpdated: return "حدّث Nexus من التطبيق";
     case Key::ProgWhySettings: return "الإعدادات";
     case Key::SettingSeekPreview: return "معاينة عند التقديم";
     case Key::SettingMostWatched: return "إظهار \"الأكثر مشاهدة\"";
     case Key::SeekPreviewHelp: return "اضغط مع الاستمرار على LT أو RT لرؤية صورة المكان الذي ستنتقل إليه.";
     case Key::MostWatchedHelp: return "منحنى فوق الشريط يُظهر الأجزاء الأكثر إعادة. L3 ينقلك إلى القمة، وY يفعل ذلك أثناء التقديم.";
     case Key::MostWatched: return "الأكثر مشاهدة";
-    case Key::SettingRecap: return "عامك في Tube360";
+    case Key::SettingRecap: return "عامك في Nexus";
     case Key::RecapHelp: return "ملخص لما شاهدته هذا العام. يبقى كل شيء على الجهاز. بدأ العد من الإصدار 5.7.6.";
     case Key::RecapView: return "عرض";
     case Key::RecapYour: return "عامك";
@@ -171,10 +171,10 @@ inline const char* arabic(Key key) {
     case Key::RecapStreak: return "أطول سلسلة";
     case Key::RecapDays: return "أيام";
     case Key::RecapQuality: return "الجودة الأكثر استخدامًا";
-    case Key::RecapThanks: return "شكرًا لاستخدامك Tube360";
+    case Key::RecapThanks: return "شكرًا لاستخدامك Nexus";
     case Key::RecapSeeYou: return "نراك في";
     case Key::RecapAgain: return "يمكنك مشاهدته مجددًا من الإعدادات.";
-    case Key::RecapEmpty: return "لا توجد بيانات كافية بعد. بدأ Tube360 العد من الإصدار 5.7.6: شاهد بعض الفيديوهات ثم عد.";
+    case Key::RecapEmpty: return "لا توجد بيانات كافية بعد. بدأ العد من الإصدار 5.7.6 من التطبيق الأصلي: شاهد بعض الفيديوهات ثم عد.";
     case Key::RecapReady: return "جاهز";
     case Key::RecapReadyBody: return "نظرة سريعة على ما شاهدته هذا العام.";
     case Key::RecapLater: return "لاحقًا";
@@ -223,7 +223,7 @@ inline const char* arabic(Key key) {
     case Key::SettingMusicSync: return "كلمات متزامنة (كاريوكي)";
     case Key::MusicSyncHelp: return "يبحث الكاريوكي عن عنوان الأغنية والفنان في lrclib.net للحصول على كلمات متزامنة.";
     case Key::SettingMusicButtons: return "أزرار الأغنية";
-    case Key::PhonePanelTitle: return "استخدم هاتفك مع Tube360";
+    case Key::PhonePanelTitle: return "استخدم هاتفك مع Nexus";
     case Key::PhonePanelSub: return "اختر طريقة ربط هاتفك. كلتاهما تعملان على نفس شبكة Wi-Fi.";
     case Key::PhoneRecommended: return "موصى به";
     case Key::PhoneRemoteTitle1: return "تحكم في Xbox";
@@ -470,7 +470,7 @@ inline const char* arabic(Key key) {
     case Key::ProgMissionBonus: return "أكمل الثلاث لتحصل على مكافأة";
     case Key::ProgMisMinutes: return "شاهد %d دقيقة من الفيديو";
     case Key::ProgMisVideos: return "شاهد %d فيديو";
-    case Key::ProgMisDays: return "افتح Tube360 في %d أيام";
+    case Key::ProgMisDays: return "افتح Nexus في %d أيام";
     case Key::ProgMisGoals: return "حقق الهدف اليومي %d مرات";
     case Key::ProgMisXp: return "اكسب %d نقطة خبرة";
     case Key::ProgAchVideo1: return "شاهد أول فيديو لك";
@@ -526,7 +526,7 @@ inline const char* arabic(Key key) {
     case Key::ProgNoServer: return "الترتيب غير متاح بعد";
     case Key::ProgEmpty: return "لا أحد هنا بعد. كن الأول!";
     case Key::ProgWeekReset: return "نقاط هذا الأسبوع · يُعاد كل اثنين";
-    case Key::ProgGlobalNote: return "مجموع النقاط لكل أجهزة Tube360";
+    case Key::ProgGlobalNote: return "مجموع النقاط لكل الأجهزة المشاركة";
     case Key::ProgRefresh: return "تحديث";
     case Key::ProgAccent: return "لون التطبيق";
     case Key::ProgEffect: return "تأثير الصفحة الرئيسية";
@@ -534,9 +534,9 @@ inline const char* arabic(Key key) {
     case Key::ProgInUse: return "قيد الاستخدام";
     case Key::ProgRename: return "لقب جديد";
     case Key::ProgNextUnlock: return "الفتح التالي";
-    case Key::ProgWelcomeTitle: return "مرحبًا بك في تقدم Tube360!";
+    case Key::ProgWelcomeTitle: return "مرحبًا بك في تقدم Nexus!";
     case Key::ProgWelcome1: return "اكسب نقاطًا بمشاهدة الفيديوهات واستخدام التطبيق";
-    case Key::ProgWelcome2: return "افتح Tube360 كل يوم للحفاظ على سلسلتك";
+    case Key::ProgWelcome2: return "افتح Nexus كل يوم للحفاظ على سلسلتك";
     case Key::ProgWelcome3: return "ارتقِ بالمستوى واحصل على رتب وافتح ألوانًا وتأثيرات";
     case Key::ProgWelcome4: return "نافس في جدول الأسبوع والترتيب العالمي";
     case Key::ProgStart: return "ابدأ الدليل";
@@ -588,7 +588,7 @@ inline const char* arabic(Key key) {
     case Key::MonitorTipGpu: return "الرسوميات مشغولة.";
     case Key::MonitorTipRam: return "ذاكرة قليلة.";
     case Key::None: return "";
-    case Key::LauncherOpening: return "Tube360 – جارٍ الفتح…";
+    case Key::LauncherOpening: return "Nexus – جارٍ الفتح…";
     case Key::UpdateAvailable: return "تحديث · ";
     case Key::Updates: return "تحديثات التطبيق";
     case Key::UpdateInstalled: return "المثبت · ";
@@ -597,7 +597,7 @@ inline const char* arabic(Key key) {
     case Key::UpdateCheckFailed: return "تعذّر فحص التحديثات. اضغط X للمحاولة.";
     case Key::UpdateDownload: return "تحديث";
     case Key::UpdateDownloading: return "جارٍ التنزيل والتحقق…";
-    case Key::UpdateNextStart: return "سيُثبّت التحديث عند فتح Tube360 مجددًا.";
+    case Key::UpdateNextStart: return "سيُثبّت التحديث عند فتح Nexus مجددًا.";
     case Key::YourVideos: return "فيديوهاتك";
     case Key::NoUploads: return "لا توجد فيديوهات مرفوعة بعد. تظهر هنا الفيديوهات التي ترفعها إلى قناتك، بما فيها الخاصة وغير المدرجة.";
     case Key::TextNormal: return "عادي";
@@ -605,7 +605,7 @@ inline const char* arabic(Key key) {
     case Key::TextLarger: return "أكبر";
     case Key::SettingVolume: return "مستوى صوت الفيديو";
     case Key::VolumeHelp: return "مستوى صوت الفيديوهات والموسيقى على التلفاز، بخطوات من 5. اليسار واليمين لتغييره. 100% هو الصوت الأصلي للفيديو.";
-    case Key::QuitTitle: return "الخروج من Tube360؟";
+    case Key::QuitTitle: return "الخروج من Nexus؟";
     case Key::AnswerYes: return "نعم، خروج";
     case Key::AnswerNo: return "لا";
     case Key::ShelfChannel: return "من القناة";
@@ -647,12 +647,12 @@ inline const char* arabic(Key key) {
     case Key::UpdateCheckingTitle: return "جارٍ البحث عن تحديثات";
     case Key::UpdateDownloadingTitle: return "جارٍ التنزيل";
     case Key::UpdateRestartNow: return "أعد التشغيل الآن";
-    case Key::UpdateRestartHint: return "سيُغلق Tube360 ويفتح من جديد بالإصدار الجديد.";
+    case Key::UpdateRestartHint: return "سيُغلق Nexus ويفتح من جديد بالإصدار الجديد.";
     case Key::UpdateRestarting: return "جارٍ إعادة التشغيل…";
     case Key::UpdateSaving: return "جارٍ حفظ التحديث على الجهاز…";
-    case Key::UpdateCloseApp: return "أغلق Tube360";
-    case Key::UpdateReopenNote: return "أغلق Tube360 وافتحه مجددًا بنفسك لتثبيت الإصدار الجديد.";
-    case Key::UpdateClosing: return "جارٍ إغلاق Tube360… افتحه مجددًا لإكمال التحديث.";
+    case Key::UpdateCloseApp: return "أغلق Nexus";
+    case Key::UpdateReopenNote: return "أغلق Nexus وافتحه مجددًا بنفسك لتثبيت الإصدار الجديد.";
+    case Key::UpdateClosing: return "جارٍ إغلاق Nexus… افتحه مجددًا لإكمال التحديث.";
     case Key::ThanksTitle: return "شكرًا على التحديث!";
     case Key::ThanksVersion: return "لديك الآن الإصدار";
     case Key::ThanksGo: return "هيا بنا";
@@ -661,7 +661,7 @@ inline const char* arabic(Key key) {
     case Key::Fps75Line: return "غير معتمد، مرحلة تجريبية، غير مستحسن. يرسل Xbox 360 إشارة 60 هرتز إلى التلفاز فلن ترى أكثر من 60؛ ويعمل الجهاز بجهد أكبر وقد ترتفع حرارته كثيرًا.";
     case Key::UpdateVersionsWord: return "إصدارات";
     case Key::Fps75Toast: return "75 إطارًا تجريبي: راقب حرارة الجهاز";
-    case Key::UpdateReady: return "التحديث جاهز · أعد فتح Tube360";
+    case Key::UpdateReady: return "التحديث جاهز · أعد فتح Nexus";
     case Key::UpdateFailed: return "تعذّر التحقق أو الحفظ. حاول مجددًا.";
     case Key::UpdateSetup: return "ثبّت حزمة التطبيق كاملة لتفعيل التحديثات.";
     case Key::ServerOriginal: return "الخادم · أصلي";
@@ -1057,7 +1057,7 @@ inline const char* arabic(Key key) {
     case Key::DNSFailed: return "فشل DNS. تحقق من إعدادات DNS للشبكة.";
     case Key::NetworkFailed: return "لا يوجد اتصال. تحقق من الكابل أو شبكة Wi-Fi.";
     case Key::YouTubeRefused: return "رفض YouTube الطلب. حاول لاحقًا.";
-    case Key::StartupTitle: return "تعذّر بدء Tube360";
+    case Key::StartupTitle: return "تعذّر بدء Nexus";
     case Key::StartupSDL: return "فشلت تهيئة وحدة التحكم أو الصوت.";
     case Key::StartupVideo: return "فشلت تهيئة الفيديو أو معالج الرسومات.";
     case Key::StartupFonts: return "خطوط مفقودة أو غير صالحة:";
@@ -1107,7 +1107,7 @@ inline const char* arabic(Key key) {
     case Key::SettingShowShorts: return "عرض Shorts";
     case Key::SettingShortsRow: return "في صف";
     case Key::SettingShortsHide: return "إخفاء";
-    case Key::ErrorReportsOnHint: return "إذا تعطل التطبيق، يُرسل تقرير منظف إلى Tube360 Ultra عند فتحه مرة أخرى";
+    case Key::ErrorReportsOnHint: return "إذا تعطل التطبيق، يُرسل تقرير منظف إلى خدمة تقارير خارجية عند فتحه مرة أخرى";
     case Key::ErrorReportsOffHint: return "تقارير الأخطاء متوقفة: لا يُرسل شيء";
     case Key::ErrorReportsFork: return "تقارير الأخطاء متوقفة في هذه النسخة: لا يُرسل شيء";
     case Key::SettingErrorReports: return "تقارير الأخطاء";

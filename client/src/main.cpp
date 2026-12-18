@@ -1436,7 +1436,7 @@ static void drawRecap(gfx::Gfx& g, RecapView& v, const gfx::Tex* thumb, i18n::La
   const std::string yearS = std::to_string(v.year);
   switch (kind) {
     case RecapView::INTRO: case RecapView::EMPTY: {
-      gfx::text(g, ui::F_SMALL, "TUBE360 ULTRA", X, 200 + rise(0), ui::alpha(soft, pop(0) * open));
+      gfx::text(g, ui::F_SMALL, "NEXUS", X, 200 + rise(0), ui::alpha(soft, pop(0) * open));
       gfx::text(g, ui::F_CODE, std::string(tr(K::RecapYour)) + " " + yearS, X, 230 + rise(.2f), ui::alpha(white, pop(.2f) * open));
       if (kind == RecapView::INTRO) gfx::text(g, ui::F_BIG, tr(K::RecapSubtitle), X, 340 + rise(.45f), ui::alpha(white, pop(.45f) * open));
       else {
