@@ -23,7 +23,7 @@ def run(name,ms,**extra):
     with Image.open(image) as im:im.save(proofs/(name+'.png'))
     image.unlink()
     return log
-requested=sys.argv[2:] or ['recovery','recovery-seek','preview','release','paused']
+requested=sys.argv[2:] or ['recovery','recovery-seek','stall-watchdog','stall-audio','preview','release','paused']
 if 'recovery' in requested:
     log=run('recovery',65000,XT_QUALITY_SLOW_MS='2000',XT_QUALITY_RECOVER_MS='25000')
     down=re.search(r'fonte 1080p.* -> 720p',log);up=re.search(r'fonte 720p.* -> 1080p',log)
@@ -38,6 +38,23 @@ if 'recovery-seek' in requested:
     assert 'busca: soltou em 0.000' in log,log[-3000:]
     assert re.search(r'fonte 720p.* -> 1080p',log),'cached seek lost original quality ceiling\n'+log[-4000:]
     print('PASS real player: cached seek at reduced quality still returns to 1080',flush=True)
+if 'stall-watchdog' in requested:
+    log=run('stall-watchdog',20000,XT_TEST_FAULT='freeze',XT_TEST_FAULT_AT='2')
+    assert 'teste: congelando a decodificacao' in log,log[-3000:]
+    restart=re.search(r'console: recuperacao \d+ \(congelado\)',log)
+    assert restart,'frozen direct video did not trigger recovery\n'+log[-4000:]
+    assert 'recuperacao primeiro quadro' in log[restart.end():],'no video frame after decoder recovery\n'+log[-4000:]
+    print('PASS real player: frozen decoder restarts and presents a frame',flush=True)
+if 'stall-audio' in requested:
+    log=run('stall-audio',20000,XT_TEST_FAULT='video-freeze',XT_TEST_FAULT_AT='2')
+    assert 'teste: congelando somente o video' in log,log[-4000:]
+    restart=re.search(r'console: recuperacao \d+ \(congelado\)',log)
+    assert restart,'video freeze with audio did not trigger recovery\n'+log[-4000:]
+    before=log[:restart.start()]
+    clocks=[int(ms) for ms in re.findall(r'teste: video parado; audio amostras=\d+ relogio_ms=(\d+) audivel=1',before)]
+    assert len(clocks)>=2 and max(clocks)-min(clocks)>=1000,'audio clock did not advance during video freeze\n'+before[-4000:]
+    assert 'recuperacao primeiro quadro' in log[restart.end():],'no video frame after audio-only stall recovery\n'+log[-4000:]
+    print('PASS real player: video freezes while audio advances; watchdog restarts video',flush=True)
 if 'preview' in requested:
     log=run('seek-preview',5300,XT_KEYS_MS='700',XT_KEYS='....rrrr.')
     assert 'busca: segurando 1' in log and 'busca: soltou' not in log,log[-3000:]
@@ -46,7 +63,9 @@ if 'release' in requested:
     log=run('seek-release',9000,XT_KEYS_MS='700',XT_KEYS='....rrrr.')
     seeks=re.findall(r'busca: soltou em ([\d.]+)',log)
     assert len(seeks)==1 and float(seeks[0])>25,seeks
-    print('PASS held trigger: one seek on release, target',seeks[0],flush=True)
+    capture=re.search(r'captura:.*posição ([\d.]+)',log)
+    assert capture and float(capture[1])>=float(seeks[0]),'playback did not reach seek target\n'+log[-4000:]
+    print('PASS held trigger: seek reaches target',seeks[0],'and advances to',capture[1],flush=True)
 if 'paused' in requested:
     log=run('seek-paused',9000,XT_KEYS_MS='700',XT_KEYS='...Arrrr.')
     seeks=re.findall(r'busca: soltou em ([\d.]+)',log)
