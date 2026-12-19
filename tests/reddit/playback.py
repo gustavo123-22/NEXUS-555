@@ -5,6 +5,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from PIL import Image
 root=Path(__file__).resolve().parents[2]
 base=Path(sys.argv[1]).resolve();assets=base/'assets';assets.mkdir(parents=True,exist_ok=True)
@@ -12,23 +13,28 @@ for font in (root/'client/assets').glob('inter-*.ttf'):shutil.copy(font,assets)
 (assets/'settings.txt').write_text('lang=pt\nserver=off\nsound=tv\nvideo_mode=1080p30\noutput_height=720\n')
 proofs=base/'proofs';proofs.mkdir(exist_ok=True)
 def run(name,ms,**extra):
-    # Os casos compartilham assets, mas cada sessão deve testar o player desde o início.
-    (assets/'local-library.json').write_text('{"version":1,"later":[],"history":[]}\n')
-    env={**os.environ,'HOME':str(base),'XDG_CACHE_HOME':str(base/'cache'),'SDL_VIDEO_DRIVER':'offscreen','SDL_AUDIO_DRIVER':'dummy','XT_CAST_DISABLE':'1','XT_ASSETS':str(assets),'XT_QUALITY_FIXTURES':str(base/'media'),'XT_PLAY':'4p_9OPKgcDE','XT_SHOT':str(proofs/(name+'.ppm')),'XT_SHOT_MS':str(ms),**extra}
-    for key in ('XT_YT_REPLAY','XT_CATALOG_REPLAY','XT_SERVER'):env.pop(key,None)
-    try:
-        result=subprocess.run([str(root/'client/build/tube360-quality-fixture')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=ms/1000+40)
-    except subprocess.TimeoutExpired as exc:
-        partial=exc.stdout or b''
-        log=partial.decode(errors='replace') if isinstance(partial,bytes) else str(partial)
-        (proofs/(name+'.log')).write_text(log)
-        raise AssertionError(f'{name} fixture timed out after {exc.timeout}s; partial player output follows:\n{log[-10000:]}') from exc
-    log=result.stdout.decode(errors='replace');(proofs/(name+'.log')).write_text(log)
-    assert result.returncode==0,(name,result.returncode,log[-2000:])
-    image=proofs/(name+'.ppm');assert image.exists(),name
-    with Image.open(image) as im:im.save(proofs/(name+'.png'))
-    image.unlink()
-    return log
+    # Isola sessões diferentes, mas conserva o cache durante seeks da mesma sessão.
+    with tempfile.TemporaryDirectory(prefix=f'.{name}-',dir=base) as temporary:
+        case_assets=Path(temporary)
+        for source in [*assets.glob('inter-*.ttf'),assets/'settings.txt',assets/'board-sim.txt']:
+            if source.is_file():shutil.copy(source,case_assets)
+        (case_assets/'local-library.json').write_text('{"version":1,"later":[],"history":[]}\n')
+        env={**os.environ,'HOME':str(base),'XDG_CACHE_HOME':str(base/'cache'),'SDL_VIDEO_DRIVER':'offscreen','SDL_AUDIO_DRIVER':'dummy','XT_CAST_DISABLE':'1','XT_ASSETS':str(case_assets),'XT_QUALITY_FIXTURES':str(base/'media'),'XT_PLAY':'4p_9OPKgcDE','XT_SHOT':str(proofs/(name+'.ppm')),'XT_SHOT_MS':str(ms),**extra}
+        env['XT_TEST_EXIT_ON_STARTUP_ERROR']='1'
+        for key in ('XT_YT_REPLAY','XT_CATALOG_REPLAY','XT_SERVER'):env.pop(key,None)
+        try:
+            result=subprocess.run([str(root/'client/build/tube360-quality-fixture')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=ms/1000+40)
+        except subprocess.TimeoutExpired as exc:
+            partial=exc.stdout or b''
+            log=partial.decode(errors='replace') if isinstance(partial,bytes) else str(partial)
+            (proofs/(name+'.log')).write_text(log)
+            raise AssertionError(f'{name} fixture timed out after {exc.timeout}s; partial player output follows:\n{log[-10000:]}') from exc
+        log=result.stdout.decode(errors='replace');(proofs/(name+'.log')).write_text(log)
+        assert result.returncode==0,(name,result.returncode,log[-2000:])
+        image=proofs/(name+'.ppm');assert image.exists(),name
+        with Image.open(image) as im:im.save(proofs/(name+'.png'))
+        image.unlink()
+        return log
 requested=sys.argv[2:] or ['recovery','recovery-seek','stall-watchdog','stall-audio','preview','release','paused']
 if 'recovery' in requested:
     log=run('recovery',65000,XT_QUALITY_SLOW_MS='2000',XT_QUALITY_RECOVER_MS='25000')
@@ -42,6 +48,7 @@ if 'recovery' in requested:
 if 'recovery-seek' in requested:
     log=run('recovery-after-seek',65000,XT_QUALITY_SLOW_MS='2000',XT_QUALITY_RECOVER_MS='25000',XT_KEYS_MS='7000',XT_KEYS='..l..')
     assert 'busca: soltou em 0.000' in log,log[-3000:]
+    assert re.search(r'cache: video [1-9]\d* pedacos do disco',log.split('busca: soltou em 0.000',1)[1]),'seek did not reuse video cache'
     assert re.search(r'fonte 720p.* -> 1080p',log),'cached seek lost original quality ceiling\n'+log[-4000:]
     print('PASS real player: cached seek at reduced quality still returns to 1080',flush=True)
 if 'stall-watchdog' in requested:
