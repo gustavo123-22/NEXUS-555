@@ -12,12 +12,7 @@ layout(location = 0) in vec2 vUv;
 layout(location = 1) in vec4 vColor;
 layout(location = 0) out vec4 outColor;
 void main() {
-  float luma;
-  vec2 offset = draw.filterStep.xy;
-  if (draw.filterStep.x > 0.0) {
-    luma = (texture(texY, vUv - offset).r + texture(texY, vUv + offset).r +
-            texture(texY, vUv + vec2(offset.x, -offset.y)).r + texture(texY, vUv + vec2(-offset.x, offset.y)).r) * .25;
-  } else luma = texture(texY, vUv).r;
+  float luma = texture(texY, vUv).r;
   float y = (luma - draw.params.w) * draw.params.z;
   float cb = texture(texCb, vUv).r - 128.0/255.0;
   float cr = texture(texCr, vUv).r - 128.0/255.0;
