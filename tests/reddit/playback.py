@@ -16,7 +16,13 @@ def run(name,ms,**extra):
     (assets/'local-library.json').write_text('{"version":1,"later":[],"history":[]}\n')
     env={**os.environ,'HOME':str(base),'XDG_CACHE_HOME':str(base/'cache'),'SDL_VIDEO_DRIVER':'offscreen','SDL_AUDIO_DRIVER':'dummy','XT_CAST_DISABLE':'1','XT_ASSETS':str(assets),'XT_QUALITY_FIXTURES':str(base/'media'),'XT_PLAY':'4p_9OPKgcDE','XT_SHOT':str(proofs/(name+'.ppm')),'XT_SHOT_MS':str(ms),**extra}
     for key in ('XT_YT_REPLAY','XT_CATALOG_REPLAY','XT_SERVER'):env.pop(key,None)
-    result=subprocess.run([str(root/'client/build/tube360-quality-fixture')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=ms/1000+40)
+    try:
+        result=subprocess.run([str(root/'client/build/tube360-quality-fixture')],env=env,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=ms/1000+40)
+    except subprocess.TimeoutExpired as exc:
+        partial=exc.stdout or b''
+        log=partial.decode(errors='replace') if isinstance(partial,bytes) else str(partial)
+        (proofs/(name+'.log')).write_text(log)
+        raise AssertionError(f'{name} fixture timed out after {exc.timeout}s; partial player output follows:\n{log[-10000:]}') from exc
     log=result.stdout.decode(errors='replace');(proofs/(name+'.log')).write_text(log)
     assert result.returncode==0,(name,result.returncode,log[-2000:])
     image=proofs/(name+'.ppm');assert image.exists(),name
