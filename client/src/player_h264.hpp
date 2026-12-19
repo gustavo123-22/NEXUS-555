@@ -407,21 +407,41 @@ inline void Player::decodeOriginal() {
   };
   bool videoEnd = false, audioEnd = !separate.audio;
   int uiYield = -1;
+#ifndef __XSDK__
+  bool testVideoFreeze = false;
+  uint64_t testAudioLogAt = 0;
+#endif
   while (r >= 0 && !stop) {
 #ifndef __XSDK__
-    // Só na bancada do PC: XT_TEST_FAULT=403|freeze, XT_TEST_FAULT_AT=segundos, XT_TEST_FAULT_N=vezes. Testa as recuperações da 6.6.1.
+    // Falhas exclusivas da bancada PC; video-freeze mantém o AAC e o relógio de áudio ativos.
     static const char* faultKind = std::getenv("XT_TEST_FAULT");
     static int faultLeft = faultKind && std::getenv("XT_TEST_FAULT_N") ? std::atoi(std::getenv("XT_TEST_FAULT_N")) : 1;
     static const double faultAt = std::getenv("XT_TEST_FAULT_AT") ? std::atof(std::getenv("XT_TEST_FAULT_AT")) : 20.0;
     if (faultKind && faultLeft > 0 && direct && videoFile && position() >= faultAt) {
       --faultLeft;
       if (std::strcmp(faultKind, "freeze") == 0) { LOG("teste: congelando a decodificacao em %.3f s", position()); while (!stop) SDL_Delay(50); break; }
-      LOG("teste: HTTP 403 simulado em %.3f s (restam %d)", position(), faultLeft);
-      videoFile->status = 403; r = AVERROR(EIO); break;
+      if (std::strcmp(faultKind, "video-freeze") == 0 && separate.audio) {
+        testVideoFreeze = true;
+        LOG("teste: congelando somente o video em %.3f s", position());
+      } else {
+        LOG("teste: HTTP 403 simulado em %.3f s (restam %d)", position(), faultLeft);
+        videoFile->status = 403; r = AVERROR(EIO); break;
+      }
     }
 #endif
     if (int(uiBusy.load()) != uiYield) { uiYield = uiBusy.load(); h264::ffmpeg_workers_yield_ui(uiYield); }
     bool readAudio = !audioEnd && (videoEnd || audioQueuedSec() < audioReserve);
+#ifndef __XSDK__
+    if (testVideoFreeze && !readAudio) {
+      uint64_t now = SDL_GetTicks();
+      if (now >= testAudioLogAt) {
+        testAudioLogAt = now + 1000;
+        LOG("teste: video parado; audio amostras=%d relogio_ms=%d audivel=%d", SDL_GetAtomicInt(&pushed), masterMs.load(), int(audible.load()));
+      }
+      SDL_Delay(5);
+      continue;
+    }
+#endif
     if (readAudio && broadcast && !videoEnd && packed.cursor == packed.bytes.size()) {
       SDL_LockMutex(mu);
       // O produtor pode estar enchendo o anel de vídeo antes de chegar ao próximo AAC.

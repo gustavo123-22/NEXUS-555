@@ -127,11 +127,13 @@ struct Player {
   // até 2 recuperações por vídeo: espera um pouco, apaga o cache desse vídeo e pede as URLs com sessão nova.
   int recoveries = 0; std::string recoveriesFor; uint64_t retryAt = 0; bool stallNoted = false;
   double wdPos = -1; uint64_t wdMs = 0;  // vigia: última posição que andou e quando
+  bool recoveryFramePending = false;
   std::atomic<bool> freshClient{false};
   void recover(const char* why) {
     const unsigned dropped = diskcache::media.dropPrefix("m:" + id + ":");
     diskcache::memo.drop(id);
     LOG("console: recuperacao %d (%s) em %.3f s, %u pedacos do cache apagados, sessao nova", recoveries, why, position(), dropped);
+    recoveryFramePending = true;
     freshClient = true;
     start(srv, id, position(), title, duration, quality, speakerRequested, true, true);
   }
@@ -850,13 +852,13 @@ struct Player {
       return nullptr;
     }
     // 6.6.1: vídeo do console parado sem quadro novo (ex. pedaço estragado no cache): reabre sozinho onde estava
-    // Mede a posição (serve também para música sem imagem): 12 s parada depois de já ter andado; 25 s se ainda não andou.
+    // Mede a posição (serve também para música sem imagem): 7 s sem avanço depois do primeiro quadro; 25 s na abertura.
     if (direct && !live && !speakerRequested) {
       const double at = position();
       if (paused || (state != PLAYING && state != BUFFERING) || std::fabs(at - wdPos) > 0.05) { wdPos = at; wdMs = ms; }
     }
     if (direct && !live && !paused && !speakerRequested && (state == PLAYING || state == BUFFERING) &&
-        ms - wdMs > (lastFrameMs || wdPos > startAt + 0.5 ? 12000u : 25000u)) {
+        ms - wdMs > (lastFrameMs || wdPos > startAt + 0.5 ? 7000u : 25000u)) {
       if (recoveries < 2) { ++recoveries; LOG("console: parado ha %.1f s em %.3f s", (ms - wdMs) / 1000.0, wdPos); recover("congelado"); return nullptr; }
       if (!stallNoted) { stallNoted = true; LOG("console: ainda sem quadro novo; recuperacoes esgotadas"); }
     }
@@ -996,6 +998,7 @@ struct Player {
     }
     if (show) {
       actualHeight = show->h; actualFps = show->sourceFps;
+      if (recoveryFramePending) { LOG("console: recuperacao primeiro quadro pts=%.3f", show->pts); recoveryFramePending = false; }
       if (!shownFrames) LOG("primeiro quadro: %llu ms, pts %.3f, live %d, som %s", (unsigned long long)(ms - openedMs),
                             show->pts, (int)live.load(), tracking ? "Nest" : "TV");
       lastFrameMs = ms; shownFrames++; if (state == BUFFERING || state == CONNECTING) state = PLAYING;

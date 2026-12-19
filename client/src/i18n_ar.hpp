@@ -960,6 +960,14 @@ inline const char* arabic(Key key) {
     case Key::SettingSelector: return "نمط المؤشر";
     case Key::SelectorRgb: return "RGB";
     case Key::SelectorClassic: return "كلاسيكي (أبيض)";
+    case Key::SettingVideoBorder: return "إطار بطاقة الفيديو";
+    case Key::VideoBorderRgb: return "RGB";
+    case Key::VideoBorderViolet: return "بنفسجي";
+    case Key::VideoBorderBlue: return "أزرق";
+    case Key::VideoBorderCyan: return "سماوي";
+    case Key::VideoBorderGreen: return "أخضر";
+    case Key::VideoBorderOrange: return "برتقالي";
+    case Key::VideoBorderWhite: return "أبيض";
     case Key::SettingPlayerBar: return "نمط شريط المشغل";
     case Key::BarClassic: return "كلاسيكي";
     case Key::BarGlass: return "زجاجي";

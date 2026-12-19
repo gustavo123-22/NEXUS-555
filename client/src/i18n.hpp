@@ -600,6 +600,9 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
   X(SettingSelector, "Selector style", "Estilo do seletor", "Estilo del selector") \
   X(SelectorRgb, "RGB", "RGB", "RGB") \
   X(SelectorClassic, "Classic (white)", "Clássico (branco)", "Clásico (blanco)") \
+  X(SettingVideoBorder, "Video card borders", "Bordas dos vídeos", "Bordes de los vídeos") \
+  X(VideoBorderRgb, "RGB", "RGB", "RGB") X(VideoBorderViolet, "Violet", "Violeta", "Violeta") X(VideoBorderBlue, "Blue", "Azul", "Azul") \
+  X(VideoBorderCyan, "Cyan", "Ciano", "Cian") X(VideoBorderGreen, "Green", "Verde", "Verde") X(VideoBorderOrange, "Orange", "Laranja", "Naranja") X(VideoBorderWhite, "White", "Branco", "Blanco") \
   X(SettingPlayerBar, "Player bar style", "Estilo da barra do player", "Estilo de la barra del reproductor") \
   X(BarClassic, "Classic", "Clássico", "Clásico") \
   X(BarAndroid, "Android", "Android", "Android") \

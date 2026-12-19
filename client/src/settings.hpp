@@ -6,6 +6,7 @@
 #include "i18n.hpp"
 #include "playback_mode.hpp"
 #include "sponsorblock.hpp"
+#include "video_border.hpp"
 
 // Opções de fotogramas por segundo. No Xbox a saída de vídeo é sempre 60 Hz (50 em PAL) e cada quadro só troca num
 // retraço, então 75 não mostraria nada a mais: lá só existem 30, 45 e 60.
@@ -40,6 +41,7 @@ struct Settings {
   int hintStyle = 2;  // pistas do reprodutor: 0 clássicas, 1 mini controle, 2 controle que aponta, 3 botão animado
   int playerBar = 1;  // estilo da barra do player: 0 clássico, 1 android, 2 vidro, 3 mínimo, 4 x360, 5 neon
   int androidColor = 1;  // cor do estilo Android: 0 rosado, 1 vermelho, 2 azul, 3 roxo, 4 rgb
+  int videoBorder = video_border::RGB;  // borda dos cartões de vídeo; independente do estilo geral do seletor
   int ultraStyle = 3;  // selo ULTRA ao lado do nome: 0 arco-íris, 1 vermelho, 2 máquina, 3 dourado, 4 Xbox, 5 ola, 6 glitch
   int intro = 4;  // intro de abertura: 0 desligada, 1..8 vídeo (intro::), 9 aleatória
   int settingsLayout = 2;  // tela de Configurações: 0 abas LB/RB, 1 categorias + detalhe, 2 mosaico de cartões
@@ -83,6 +85,7 @@ struct Settings {
         else if (key == "shorts") hideShorts = val == "hide";
         else if (key == "error_reports") errorReports = val != "off";
         else if (key == "selector") rgbSelector = val != "classic";
+        else if (key == "video_border") { const int p = video_border::fromName(val); if (p >= 0) videoBorder = p; }
         else if (key == "music_mini") musicMini = val == "off" ? 0 : val == "disc" ? 2 : val == "island" ? 3 : 1;
         else if (key == "menu_icons") menuIcons = val == "classic" ? 0 : val == "media" ? 1 : val == "tiles" ? 3 : 2;
         else if (key == "seek_preview") seekPreview = val != "off";
@@ -189,6 +192,7 @@ struct Settings {
     ok = ok && std::fprintf(f,"seek_preview=%s\nmost_watched=%s\nhint_style=%s\n",seekPreview ? "on" : "off",mostWatched ? "on" : "off",
                             hintStyle == 0 ? "classic" : hintStyle == 1 ? "mini" : hintStyle == 3 ? "animated" : "pointer") > 0;
     ok = ok && std::fprintf(f,"shorts=%s\nerror_reports=%s\nui_sounds=%s\nselector=%s\nplayer_bar=%s\nandroid_color=%s\n",hideShorts ? "hide" : "row",errorReports ? "on" : "off",uiSounds == 0 ? "off" : uiSounds == 2 ? "bubble" : "classic",rgbSelector ? "rgb" : "classic",barNames[std::clamp(playerBar,0,5)],colorNames[std::clamp(androidColor,0,4)]) > 0;
+    ok = ok && std::fprintf(f,"video_border=%s\n",video_border::name(std::clamp(videoBorder,0,video_border::COUNT-1))) > 0;
     ok = ok && std::fprintf(f,"music_level=%s\nmusic_fade=%d\nmusic_visual=%s\nmusic_sync=%s\nmusic_buttons=%d\nvis_bars=%s\nvis_aura=%s\nvis_pulse=%s\nvis_eq=%s\n",musicLevel ? "on" : "off",musicFade,musicVisual ? "on" : "off",musicSync ? "on" : "off",musicButtons,visBars ? "on" : "off",visAura ? "on" : "off",visPulse ? "on" : "off",visEq ? "on" : "off") > 0;
     { static const char* const miniNames[4] = {"off", "card", "disc", "island"}; ok = ok && std::fprintf(f, "music_mini=%s\n", miniNames[std::clamp(musicMini, 0, 3)]) > 0; }
     { static const char* const iconNames[4] = {"classic", "media", "gamer", "tiles"}; ok = ok && std::fprintf(f, "menu_icons=%s\n", iconNames[std::clamp(menuIcons, 0, 3)]) > 0; }

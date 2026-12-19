@@ -50,6 +50,8 @@
 #include "year_stats.hpp"
 #include "pad_image.hpp"
 #include "settings.hpp"
+#include "history_recommendations.hpp"
+#include "video_border.hpp"
 #include "audio_track_label.hpp"
 #include "account.hpp"
 #include "progress.hpp"
@@ -995,6 +997,18 @@ static void rgbRing(gfx::Gfx& g, float x, float y, float w, float h, float radiu
   float rh = std::min(h + 2 * thick, maxBottom - (y - thick));
   if (rh > 0) gfx::rectGradHollow(g, x - thick, y - thick, w + 2 * thick, rh, c0, c1, c2, c3, radius + thick, 1, hx0, hy0, hx1, hy1);
 }
+static void videoRing(gfx::Gfx& g, float x, float y, float w, float h, float radius, float alpha, int palette, float maxBottom = 646) {
+  palette = std::clamp(palette, 0, video_border::COUNT - 1);
+  if (palette == video_border::RGB) { rgbRing(g, x, y, w, h, radius, alpha, maxBottom); return; }
+  if (alpha <= 0.01f) return;
+  const float thick = 4;
+  const float rh = std::min(h + 2 * thick, maxBottom - (y - thick));
+  if (rh <= 0) return;
+  const float hb = std::min(y + h, maxBottom) - radius;
+  const float hx0 = x + radius, hy0 = y + radius, hx1 = x + w - radius, hy1 = hb;
+  const Color c = ui::alpha(rgb(video_border::colorRgb(palette)), alpha);
+  gfx::rectGradHollow(g, x - thick, y - thick, w + 2 * thick, rh, c, c, c, c, radius + thick, 1, hx0, hy0, hx1, hy1);
+}
 // Fundo de painel modal: véu escuro na tela + sombra + cartão. Com o cartão já opaco, o véu e a sombra pulam o
 // miolo que ele cobre (a 1080p, quase 1 milhão de pixels a menos por camada).
 static void panelBackdrop(gfx::Gfx& g, float dim, float x, float y, float w, float h, float radius, float sdx, float sdy, float blur, float shadowA, Color panel) {
@@ -1776,7 +1790,7 @@ static NextGeom nextGeom(float open, bool row) {
   return c;
 }
 static void drawNext(gfx::Gfx& g, NextView& v, bool visible, const std::vector<Video>& list, double left, double total,
-                     const std::function<const gfx::Tex*(const std::string&)>& thumb, i18n::Lang lang, uint64_t now) {
+                     const std::function<const gfx::Tex*(const std::string&)>& thumb, i18n::Lang lang, int borderPalette, uint64_t now) {
   auto tr = [&](K k) { return i18n::get(lang, k); };
   if (visible && v.open <= 0) v.openAt = now;
   v.open += ((visible ? 1.f : 0.f) - v.open) * ui::ease(visible ? .16f : .35f);
@@ -1815,7 +1829,7 @@ static void drawNext(gfx::Gfx& g, NextView& v, bool visible, const std::vector<V
   std::string sec = v.paused ? std::string(tr(K::NextPaused)) : std::string(tr(K::NextIn)) + std::to_string(num) + " s";
   gfx::text(g, ui::F_SMALL, sec, c.x + c.w - 36, c.y + 28, ui::alpha(ui::MUTED, a), 2);
 
-  rgbRing(g, v.rx, v.ry, v.rw, v.rh, f == 0 ? 18 : 14, a, ui::H);
+  videoRing(g, v.rx, v.ry, v.rw, v.rh, f == 0 ? 18 : 14, a, borderPalette, ui::H);
   // destaque
   float hk = std::clamp((now - v.heroAt) / 350.f, 0.f, 1.f);
   gfx::rect(g, c.hx, c.hy, c.hw, c.hh, ui::alpha(ui::SURFACE2, a), 18);
@@ -3734,7 +3748,10 @@ int run(int argc, char** argv) {
     const K queries[] = {K::MusicQuery, K::FootballQuery, K::GamesQuery, K::PodcastsQuery, K::NewsQuery};
     for (int i = 0; i < 5; i++) cats.push_back({tr(titles[i]), tr(queries[i]), {}});
     requestFeed(cats[0], 0);
-    if (loadHomeCache(cats[0].feed)) LOG("cache: Home guardada com %zu videos (atualizando)", cats[0].feed.items.size());
+    if (loadHomeCache(cats[0].feed)) {
+      if (!account.signedIn()) history_recommendations::prioritizeByRecentChannels(cats[0].feed.items, localUI.library.recent);
+      LOG("cache: Home guardada com %zu videos (atualizando)", cats[0].feed.items.size());
+    }
     if (inResults) requestFeed(results, 1, false, 0, true);
   };
   rebuildCats();
@@ -3757,6 +3774,7 @@ int run(int argc, char** argv) {
   // Chips de categoria: cápsula com mola (x/largura), rolagem suave da fileira e destaque por chip.
   float chipX = -1, chipW = 0, chipV = 0, chipAcc = 0, chipOff = 0, chipHot[64] = {};
   float homeRing[4] = {-1, 0, 0, 0}, homeRingTarget[4] = {}, homeRingAlpha = 0; bool homeRingShort = false, homeRingSeen = false;
+  uint64_t homeHistoryRankStamp = 0, homeHistoryRankRevision = 0;
   // Barra do player (maqueta): onda do progresso e rebote nas pontas.
   float barWave = 4; uint64_t barBumpAt = 0;
   // Largura e "lupa" de cada item com mola, raio do botão play do Android, dica que segue o foco.
@@ -3815,7 +3833,7 @@ int run(int argc, char** argv) {
   // estilo Android; 28 é o próprio layout. settingsRow = -1 enquanto se escolhe um grupo (categorias/mosaico).
   enum { SET_GROUPS = 8 };
   auto settingsGroupRows = [&](int gi) {
-    static const std::vector<int> base[SET_GROUPS] = {{0,33,5,14,8},{2,12,10,15,6,34,35,36},{24,49,50,51,52,53,30,18,3,13,4},{26,1,7,11},{25,20,27,19,47,21,28},{9,29,23,31,32},{22,16,17,37},{40,43,44,45,46,42,48,38,39,41}};
+    static const std::vector<int> base[SET_GROUPS] = {{0,33,5,14,8},{2,12,10,15,6,34,35,36},{24,49,50,51,52,53,30,18,3,13,4},{26,1,7,11},{25,20,27,19,47,21,54,28},{9,29,23,31,32},{22,16,17,37},{40,43,44,45,46,42,48,38,39,41}};
     std::vector<int> rows;
     for (int i : base[std::clamp(gi,0,SET_GROUPS-1)]) {
       if (i == 27 && settings.playerBar != barstyle::ANDROID) continue;
@@ -5040,6 +5058,9 @@ int run(int argc, char** argv) {
       Shelf* target = inResults && r.stamp == results.stamp ? &results : nullptr;
       for (auto& c : cats) if (r.stamp == c.stamp) target = &c;
       if (!target) continue;  // idioma, conta ou busca já mudou
+      if (!r.offset && target->kind == "home" && !cats.empty() && target == &cats[0] && r.feed.error == K::None && !r.feed.items.empty()) saveHomeCache(r.feed);
+      if (target->kind == "home" && !account.signedIn() && r.feed.error == K::None)
+        history_recommendations::prioritizeByRecentChannels(r.feed.items, localUI.library.recent);
       if (r.offset > 0) {
         target->feed.loadingMore = false;
         if (r.offset == (int)target->feed.items.size()) {
@@ -5052,8 +5073,7 @@ int run(int argc, char** argv) {
         }
       } else {
         if (!r.localAccount) r.feed.more = !r.feed.direct && r.feed.items.size() >= 24;
-        if (target->kind == "home" && target == &cats[0] && r.feed.error == K::None && !r.feed.items.empty()) saveHomeCache(r.feed);
-        else if (target->kind == "home" && target == &cats[0] && r.feed.error != K::None && !target->feed.items.empty()) {
+        if (target->kind == "home" && target == &cats[0] && r.feed.error != K::None && !target->feed.items.empty()) {
           target->feed.loading = false; continue;  // sem rede: fica a Home guardada
         }
         target->feed = std::move(r.feed);
@@ -6022,6 +6042,7 @@ int run(int argc, char** argv) {
         ui::playerBar=settings.playerBar; playerBarAt=now; saveSettings();
       }
       if (settingsRow==19 && (direction || in.hit(Input::A))) { settings.rgbSelector=!settings.rgbSelector; ui::rgbSelector=settings.rgbSelector; playerBarAt=now; saveSettings(); }
+      if (settingsRow==54 && (direction || in.hit(Input::A))) { settings.videoBorder=(settings.videoBorder+(direction<0?video_border::COUNT-1:1))%video_border::COUNT; playerBarAt=now; saveSettings(); }
       if (settingsRow==18 && (direction || in.hit(Input::A))) {
         // Desativado -> Clássico -> Bolha; o novo tema toca na hora como prévia.
         settings.uiSounds=(settings.uiSounds+(direction<0 ? 2 : 1))%3; uiSound.theme=settings.uiSounds; playerBarAt=now; saveSettings();
@@ -6894,6 +6915,11 @@ int run(int argc, char** argv) {
       const float heroH=std::clamp(646-rowH-26-stripY,150.f,250.f);
       const float topBase=strip ? stripBottom+26 : 150, top=topBase+(stripY+heroH+22-topBase)*heroAnim, clipTop=top-10;
       auto& grid=cur.feed.layout;
+      if (!inResults && cat==0 && !account.signedIn() && !cur.feed.loading && !cur.feed.items.empty() &&
+          (homeHistoryRankStamp != cur.stamp || homeHistoryRankRevision != localUI.library.revision)) {
+        history_recommendations::prioritizeByRecentChannels(cur.feed.items, localUI.library.recent);
+        homeHistoryRankStamp = cur.stamp; homeHistoryRankRevision = localUI.library.revision;
+      }
       if (!inResults && cat==0) {  // vídeo do dia: o primeiro do Início; se sumiu da lista (e o bônus não saiu), escolhe de novo
         bool present=false; for (const auto& v:cur.feed.items) present=present || progress.isDayVideo(v.id);
         if (!present) for (const auto& v:cur.feed.items) if (!v.shortForm && !v.id.empty()) { progress.pickDayVideo(v.id); break; }
@@ -6918,7 +6944,7 @@ int run(int argc, char** argv) {
           else { spring(homeRing[k],homeRingVel[k],homeRingTarget[k],300,22); if (std::abs(homeRingTarget[k]-homeRing[k])<.05f && std::abs(homeRingVel[k])<1) { homeRing[k]=homeRingTarget[k]; homeRingVel[k]=0; } }
         }
         if (homeRing[1]-24>=clipTop && homeRing[1]+homeRing[3]+32<=646) gfx::shadow(g,homeRing[0],homeRing[1]+10,homeRing[2],homeRing[3],14,22,.6f*homeRingAlpha);
-        rgbRing(g,homeRing[0],homeRing[1],homeRing[2],homeRing[3],homeRingShort ? 8 : 12,homeRingAlpha);
+        videoRing(g,homeRing[0],homeRing[1],homeRing[2],homeRing[3],homeRingShort ? 8 : 12,homeRingAlpha,settings.videoBorder);
       } else homeRing[0]=-1;
       // 6.7: de onde sai a EXP voando (centro do cartão focado)
       if (homeRingSeen && homeRing[0]>=0) { progressUI.flyFromX=homeRing[0]+homeRing[2]/2; progressUI.flyFromY=homeRing[1]+homeRing[3]/2; } else progressUI.flyFromX=-1;
@@ -7309,7 +7335,7 @@ int run(int argc, char** argv) {
       glow();
       // Configurações agrupadas: abas LB/RB (0), categorias + detalhe (1) ou mosaico de cartões (2). Tudo com mola,
       // entrada em cascata, pulso ao apertar A e ícones animados; com Animações desligadas tudo vai direto ao destino.
-      const K labels[] = {K::YouTubeAccount,K::VideosPerRow,K::DefaultQuality,K::Sound,K::SpeakerSync,K::Language,K::SleepTimer,K::SettingShowShorts,K::SettingErrorReports,K::DisplayOutput,K::AudioPreference,K::LargeText,K::VideoFit,K::SearchSpeakers,K::Updates,K::SponsorBlock,K::ClearLocalHistory,K::ClearLocalLater,K::SettingUiSounds,K::SettingSelector,K::SettingPlayerBar,K::SettingAnimations,K::SettingCache,K::SettingMonitor,K::SettingSurround,K::SettingUltra,K::SettingIntro,K::SettingAndroidColor,K::SettingLayout,K::SettingFps,K::SettingVolume,K::SettingSaver,K::SettingClock,K::SettingLinkXbox,K::SettingSeekPreview,K::SettingMostWatched,K::SettingHintStyle,K::SettingRecap,K::SettingMusicLevel,K::SettingMusicFade,K::SettingMusicVisual,K::SettingMusicSync,K::SettingMusicButtons,K::SettingVisBars,K::SettingVisAura,K::SettingVisPulse,K::SettingVisEq,K::SettingMenuIcons,K::SettingMusicMini,K::SettingSurroundLevel,K::SettingSpeakerTest,K::SettingSpkCenter,K::SettingSpkRear,K::SettingSpkSub};
+      const K labels[] = {K::YouTubeAccount,K::VideosPerRow,K::DefaultQuality,K::Sound,K::SpeakerSync,K::Language,K::SleepTimer,K::SettingShowShorts,K::SettingErrorReports,K::DisplayOutput,K::AudioPreference,K::LargeText,K::VideoFit,K::SearchSpeakers,K::Updates,K::SponsorBlock,K::ClearLocalHistory,K::ClearLocalLater,K::SettingUiSounds,K::SettingSelector,K::SettingPlayerBar,K::SettingAnimations,K::SettingCache,K::SettingMonitor,K::SettingSurround,K::SettingUltra,K::SettingIntro,K::SettingAndroidColor,K::SettingLayout,K::SettingFps,K::SettingVolume,K::SettingSaver,K::SettingClock,K::SettingLinkXbox,K::SettingSeekPreview,K::SettingMostWatched,K::SettingHintStyle,K::SettingRecap,K::SettingMusicLevel,K::SettingMusicFade,K::SettingMusicVisual,K::SettingMusicSync,K::SettingMusicButtons,K::SettingVisBars,K::SettingVisAura,K::SettingVisPulse,K::SettingVisEq,K::SettingMenuIcons,K::SettingMusicMini,K::SettingSurroundLevel,K::SettingSpeakerTest,K::SettingSpkCenter,K::SettingSpkRear,K::SettingSpkSub,K::SettingVideoBorder};
       static const K groupNames[SET_GROUPS] = {K::GroupAccount,K::GroupPlayback,K::GroupSound,K::GroupHome,K::GroupLook,K::GroupDisplay,K::GroupStorage,K::GroupYtMusic};
       static const Color groupColors[SET_GROUPS] = {rgb(0x3b82f6),rgb(0xef4444),rgb(0xf59e0b),rgb(0x22c55e),rgb(0xa855f7),rgb(0x06b6d4),rgb(0x64748b),rgb(0xff2d55)};
       const int layout = std::clamp(settings.settingsLayout, 0, 2);
@@ -7332,6 +7358,7 @@ int run(int argc, char** argv) {
       float press = ui::fxOff() ? 0.f : std::clamp(1 - float(now - setPressAt) / 260.f, 0.f, 1.f); press = press * press;
       auto valueOf=[&](int i) -> std::string {
         std::string value;
+        if (i==54) { static const K names[]={K::VideoBorderRgb,K::VideoBorderViolet,K::VideoBorderBlue,K::VideoBorderCyan,K::VideoBorderGreen,K::VideoBorderOrange,K::VideoBorderWhite}; return tr(names[std::clamp(settings.videoBorder,0,video_border::COUNT-1)]); }
         if (i==49) { static const K n[3] = {K::SurroundLevelClassic, K::SurroundLevelNormal, K::SurroundLevelIntense}; return std::string(tr(n[std::clamp(settings.surroundLevel, 0, 2)])); }
         if (i==50) return std::string(tr(spkTest.on ? K::SpeakerTestStop : K::SpeakerTestStart));
         if (i>=51 && i<=53) { const int db = i==51 ? settings.spkCenter : i==52 ? settings.spkRear : settings.spkSub; return (db > 0 ? "+" : "") + std::to_string(db) + " dB"; }
@@ -9031,7 +9058,7 @@ int run(int argc, char** argv) {
           if (cx > ui::W) break;
           const Video& v = list[(size_t)i];
           bool fo = i == sel;
-          if (fo) rgbRing(g, cx, cy, cw, ch, 12, e, ui::H);
+          if (fo) videoRing(g, cx, cy, cw, ch, 12, e, settings.videoBorder, ui::H);
           gfx::rect(g, cx, cy, cw, ch, ui::SURFACE2, 12);
           if (const Thumbs::Slot* s = thumbs.get(thumbsWorker, v.id, frame, pl.direct)) gfx::image(g, s->tex, cx, cy, cw, ch, 12, {1, 1, 1, e});
           if (v.dur > 0) {
@@ -9054,7 +9081,7 @@ int run(int argc, char** argv) {
         double left = nextAt > now ? (nextAt - now) / 1000.0 : 0;
         if (nextView.paused) left = nextView.pauseLeft / 1000.0;
         drawNext(g, nextView, nextAt != 0, upNextList, left, 8.0, [&](const std::string& id) -> const gfx::Tex* {
-          const Thumbs::Slot* s = thumbs.get(thumbsWorker, id, frame, pl.direct); return s ? &s->tex : nullptr; }, settings.lang, now);
+          const Thumbs::Slot* s = thumbs.get(thumbsWorker, id, frame, pl.direct); return s ? &s->tex : nullptr; }, settings.lang, settings.videoBorder, now);
       }
       if (pl.waiting() && !panelOpen) {
         spinner(g, ui::W / 2, ui::H / 2, 26, t);

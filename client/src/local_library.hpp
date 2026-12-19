@@ -18,8 +18,8 @@ struct Entry {
   uint64_t order = 0;
 };
 struct Library {
-  static constexpr size_t laterLimit = 200, historyLimit = 500, byteLimit = 1024*1024;
-  std::vector<Entry> later, history;
+  static constexpr size_t laterLimit = 200, historyLimit = 500, recentLimit = 200, byteLimit = 1024*1024;
+  std::vector<Entry> later, history, recent;
   uint64_t revision = 1, sequence = 0;
   static bool validId(const std::string& id) {
     return id.size()==11 && id.find_first_not_of("ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-")==std::string::npos;
@@ -39,6 +39,14 @@ struct Library {
     auto it=std::find_if(list.begin(),list.end(),[&](const Entry& e){return e.id==id;}); return it==list.end()?nullptr:&*it;
   }
   Entry clean(Entry e) { e.title=label(e.title,384); e.channel=label(e.channel,192); e.duration=std::clamp(e.duration,0,604800); e.order=++sequence; return e; }
+  bool remember(const Entry& source) {
+    auto it=std::find_if(recent.begin(),recent.end(),[&](const Entry& e){return e.id==source.id;});
+    if(it==recent.begin() && it!=recent.end() && it->title==source.title && it->channel==source.channel)return false;
+    if(it!=recent.end())erase(recent,source.id);
+    recent.insert(recent.begin(),clean(source));
+    if(recent.size()>recentLimit)recent.resize(recentLimit);
+    return true;
+  }
   bool contains(const std::string& id) const { return find(later,id)!=nullptr; }
   double position(const std::string& id) const { auto e=find(history,id); return e ? e->position : 0; }
   bool toggle(Entry e) {
@@ -49,22 +57,24 @@ struct Library {
     ++revision; return true;
   }
   void record(Entry e, bool ended=false) {
-    if (!validId(e.id) || !std::isfinite(e.position)) return;
+    if (!validId(e.id) || !std::isfinite(e.position) || e.position<0) return;
+    bool changed=remember(e);
     if (ended || !resumable(e.position,e.duration)) {
-      if (find(history,e.id)) { erase(history,e.id); ++revision; }
+      if (find(history,e.id)) { erase(history,e.id); changed=true; }
+      if(changed)++revision;
       return;
     }
     auto old=find(history,e.id);
-    if (old && std::abs(old->position-e.position)<1 && old->duration==e.duration) return;
+    if (old && std::abs(old->position-e.position)<1 && old->duration==e.duration) { if(changed)++revision; return; }
     erase(history,e.id); history.insert(history.begin(),clean(std::move(e)));
     if(history.size()>historyLimit)history.resize(historyLimit);
     ++revision;
   }
-  void clear(bool watched) { (watched?history:later).clear(); ++revision; }
+  void clear(bool watched) { if(watched){history.clear();recent.clear();}else later.clear();++revision; }
   std::string encode() const {
     using J=picojson::value; using O=picojson::object; using A=picojson::array;
     auto entries=[](const std::vector<Entry>& list) { A a; for(const auto& e:list)a.emplace_back(O{{"id",J(e.id)},{"title",J(e.title)},{"channel",J(e.channel)},{"duration",J(double(e.duration))},{"position",J(e.position)},{"order",J(double(e.order))}}); return J(a); };
-    return J(O{{"version",J(1.0)},{"later",entries(later)},{"history",entries(history)}}).serialize();
+    return J(O{{"version",J(2.0)},{"later",entries(later)},{"history",entries(history)},{"recent",entries(recent)}}).serialize();
   }
   bool decode(const std::string& raw) {
     using J=picojson::value; using O=picojson::object; using A=picojson::array;
@@ -75,7 +85,8 @@ struct Library {
     J j; std::string error;
     auto end=picojson::parse(j,raw.begin(),raw.end(),&error);
     if(std::any_of(end,raw.end(),[](char c){return c!=' ' && c!='\r' && c!='\n' && c!='\t';}))return false;
-    if(!error.empty() || !j.is<O>() || !j.get("version").is<double>() || j.get("version").get<double>()!=1)return false;
+    if(!error.empty() || !j.is<O>() || !j.get("version").is<double>())return false;
+    const double version=j.get("version").get<double>(); if(version!=1 && version!=2)return false;
     Library next;
     auto read=[&](const char* key,std::vector<Entry>& list,size_t limit,bool watched) {
       const J& a=j.get(key); if(!a.is<A>() || a.get<A>().size()>limit)return false;
@@ -93,6 +104,11 @@ struct Library {
       std::stable_sort(list.begin(),list.end(),[](const Entry& a,const Entry& b){return a.order>b.order;}); return true;
     };
     if(!read("later",next.later,laterLimit,false) || !read("history",next.history,historyLimit,true))return false;
+    if(version==2) { if(!read("recent",next.recent,recentLimit,false))return false; }
+    else {
+      next.recent=next.history;
+      if(next.recent.size()>recentLimit)next.recent.resize(recentLimit);
+    }
     next.revision=revision+1; *this=std::move(next); return true;
   }
   enum Load { Missing, Loaded, Corrupt };
