@@ -28,6 +28,15 @@ jobs:
         run: chmod +x tools/ci/build.sh tools/ci/checks.sh tools/build-standalone.sh tools/build-ffmpeg-x360.sh tools/build-mbedtls-x360.sh tools/build-xbox.sh
       - name: Build PC checks and Xbox 360 XEX files
         run: tools/ci/build.sh
+      - name: Install playback fixture dependencies
+        run: |
+          test "$(id -u)" -eq 0 || { echo "Playback dependencies require a root build container" >&2; exit 1; }
+          command -v apt-get
+          apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg python3-pil
+          command -v ffmpeg
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -E '(^|[[:space:]])libx264([[:space:]]|$)' >/dev/null
+          python3 -c 'from PIL import Image'
       - name: Verify watchdog recovery and seeking on the PC fixture
         run: |
           command -v ffmpeg
