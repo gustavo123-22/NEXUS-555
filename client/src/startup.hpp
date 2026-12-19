@@ -88,6 +88,11 @@ inline std::string wrap(const std::string& text,size_t columns) {
   auto tr=[](i18n::Key k){return i18n::get(language==i18n::Lang::AR?i18n::Lang::EN:language,k);};
   boot_event("error","startup.fail","%s detail=%s",tr(reason),detail.c_str());
   log(std::string(tr(i18n::Key::StartupTitle))+"\n"+tr(reason)+"\n"+detail+"\n"+tr(action));
+#ifndef __XSDK__
+  // A bancada sem interação deve falhar imediatamente, preservando o erro de inicialização.
+  if(const char* test=std::getenv("XT_TEST_EXIT_ON_STARTUP_ERROR"))
+    if(std::strcmp(test,"1")==0)std::_Exit(1);
+#endif
   size_t limit=std::min(size_t(80),detail.size());
   while(limit<detail.size() && limit && (uint8_t(detail[limit])&0xc0)==0x80)--limit;
   std::string body=std::string(tr(reason))+"\n"+detail.substr(0,limit)+(limit<detail.size()?"...":"")+"\n\n"+tr(action);
