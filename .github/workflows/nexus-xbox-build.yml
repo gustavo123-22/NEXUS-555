@@ -33,10 +33,19 @@ jobs:
           test "$(id -u)" -eq 0 || { echo "Playback dependencies require a root build container" >&2; exit 1; }
           command -v apt-get
           apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg python3-pil
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ffmpeg python3-pil mesa-vulkan-drivers vulkan-tools
           command -v ffmpeg
           ffmpeg -hide_banner -encoders 2>/dev/null | grep -E '(^|[[:space:]])libx264([[:space:]]|$)' >/dev/null
           python3 -c 'from PIL import Image'
+          icd=$(find /usr/share/vulkan/icd.d -maxdepth 1 -type f -name 'lvp_icd*.json' -print -quit)
+          test -n "$icd" || { echo 'Mesa software Vulkan ICD not found' >&2; exit 1; }
+          export VK_DRIVER_FILES="$icd" VK_ICD_FILENAMES="$icd"
+          vulkaninfo --summary > /tmp/nexus-vulkaninfo.txt 2>&1
+          cat /tmp/nexus-vulkaninfo.txt
+          grep -q VK_KHR_surface /tmp/nexus-vulkaninfo.txt
+          grep -q VK_EXT_headless_surface /tmp/nexus-vulkaninfo.txt
+          grep -qi llvmpipe /tmp/nexus-vulkaninfo.txt
+          printf 'VK_DRIVER_FILES=%s\nVK_ICD_FILENAMES=%s\n' "$icd" "$icd" >> "$GITHUB_ENV"
       - name: Verify watchdog recovery and seeking on the PC fixture
         run: |
           command -v ffmpeg
