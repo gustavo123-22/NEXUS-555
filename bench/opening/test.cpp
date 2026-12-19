@@ -40,7 +40,7 @@ struct FileTransport final : yt::Transport {
 static std::string playerFixture;
 namespace yt {
 std::unique_ptr<Transport> https(const std::atomic_bool* stop) {
-    auto result=std::make_unique<FileTransport>(playerFixture);result->stop=stop;return result;
+    auto result=std::make_unique<::FileTransport>(playerFixture);result->stop=stop;return result;
 }
 }
 static void fallbackDoesNotPunishNextVideo() {
