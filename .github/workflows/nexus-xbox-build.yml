@@ -13,7 +13,7 @@ jobs:
       run:
         shell: bash
     env:
-      TUBE360_VERSION: 0.4.0-nexus.4
+      TUBE360_VERSION: 0.4.0-nexus.5
       TUBE360_BUILD_ID: ${{ github.run_number }}
       APP_NAME: NEXUS
     steps:
@@ -28,6 +28,14 @@ jobs:
         run: chmod +x tools/ci/build.sh tools/ci/checks.sh tools/build-standalone.sh tools/build-ffmpeg-x360.sh tools/build-mbedtls-x360.sh tools/build-xbox.sh
       - name: Build PC checks and Xbox 360 XEX files
         run: tools/ci/build.sh
+      - name: Verify watchdog recovery and seeking on the PC fixture
+        run: |
+          command -v ffmpeg
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -E '(^|[[:space:]])libx264([[:space:]]|$)' >/dev/null
+          python3 -c 'from PIL import Image'
+          cmake --build client/build -j2 --target tube360-quality-fixture
+          python3 bench/quality/prepare.py .work/nexus-watchdog/media --mode both --seconds 40
+          python3 tests/reddit/playback.py .work/nexus-watchdog stall-watchdog stall-audio release paused
       - name: Package and verify NEXUS build
         run: |
           mkdir -p out
