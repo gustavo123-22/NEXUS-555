@@ -41,7 +41,7 @@ struct Settings {
   int playerBar = 1;  // estilo da barra do player: 0 clássico, 1 android, 2 vidro, 3 mínimo, 4 x360, 5 neon
   int androidColor = 1;  // cor do estilo Android: 0 rosado, 1 vermelho, 2 azul, 3 roxo, 4 rgb
   int ultraStyle = 3;  // selo ULTRA ao lado do nome: 0 arco-íris, 1 vermelho, 2 máquina, 3 dourado, 4 Xbox, 5 ola, 6 glitch
-  int intro = 4;  // intro de abertura: 0 desligada, 1..8 vídeo (intro::), 9 aleatória
+  int intro = 1;  // intro de abertura: 0 desligada, 1 vídeo Nexus
   int settingsLayout = 2;  // tela de Configurações: 0 abas LB/RB, 1 categorias + detalhe, 2 mosaico de cartões
   int volume = 100;  // volume do app na TV, 0 a 100 em passos de 5
   int fps = 60;  // limite de quadros da interface: 30, 45, 60 ou 75 (beta, só no PC; no Xbox vira 60)
@@ -104,8 +104,12 @@ struct Settings {
         else if (key == "spk_sub") spkSub = std::clamp(std::atoi(val.c_str()), -6, 6);
         else if (key == "audio_channels") surround = val == "5.1" ? 3 : val == "3d" ? 2 : val == "wide" ? 1 : 0;
         else if (key == "intro") {
-          const char* names[] = {"off","particles","rings","warp","sweep","orb","tv","bounce","fireworks","random"};
-          for (int i = 0; i < 10; ++i) if (val == names[i]) intro = i;
+          if (val == "off") intro = 0;
+          else if (val == "nexus") intro = 1;
+          else {
+            const char* legacy[] = {"off","particles","rings","warp","sweep","orb","tv","bounce","fireworks","random"};
+            for (int i = 1; i < 10; ++i) if (val == legacy[i]) { intro = 1; break; }
+          }
         }
         else if (key == "ultra_style") {
           const char* names[] = {"rainbow","red","type","gold","xbox","wave","glitch"};
@@ -175,8 +179,8 @@ struct Settings {
       ok = ok && std::fprintf(f,"ultra_style=%s\n",names[std::clamp(ultraStyle,0,6)]) > 0;
     }
     {
-      const char* names[] = {"off","particles","rings","warp","sweep","orb","tv","bounce","fireworks","random"};
-      ok = ok && std::fprintf(f,"intro=%s\n",names[std::clamp(intro,0,9)]) > 0;
+      const char* names[] = {"off","nexus"};
+      ok = ok && std::fprintf(f,"intro=%s\n",names[std::clamp(intro,0,1)]) > 0;
     }
     ok = ok && std::fprintf(f,"settings_layout=%s\n",settingsLayout == 0 ? "tabs" : settingsLayout == 1 ? "categories" : "tiles") > 0;
     { static const char* const lv[3] = {"classic", "normal", "intense"}; ok = ok && std::fprintf(f, "surround_level=%s\nspk_center=%d\nspk_rear=%d\nspk_sub=%d\n", lv[std::clamp(surroundLevel, 0, 2)], spkCenter, spkRear, spkSub) > 0; }

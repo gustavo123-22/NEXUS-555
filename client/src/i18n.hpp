@@ -631,16 +631,8 @@ inline std::string shortDate(const std::string& iso, Lang lang) {
   X(SettingIntro, "Startup intro", "Intro de abertura", "Intro al iniciar") \
   X(IntroOff, "Off", "Desligada", "Desactivada") \
   X(IntroSkip, "Skip", "Pular", "Saltar") \
-  X(IntroParticles, "Particle swirl", "Redemoinho de partículas", "Remolino de partículas") \
-  X(IntroRings, "360 rings", "Anéis 360", "Anillos 360") \
-  X(IntroWarp, "Hyperspace", "Hiperespaço", "Hiperespacio") \
-  X(IntroSweep, "Color sweep", "Varredura de cores", "Barrido de colores") \
-  X(IntroOrb, "Green orb", "Orbe verde", "Orbe verde") \
-  X(IntroTv, "TV switch-on", "TV ligando", "Encendido de TV") \
-  X(IntroBounce, "Bouncy button", "Botão saltitante", "Botón rebotón") \
-  X(IntroFireworks, "Fireworks", "Fogos de artifício", "Fuegos artificiales") \
-  X(IntroRandom, "Random", "Aleatória", "Aleatoria") \
-  X(IntroHelp, "A short video when the app opens, with 3D sound for headphones or stereo TV. Press A to skip.", "Um vídeo curto ao abrir o app, com som 3D para fones ou TV estéreo. Aperte A para pular.", "Un video corto al abrir la app, con sonido 3D para audífonos o TV estéreo. Pulsa A para saltarlo.") \
+  X(IntroNexus, "NEXUS video", "Vídeo NEXUS", "Vídeo de NEXUS") \
+  X(IntroHelp, "A short NEXUS video when the app opens, with 3D sound for headphones or stereo TV. Press A to skip.", "Um vídeo curto da NEXUS ao abrir o app, com som 3D para fones ou TV estéreo. Aperte A para pular.", "Un video corto de NEXUS al abrir la app, con sonido 3D para audífonos o TV estéreo. Pulsa A para saltarlo.") \
   X(SettingLayout, "Settings layout", "Layout das configurações", "Diseño de Configuración")   X(LayoutTabs, "Tabs", "Abas", "Pestañas")   X(LayoutCategories, "Categories", "Categorias", "Categorías")   X(LayoutTiles, "Tiles", "Mosaico", "Mosaico")   X(LayoutHelp, "How Settings is organized: tabs you switch with LB/RB, a list of categories, or big tiles.", "Como as configurações se organizam: abas trocadas com LB/RB, uma lista de categorias ou cartões grandes.", "Cómo se organiza la Configuración: pestañas que cambias con LB/RB, una lista de categorías o tarjetas grandes.")   X(GroupAccount, "Account & app", "Conta e app", "Cuenta y app")   X(GroupPlayback, "Playback", "Reprodução", "Reproducción")   X(GroupSound, "Sound", "Som", "Sonido")   X(GroupHome, "Home", "Início", "Inicio")   X(GroupLook, "Appearance", "Aparência", "Apariencia")   X(GroupDisplay, "Display", "Tela", "Pantalla")   X(GroupStorage, "Storage", "Armazenamento", "Almacenamiento")   X(SettingsGroup, "Group", "Grupo", "Grupo")   X(SettingsPick, "Choose what to adjust.", "Escolha o que ajustar.", "Elige qué quieres ajustar.")   X(IntroOffPreview, "The app opens straight to Home", "O app abre direto na Home", "La app abre directo en el Inicio") \
   X(SettingAndroidColor, "Android bar color", "Cor da barra Android", "Color de la barra Android") \
   X(SettingMonitor, "Performance monitor", "Monitor de desempenho", "Monitor de rendimiento") \

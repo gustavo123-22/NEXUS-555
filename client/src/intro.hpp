@@ -1,6 +1,6 @@
 #pragma once
-// Intro de abertura (Configurações → Intro al iniciar): vídeos pré-renderizados intro-1.mpg … intro-8.mpg ao lado das
-// fontes. MPEG-1 1280x720 a 30 fps + MP2 estéreo 44,1 kHz com o som já em 3D binaural (feito com HRTF ao gravar),
+// Intro de abertura (Configurações → Intro al iniciar): vídeo Nexus pré-renderizado intro-1.mpg ao lado das fontes.
+// MPEG-1 1280x720 a 30 fps + MP2 estéreo 44,1 kHz com o som já em 3D binaural (feito com HRTF ao gravar),
 // então toca em estéreo puro mesmo com o modo 5.1 ligado. Decodifica com o mesmo pl_mpeg do player numa thread
 // própria e um stream de áudio próprio; a tela pega o quadro do relógio e envia como textura de vídeo.
 #include <atomic>
@@ -12,10 +12,10 @@
 
 namespace intro {
 
-enum { OFF = 0, FIRST = 1, COUNT = 8, RANDOM = 9, CHOICES = 10 };
-inline const char* const names[CHOICES] = {"off", "particles", "rings", "warp", "sweep", "orb", "tv", "bounce", "fireworks", "random"};
+enum { OFF = 0, FIRST = 1, COUNT = 1, CHOICES = 2 };
+inline const char* const names[CHOICES] = {"off", "nexus"};
 inline std::string file(const std::string& assets, int n) { return assets + "intro-" + std::to_string(n) + ".mpg"; }
-inline int pick(int setting) { return setting == RANDOM ? FIRST + SDL_rand(COUNT) : setting; }
+inline int pick(int setting) { return setting == OFF ? OFF : FIRST; }
 
 struct Player {
   struct Pic { double pts = 0; int w = 0, h = 0; std::vector<uint8_t> yuv; };

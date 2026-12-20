@@ -898,14 +898,14 @@ static float ultraBadge(gfx::Gfx& g, float x0, float y, float d, float a, Color 
   }
 }
 static float wordmark(gfx::Gfx& g, float x, float y, float a, Color bg) {
-  // Identidade NEXUS: esfera violeta e dois olhos escuros, desenhados em primitives para não exigir textura externa.
+  // Identidade NEXUS: esfera usa a paleta de acento escolhida nas configurações do app.
   const float d = 48.f;
   gfx::rectGrad(g, x - 2, y - 2, d + 4, d + 4,
-                ui::alpha(rgb(0xf4d8ff), .96f * a), ui::alpha(rgb(0x8b1cff), .98f * a),
-                ui::alpha(rgb(0x5700d8), .98f * a), ui::alpha(rgb(0xe2a7ff), .96f * a), d / 2 + 2);
+                ui::alpha(ui::A2, .96f * a), ui::alpha(ui::A1, .98f * a),
+                ui::alpha(ui::A1, .98f * a), ui::alpha(ui::A2, .96f * a), d / 2 + 2);
   gfx::rectGrad(g, x + 1, y + 1, d - 2, d - 2,
-                ui::alpha(rgb(0xffffff), .98f * a), ui::alpha(rgb(0xf0d7ff), .98f * a),
-                ui::alpha(rgb(0x9a18f5), .98f * a), ui::alpha(rgb(0xdca4ff), .98f * a), d / 2 - 1);
+                ui::alpha(rgb(0xffffff), .98f * a), ui::alpha(ui::A2, .98f * a),
+                ui::alpha(ui::A1, .98f * a), ui::alpha(ui::A2, .98f * a), d / 2 - 1);
   const float cy = y + d * .51f;
   gfx::rect(g, x + 12, cy - 9, 9, 18, ui::alpha(rgb(0x170d28), a), 4.5f);
   gfx::rect(g, x + 27, cy - 9, 9, 18, ui::alpha(rgb(0x170d28), a), 4.5f);
@@ -915,6 +915,15 @@ static float wordmark(gfx::Gfx& g, float x, float y, float a, Color bg) {
   const std::string label = brandName.empty() ? "NEXUS" : brandName;
   const float w = gfx::text(g, ui::F_LOGO, label, tx, y + 7, ui::alpha(ui::TEXT, a));
   return d + 26 + w;
+}
+static void accentVideoFrame(gfx::Gfx& g, float x, float y, float w, float h, float opacity = 1.f) {
+  if (w <= 0 || h <= 0 || opacity <= 0) return;
+  const float t = std::min(3.f, std::max(1.25f, std::min(w, h) * .012f));
+  const Color c1 = ui::alpha(ui::A1, .9f * opacity), c2 = ui::alpha(ui::A2, .9f * opacity);
+  gfx::rect(g, x, y, w, t, c1, 0);
+  gfx::rect(g, x, y + h - t, w, t, c2, 0);
+  gfx::rect(g, x, y + t, t, std::max(0.f, h - 2 * t), c1, 0);
+  gfx::rect(g, x + w - t, y + t, t, std::max(0.f, h - 2 * t), c2, 0);
 }
 
 static void nexusHeader(gfx::Gfx& g) {
@@ -7371,7 +7380,7 @@ int run(int argc, char** argv) {
         else if(i==23)value=tr(settings.monitor==2 ? K::MonitorFull : settings.monitor==1 ? K::MonitorCompact : K::SettingOff);
         else if(i==24){const K names[]={K::SurroundStereo,K::SurroundWide,K::Surround3D,K::Surround51};value=tr(names[std::clamp(settings.surround,0,3)]);}
         else if(i==25){const K names[]={K::UltraRainbow,K::UltraRed,K::UltraType,K::UltraGold,K::UltraXbox,K::UltraWave,K::UltraGlitch};value=tr(names[std::clamp(settings.ultraStyle,0,ULTRA_COUNT-1)]);}
-        else if(i==26){const K names[]={K::IntroOff,K::IntroParticles,K::IntroRings,K::IntroWarp,K::IntroSweep,K::IntroOrb,K::IntroTv,K::IntroBounce,K::IntroFireworks,K::IntroRandom};value=tr(names[std::clamp(settings.intro,0,intro::CHOICES-1)]);}
+        else if(i==26){const K names[]={K::IntroOff,K::IntroNexus};value=tr(names[std::clamp(settings.intro,0,intro::CHOICES-1)]);}
         else if(i==27){const K names[]={K::ColorPink,K::ColorRed,K::ColorBlue,K::ColorPurple,K::ColorRgb};value=tr(names[std::clamp(settings.androidColor,0,4)]);}
         else if(i==20){const K names[]={K::BarClassic,K::BarAndroid,K::BarGlass,K::BarMinimal,K::BarX360,K::BarNeon};value=tr(names[std::clamp(settings.playerBar,0,5)]);}
         else if(i==19)value=tr(settings.rgbSelector ? K::SelectorRgb : K::SelectorClassic);
@@ -8119,12 +8128,16 @@ int run(int argc, char** argv) {
         for (int c=0;c<4;++c) gfx::rect(g,px+26+c*86,py+(720*k)/2+44,74,26,ui::alpha(c==0 ? rgb(0xffffff) : rgb(0x27272a),appear),13);
       }
       if (settingsRow==26) {  // prévia da intro: o próprio vídeo dentro da moldura
-        const K names[]={K::IntroOff,K::IntroParticles,K::IntroRings,K::IntroWarp,K::IntroSweep,K::IntroOrb,K::IntroTv,K::IntroBounce,K::IntroFireworks,K::IntroRandom};
+        const K names[]={K::IntroOff,K::IntroNexus};
         float since=float(now-playerBarAt)/1000.f, appear=std::clamp(since/0.25f,0.f,1.f); appear=1-(1-appear)*(1-appear);
         float pw=PW, px=ui::W-64-pw, py=listY;
         float k=previewFrame(g,px,py,pw,appear,tr(K::PreviewLabel),tr(names[std::clamp(settings.intro,0,intro::CHOICES-1)]));
         if (settings.intro==intro::OFF) gfx::text(g,ui::F_SMALL,tr(K::IntroOffPreview),px+pw/2,py+720*k/2-10,ui::alpha(ui::MUTED,appear),1);
-        else if (introMode==2 && introTex.ready) { introOnScreen=true; g.video=&introTex; gfx::videoQuad(g,px,py,pw,720*k,appear); }
+        else if (introMode==2 && introTex.ready) {
+          introOnScreen=true; g.video=&introTex; gfx::videoQuad(g,px,py,pw,720*k,appear);
+          const auto r = display::videoRect(pw,720*k,introTex.w,introTex.h,false,g.pixelAspect);
+          accentVideoFrame(g,px+r.x,py+r.y,r.w,r.h,appear);
+        }
       }
       if (settingsRow==20 || settingsRow==27) {  // prévia do estilo da barra: aparece e "pula" a cada troca
         const K names[]={K::BarClassic,K::BarAndroid,K::BarGlass,K::BarMinimal,K::BarX360,K::BarNeon};
@@ -8355,6 +8368,10 @@ int run(int argc, char** argv) {
       float scale=g.scale, scaleX=g.scaleX, insetX=g.insetX, insetY=g.insetY;
       g.scaleX=g.scale=1; g.insetX=g.insetY=0;
       gfx::videoQuad(g,0,0,g.extent.width,g.extent.height,1,false);
+      if (videoTex.ready) {
+        const auto r = display::videoRect(g.extent.width,g.extent.height,videoTex.w,videoTex.h,false,g.pixelAspect);
+        accentVideoFrame(g,r.x,r.y,r.w,r.h);
+      }
       g.scale=scale; g.scaleX=scaleX; g.insetX=insetX; g.insetY=insetY;
       const float vw = std::floor(ui::H * 9 / 16), vx = (ui::W - vw) / 2;
       const int focus = shortsFocus;
@@ -8420,6 +8437,10 @@ int run(int argc, char** argv) {
       float scale=g.scale, scaleX=g.scaleX, insetX=g.insetX, insetY=g.insetY;
       g.scaleX=g.scale=1; g.insetX=g.insetY=0;
       gfx::videoQuad(g,0,0,g.extent.width,g.extent.height,1,settings.videoFill);
+      if (videoTex.ready) {
+        const auto r = display::videoRect(g.extent.width,g.extent.height,videoTex.w,videoTex.h,settings.videoFill,g.pixelAspect);
+        accentVideoFrame(g,r.x,r.y,r.w,r.h);
+      }
       g.scale=scale; g.scaleX=scaleX; g.insetX=insetX; g.insetY=insetY;
       bool panelOpen = ratePanel || sleepPanel || playerUI.panel != PlayerUI::NONE || sleepWarning || shutdownAt || nextAt;
       pl.uiBusy = panelOpen;  // trabalhador do H.264 sai do HW 0 enquanto um painel está aberto (só no console)
@@ -9740,7 +9761,11 @@ int run(int argc, char** argv) {
     }
     if (introMode == 1) {  // tela cheia por cima da Home; some em 0,4 s no fim (ou ao pular)
       gfx::rect(g, -400, -400, ui::W + 800, ui::H + 800, ui::alpha(rgb(0x0a0a0d), std::clamp(introAlpha, 0.f, 1.f)), 0);
-      if (introTex.ready) { introOnScreen = true; g.video = &introTex; gfx::videoQuad(g, 0, 0, ui::W, ui::H, std::clamp(introAlpha, 0.f, 1.f)); }
+      if (introTex.ready) {
+        introOnScreen = true; g.video = &introTex; gfx::videoQuad(g, 0, 0, ui::W, ui::H, std::clamp(introAlpha, 0.f, 1.f));
+        const auto r = display::videoRect(ui::W,ui::H,introTex.w,introTex.h,false,g.pixelAspect);
+        accentVideoFrame(g,r.x,r.y,r.w,r.h,std::clamp(introAlpha,0.f,1.f));
+      }
       if (!introFadeAt && introPl.clock() > 0.6) {  // "Saltar" no idioma do app (o vídeo vem sem texto)
         const char* label = tr(K::IntroSkip);
         hint(g, ui::W - 64 - 32 - gfx::textWidth(g, ui::F_SMALL, label), 668, "A", XA, label);

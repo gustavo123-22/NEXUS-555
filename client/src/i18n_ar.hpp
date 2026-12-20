@@ -997,16 +997,8 @@ inline const char* arabic(Key key) {
     case Key::SettingIntro: return "مقدمة عند البدء";
     case Key::IntroOff: return "متوقفة";
     case Key::IntroSkip: return "تخطي";
-    case Key::IntroParticles: return "دوامة الجسيمات";
-    case Key::IntroRings: return "حلقات 360";
-    case Key::IntroWarp: return "الفضاء الفائق";
-    case Key::IntroSweep: return "مسح الألوان";
-    case Key::IntroOrb: return "الكرة الخضراء";
-    case Key::IntroTv: return "تشغيل التلفاز";
-    case Key::IntroBounce: return "الزر النطاط";
-    case Key::IntroFireworks: return "ألعاب نارية";
-    case Key::IntroRandom: return "عشوائية";
-    case Key::IntroHelp: return "فيديو قصير عند فتح التطبيق، بصوت ثلاثي الأبعاد للسماعات أو التلفاز الستيريو. اضغط A للتخطي.";
+    case Key::IntroNexus: return "فيديو NEXUS";
+    case Key::IntroHelp: return "فيديو قصير من NEXUS عند فتح التطبيق، بصوت ثلاثي الأبعاد للسماعات أو التلفاز الستيريو. اضغط A للتخطي.";
     case Key::SettingLayout: return "تصميم الإعدادات";
     case Key::LayoutTabs: return "علامات تبويب";
     case Key::LayoutCategories: return "فئات";

@@ -99,10 +99,8 @@ def main():
         files[name] = read_file(ROOT / "client/assets" / name)
         name = f"noto-sans-arabic-{weight}.ttf"
         files[name] = read_file(ROOT / "client/assets" / name)
-    # Intros de abertura (Configurações → Intro): MPEG-1 + MP2 pré-renderizados, ao lado das fontes.
-    for n in range(1, 9):
-        name = f"intro-{n}.mpg"
-        files[name] = read_file(ROOT / "client/assets" / name)
+    # Intro de abertura NEXUS: um único vídeo MPEG-1 + MP2, ao lado das fontes.
+    files["intro-1.mpg"] = read_file(ROOT / "client/assets" / "intro-1.mpg")
     for name in ("nest", "settings"):
         filename = f"{name}.example.txt"
         files[filename] = read_file(ROOT / "deploy/xbox" / filename)
