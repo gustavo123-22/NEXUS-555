@@ -98,14 +98,17 @@ with tempfile.TemporaryDirectory(prefix='tube360-package-guard-') as temporary:
             mutated_archive(name, data)
             verify(mutant, label=name + '/' + marker.decode(), reject='benchmark/mute marker')
 
-    key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"',
-                    (ROOT/'client/src/update/public_key.hpp').read_bytes())[1]
-    for name in ('tube360.xex', 'default.xex'):
+    keys = (ROOT/'client/src/update/public_key.hpp').read_bytes()
+    rules_key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"', keys)[1]
+    app_key = re.search(rb'appKeyHex = "([0-9a-f]{64})"', keys)[1]
+    for name, key, label in (('tube360.xex', rules_key, 'rules'),
+                             ('tube360.xex', app_key, 'app'),
+                             ('default.xex', app_key, 'app')):
         assert key in files[name]
         data = files[name].replace(key, b'0'*64)
         stage(data if name == 'tube360.xex' else app, data if name == 'default.xex' else launcher)
-        package(build, name + '/wrong key', 'production public key')
+        package(build, name + '/wrong ' + label + ' key', 'Public app must embed')
         mutated_archive(name, data)
-        verify(mutant, label=name + '/wrong key', reject='production public key')
+        verify(mutant, label=name + '/wrong ' + label + ' key', reject=label + ' public key')
 
 print(f'PASS package guards: {checks} checks; public accepted, real F40/cache/markers/trust rejected')
