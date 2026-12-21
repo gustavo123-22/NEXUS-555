@@ -34,7 +34,8 @@ class AppUpdate {
 public:
     AppUpdate(string directory,string publicKey,Trace observer = {});
     string pending() const {return dir+"tube360.next.xex";}
-    string executable() const {return dir+"tube360.xex";}
+    // NEXUS installs use nexus.xex; keep opening legacy folders that only contain tube360.xex.
+    string executable() const {const string current=dir+"nexus.xex";return exists(current)||!exists(dir+"tube360.xex")?current:dir+"tube360.xex";}
     int highWater() const {return highest;}
     bool stagedManifest(Manifest& m) const {return valid && phase=="staged" && decodeManifest(bytes,m);}
     bool stage(const string& manifest,const string& signature,string& error);

@@ -40,7 +40,7 @@ def make_kit(folder):
     subprocess.run(sign + ['keygen'], check=True, capture_output=True)
     pub = subprocess.check_output(['openssl', 'pkey', '-in', str(key), '-pubout', '-outform', 'DER'])[-32:].hex()
     common = b'XEX2\0TUBE360-DISPOSABLE-UPDATE-TEST\0TEST auto-download requested build=\0TEST boot healthy build=\0' + pub.encode()
-    files = {'tube360.xex': common + b'0.3.2-f26-n', 'default.xex': b'XEX2launcher' + pub.encode(),
+    files = {'nexus.xex': common + b'0.3.2-f26-n', 'default.xex': b'XEX2launcher' + pub.encode(),
              'licenses/nested/proof.txt': b'fake license, not a real console package'}
     for weight in (300, 400, 600, 700):
         files[f'inter-{weight}.ttf'] = b'fake font for XBDM protocol test only'
@@ -50,7 +50,7 @@ def make_kit(folder):
     install.mkdir()
     with zipfile.ZipFile(install / 'fake-n.zip', 'w') as archive:
         for name, data in files.items():
-            archive.writestr('Tube360 Teste/' + name, data)
+            archive.writestr('NEXUS Teste/' + name, data)
     for label, build in [('good', 2602), ('fail', 2603)]:
         payload = common + ('0.3.2-f26-' + label).encode() + b'Z' * (1100*1024)
         if label == 'fail':
@@ -112,7 +112,7 @@ class Model:
                     sock.sendto(struct.pack('!I', self.sequence)+line.encode(), (host, int(port)))
 
     def current_build(self):
-        current = self.get('tube360.xex')
+        current = self.get('nexus.xex')
         for label, build in [('good', 2602), ('fail', 2603)]:
             if current == (self.kit / f'public/{label}.xex').read_bytes():
                 return build
@@ -141,22 +141,22 @@ class Model:
                 phase = state.get('phase')
                 self.emit('launcher', 'inicio')
                 if phase == 'staged':
-                    self.put('tube360.previous.xex', self.get('tube360.xex'))
-                    self.put('tube360.xex', self.files.pop(self.root + '\\tube360.next.xex'))
+                    self.put('tube360.previous.xex', self.get('nexus.xex'))
+                    self.put('nexus.xex', self.files.pop(self.root + '\\tube360.next.xex'))
                     state['phase'] = 'trial'
                     self.save(state)
                     self.emit('launcher', 'journal gravacao fase=trial ok')
                 elif phase in ('trial', 'rollback') and self.fault != 'no-rollback':
                     self.emit('launcher', 'rollback inicio')
                     if self.get('tube360.previous.xex'):
-                        self.put('tube360.failed.xex', self.get('tube360.xex'))
-                        self.put('tube360.xex', self.files.pop(self.root + '\\tube360.previous.xex'))
+                        self.put('tube360.failed.xex', self.get('nexus.xex'))
+                        self.put('nexus.xex', self.files.pop(self.root + '\\tube360.previous.xex'))
                     state['phase'] = 'rollback'
                     self.save(state)
-                    self.emit('launcher', 'rollback fim: tube360.xex')
+                    self.emit('launcher', 'rollback fim: nexus.xex')
                 build = self.current_build()
                 if self.fault == 'wrong-payload' and build == 2602:
-                    self.put('tube360.xex', self.installed['tube360.xex'])
+                    self.put('nexus.xex', self.installed['nexus.xex'])
                 self.emit('update', f'TEST app started build={build} version=fake')
                 # Modelo de boot saudável; não simula GPU, XAM nem os 3 s de renderer.
                 if build == 2603:
@@ -369,7 +369,7 @@ def check_case(kit, installed, name, *, fault='', alias='', existing=False, expe
                 raise AssertionError('child PID left running: ' + str(child['pid']))
             except ProcessLookupError:
                 pass
-        assert model.files[model.norm(r'HDD:\Games\Tube360\sentinel.txt')] == b'DO NOT TOUCH NORMAL INSTALL'
+        assert model.files[model.norm(r'HDD:\Games\NEXUS\sentinel.txt')] == b'DO NOT TOUCH NORMAL INSTALL'
         if occupied:
             assert not model.runs and not any(c.startswith(('sendfile ', 'mkdir ', 'delete ')) for c in model.commands)
         else:

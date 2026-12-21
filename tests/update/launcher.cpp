@@ -38,6 +38,11 @@ int main(int argc,char** argv) {
     string base=string(argv[1])+"/",key=read(base+"public.txt"),error;
     auto bytes=read(base+"app.json"),sig=read(base+"app.json.sig"),payload=read(base+"download.xex",64*1024*1024);
     auto scenario=[&](const char* name){string dir=base+name+"/";check(::mkdir(dir.c_str(),0700)==0,"isolated scenario directory");check(write(dir+"tube360.xex","XEX2old-good"),"installed known good executable");return dir;};
+    auto renamed=base+"launcher-nexus/";
+    check(::mkdir(renamed.c_str(),0700)==0,"new-name scenario directory");
+    check(write(renamed+"nexus.xex","XEX2nexus") && write(renamed+"tube360.xex","XEX2legacy"),"new and legacy app files present");
+    AppUpdate renamedApp(renamed,key);
+    check(renamedApp.prepare(error)==renamed+"nexus.xex","new NEXUS XEX takes priority while legacy installs remain supported");
     auto dir=scenario("launcher-initial");
     write(dir+"default.log","app log sentinel");
     {

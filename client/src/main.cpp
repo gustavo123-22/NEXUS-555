@@ -1,4 +1,4 @@
-// Tube360: YouTube nativo no Xbox 360 (BadUpdate), servido pelo notebook (server/, docs/PROTOCOL.md).
+// NEXUS: cliente comunitário de vídeo nativo para Xbox 360, servido pelo notebook (server/, docs/PROTOCOL.md).
 // Um código só: no Fedora (janela do SDL, teclado ou controle) e no 360 (vulkan4xenon + SDL-xenon).
 // Interface de TV: menu lateral, categorias, grade e configurações, com a cor do vídeo em foco no ambiente.
 #include <SDL3/SDL.h>
@@ -769,7 +769,7 @@ static void padHints(gfx::Gfx& g, float x, float y, const PadHint* h, int n, int
 }
 
 // Marca: o logo "Órbita" (anel fino em degradê em volta do play) com o nome ao lado; o "360" no fim sai em peso leve.
-// Padrão: "Tube360" com play em círculo. marca.txt ao lado do .xex troca: 1ª linha o nome, 2ª linha "retangulo" para o
+// Padrão: "NEXUS" com play em círculo. marca.txt ao lado do .xex troca: 1ª linha o nome, 2ª linha "retangulo" para o
 // play num retângulo arredondado.
 static bool brandRect = false;
 static std::string brandName = "NEXUS";
@@ -1382,7 +1382,7 @@ static void dotRing(gfx::Gfx& g, float cx, float cy, float r, float from, float 
   (void)from;  // um só quad com a distância do arco (antes eram ~100 pontos por anel)
   gfx::arc(g, cx, cy, r, w, std::min(span, 1.f), a, b);
 }
-// ---------- "Tu año en Tube360": telas animadas com as estatísticas do ano (year_stats.hpp) ----------
+// ---------- "Tu año en NEXUS": telas animadas com as estatísticas do ano (year_stats.hpp) ----------
 struct RecapView {
   bool open = false, prompt = false; int year = 0, slide = 0; uint64_t slideAt = 0, openAt = 0;
   yearstats::Year::Summary s; std::vector<int> slides;  // telas que têm dados
@@ -1444,7 +1444,7 @@ static void drawRecap(gfx::Gfx& g, RecapView& v, const gfx::Tex* thumb, i18n::La
   const std::string yearS = std::to_string(v.year);
   switch (kind) {
     case RecapView::INTRO: case RecapView::EMPTY: {
-      gfx::text(g, ui::F_SMALL, "TUBE360 ULTRA", X, 200 + rise(0), ui::alpha(soft, pop(0) * open));
+      gfx::text(g, ui::F_SMALL, "NEXUS", X, 200 + rise(0), ui::alpha(soft, pop(0) * open));
       gfx::text(g, ui::F_CODE, std::string(tr(K::RecapYour)) + " " + yearS, X, 230 + rise(.2f), ui::alpha(white, pop(.2f) * open));
       if (kind == RecapView::INTRO) gfx::text(g, ui::F_BIG, tr(K::RecapSubtitle), X, 340 + rise(.45f), ui::alpha(white, pop(.45f) * open));
       else {
@@ -3341,7 +3341,7 @@ static int auroraArtMain(void* data) {
 #include "progress_ui.hpp"
 #include "music_hub.hpp"
 
-// Prévia de "Informes de errores": a consola manda um informe limpo para o Tube360 Ultra, que devolve o código T360.
+// Prévia de relatórios: a consola envia dados limpos ao serviço configurado, que devolve um código de recebimento.
 static void reportsPreview(gfx::Gfx& g, bool on, float px, float py, float pw, float appear, uint64_t now, const char* caption, const char* name) {
   const float k = previewFrame(g, px, py, pw, appear, caption, name), a = appear;
   auto X = [&](float v) { return px + v * k; };
@@ -3542,7 +3542,7 @@ int run(int argc, char** argv) {
   if(startupTest && !std::strcmp(startupTest,"video"))return startup::fail(K::StartupVideo,"GPU initialization (fixture)");
 #endif
 #ifndef __XSDK__
-  if(startupTest && !std::strcmp(startupTest,"launch"))return startup::fail(K::StartupLaunch,"tube360.xex",K::StartupCopy);
+  if(startupTest && !std::strcmp(startupTest,"launch"))return startup::fail(K::StartupLaunch,"nexus.xex",K::StartupCopy);
   if(startupTest && !std::strcmp(startupTest,"timeout"))return startup::fail(K::StartupLaunch,tr(K::StartupTimeout));
 #endif
   boot_event("end","gpu.init","swapchain=%ux%u",g.extent.width,g.extent.height);
@@ -3621,7 +3621,7 @@ int run(int argc, char** argv) {
   SDL_Thread* nt = yt::worker(Worker::main, "navegação", &navWorker);
   MusicNavigation nav;
   LocalLibraryUI localUI(assets); nav.local=&localUI.library;
-  yearstats::Recorder yearRec; yearRec.dir = assets;  // tempo visto no ano, para "Tu año en Tube360"
+  yearstats::Recorder yearRec; yearRec.dir = assets;  // tempo visto no ano, para "Tu año en NEXUS"
   RecapView recap; uint64_t recapPromptAt = 0;
   auto recapYear = [&]() { const prog::Date d = prog::today(); return d.valid ? (d.m == 1 ? d.y - 1 : d.y) : 0; };
   auto openRecap = [&](uint64_t at) {
@@ -3972,7 +3972,6 @@ int run(int argc, char** argv) {
 #ifdef __XSDK__
   if (SDL_Thread* t = SDL_CreateThread(auroraArtMain, "aurora-art", new std::string(assets))) SDL_DetachThread(t);
 #endif
-  notices::UsbNotice usbNotice; usbNotice.sound = &uiSound; usbNotice.begin();  // aberto de um pendrive: pedir para copiar ao HD
   notices::CacheNotice cacheNotice; cacheNotice.sound = &uiSound;              // cache acima de 90%: oferecer esvaziar
   bool thanksNotesSaved = false;
   if ((settings.existed && settings.seenBuild < unsigned(updates::buildId)) || std::getenv("XT_THANKS")) {
@@ -4739,10 +4738,9 @@ int run(int argc, char** argv) {
       updates::Thanks::save(assets, updateUI.status.app); thanksNotesSaved = true;  // a janela de "obrigado" mostra depois do reinício
     }
     {
-      // Ordem na Home livre: aviso do USB, depois o "obrigado" da atualização, depois o do cache cheio.
+      // Ordem na Home livre: aviso de atualização, resumo anual e aviso de cache cheio.
       const bool homeFree = introMode != 1 && screen == HOME && !updateUI.open && !loginPanel && !logoutPanel && !accountsPanel;
-      if (usbNotice.pending && homeFree) usbNotice.show();
-      if (homeFree && !recap.open && !recap.prompt && !recapPromptAt && !usbNotice.pending && !usbNotice.open && !thanksUI.pending && !thanksUI.open && !progressUI.welcomePending && !progressUI.welcomeOpen && !progressUI.open) {
+      if (homeFree && !recap.open && !recap.prompt && !recapPromptAt && !thanksUI.pending && !thanksUI.open && !progressUI.welcomePending && !progressUI.welcomeOpen && !progressUI.open) {
         recapPromptAt = 1;  // uma vez por sessão: do 1 de dezembro ao 15 de janeiro, se houver dados e ainda não viu
         const prog::Date d = prog::today(); const int y = recapYear();
         if (y && (d.m == 12 || (d.m == 1 && d.d <= 15)) && !recapSeen(y)) {
@@ -4750,10 +4748,10 @@ int run(int argc, char** argv) {
           if (data.total >= 600 || std::getenv("XT_RECAP")) { recap.prompt = true; recapPromptAt = now; }
         }
       }
-      if (thanksUI.pending && introMode != 1 && screen == HOME && !updateUI.open && !usbNotice.pending && !usbNotice.open) thanksUI.show();
-      if (progressUI.welcomePending && homeFree && !recap.prompt && !recap.open && !usbNotice.pending && !usbNotice.open && !thanksUI.pending && !thanksUI.open) progressUI.showWelcome();
-      if (homeFree && !saverOn && !recap.prompt && !recap.open && !usbNotice.pending && !usbNotice.open && !thanksUI.pending && !thanksUI.open && !cacheNotice.open && progressUI.chestDue()) progressUI.showChest();
-      if (homeFree && !usbNotice.pending && !usbNotice.open && !thanksUI.pending && !thanksUI.open && !progressUI.welcomePending && !progressUI.welcomeOpen && cacheNotice.due(now))
+      if (thanksUI.pending && introMode != 1 && screen == HOME && !updateUI.open) thanksUI.show();
+      if (progressUI.welcomePending && homeFree && !recap.prompt && !recap.open && !thanksUI.pending && !thanksUI.open) progressUI.showWelcome();
+      if (homeFree && !saverOn && !recap.prompt && !recap.open && !thanksUI.pending && !thanksUI.open && !cacheNotice.open && progressUI.chestDue()) progressUI.showChest();
+      if (homeFree && !thanksUI.pending && !thanksUI.open && !progressUI.welcomePending && !progressUI.welcomeOpen && cacheNotice.due(now))
         cacheNotice.check(diskcache::thumbs.used() + diskcache::media.used(), thumbsCacheBytes + mediaCacheBytes);
       if (cacheNotice.clearRequested) {
         cacheNotice.clearRequested = false;
@@ -4782,7 +4780,7 @@ int run(int argc, char** argv) {
       if (progress.active && progress.accent == prog::ACCENT_RAINBOW && !ui::fxOff()) { const float h = float(std::fmod(now / 1000.0 * 0.04, 1.0)); ui::A1 = hsv(h, .85f, 1); ui::A2 = hsv(h + .12f, .7f, 1); }
       barSkin = progress.active ? progress.bar : 0;
       if (progressUI.loginRequested) { progressUI.loginRequested = false; progressUI.open = false; screen = SETTINGS; beginLogin(); }
-      progressUI.pump(screen != PLAYER && introMode != 1 && !usbNotice.open && !thanksUI.open && !progressUI.welcomeOpen && !progressUI.chestOpen, progressUI.chipVisible());
+      progressUI.pump(screen != PLAYER && introMode != 1 && !thanksUI.open && !progressUI.welcomeOpen && !progressUI.chestOpen, progressUI.chipVisible());
       progressUI.sync();
       progress.tick(now);
     }
@@ -5470,7 +5468,6 @@ int run(int argc, char** argv) {
       if (in.hit(Input::A)) { recap.prompt = false; markRecapSeen(recapYear()); openRecap(now); uiSound.play(uisound::SELECT); }
       else if (in.hit(Input::B) || in.hit(Input::BACK)) { recap.prompt = false; markRecapSeen(recapYear()); uiSound.play(uisound::BACK); }
       for (int b = 0; b < Input::N; ++b) in.fired[b] = false;
-    } else if (usbNotice.input(in)) {
     } else if (progressUI.welcomeInput(in)) {
     } else if (progressUI.chestInput(in)) {
     } else if (cacheNotice.input(in)) {
@@ -9670,12 +9667,12 @@ int run(int argc, char** argv) {
     thanksUI.draw(g,settings.lang);  // por cima de tudo menos da intro
     {
       const bool guideSpot = (screen == HOME || screen == SETTINGS || screen == SEARCH || screen == NAV) && introMode != 1 && !progressUI.welcomeOpen && !progressUI.open &&
-                             !usbNotice.open && !thanksUI.open && !cacheNotice.open && !updateUI.showing() && !quitPanel && !phonePanel && !loginPanel && !logoutPanel && !accountsPanel;
+                             !thanksUI.open && !cacheNotice.open && !updateUI.showing() && !quitPanel && !phonePanel && !loginPanel && !logoutPanel && !accountsPanel;
       progressUI.drawGuide(g, settings.lang, guideSpot);
       progressUI.drawLevelBanner(g, settings.lang, t);
       progressUI.drawToast(g, settings.lang, t);
     }
-    usbNotice.draw(g,settings.lang); cacheNotice.draw(g,settings.lang);
+    cacheNotice.draw(g,settings.lang);
     progressUI.drawWelcome(g, settings.lang, t);
     progressUI.drawGuestToast(g, settings.lang, t);
     progressUI.drawChest(g, settings.lang, t);
@@ -9810,7 +9807,7 @@ int run(int argc, char** argv) {
           nav.page().kind.c_str(), nav.page().sel, nav.page().channelSel, nav.page().zone, (unsigned)nav.pages.size(), railFocus, nav.page().shelf);
       quit = true;
     }
-    if (updateUI.closeRequested && !quit) {  // "Cerrar Tube360": avisa que é preciso abrir de novo e fecha sem relançar
+    if (updateUI.closeRequested && !quit) {  // "Exit NEXUS": avisa que é preciso abrir de novo e fecha sem relançar
       static uint64_t closeAt = 0;
       if (!closeAt) { closeAt = now; toast = tr(K::UpdateClosing); toastUntil = now + 5000; LOG("update: fechar pedido (o usuario reabre)"); }
       else if (now - closeAt > 2500) quit = true;

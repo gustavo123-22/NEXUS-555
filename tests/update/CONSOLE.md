@@ -25,7 +25,7 @@ Não é necessário subir outros processos nem usar o controle. O runner:
 
 1. Confere pacote, candidatos, capability `auto_file_trigger` e Aurora no USB.
 2. Sobe seu servidor TCP 8266 e receptor UDP 7466, guardando seus PIDs.
-3. Usa exclusivamente `Games\Tube360 Teste`. Se a pasta já existir, arquiva seus
+3. Usa exclusivamente `Games\NEXUS Teste`. Se a pasta já existir, arquiva seus
    logs antes de substituí-la. Tenta `Hdd1:`; somente erro 414 habilita `HDD:`.
 4. Instala N, fontes/licenças, `settings.txt` (`server=off`, `sound=tv`), `net_log.txt`
    e `update-auto.txt`. Relê os dois XEX por XBDM e confere SHA-256.
@@ -95,8 +95,8 @@ cmake -S client/x360 -B client/build-x360 '-DCMAKE_CXX_FLAGS=-mcpu=cell -fno-pic
 # depois rode o build Xbox público com seu ID/versão finais e APP_NAME correto
 ```
 
-Extraia `install/tube360-v0.3.2-f26-n-xbox360.zip`. Copie a pasta **Tube360 Teste**
-para `Hdd1:\Games\Tube360 Teste\`, mantendo `default.xex`, `tube360.xex` e fontes.
+Extraia `install/nexus-v0.3.2-f26-n-xbox360.zip`. Copie a pasta **NEXUS Teste**
+para `Hdd1:\Games\NEXUS Teste\`, mantendo `default.xex`, `nexus.xex` e fontes.
 Use uma pasta de teste limpa; não reutilize journals de uma prova anterior e não
 sobreponha o app normal. Abra o `default.xex` dessa pasta pelo gerenciador do Aurora:
 o title ID é igual ao normal, então não dependa de qual atalho o scan escolheu.
@@ -123,8 +123,8 @@ Para cancelar downloads mais demorados, aumente `--chunk-delay 0.1` no servidor.
 
 ## 0–2 min: entrada e cancelamento
 
-1. Abra `Tube360 Teste/default.xex`. `launcher.log`: `journal ausente`,
-   `tela gpu fechada status=0`, `caminho resolvido=game:\tube360.xex`,
+1. Abra `NEXUS Teste/default.xex`. `launcher.log`: `journal ausente`,
+   `tela gpu fechada status=0`, `caminho resolvido=game:\nexus.xex`,
    `launch chamada`. É esperado não haver `launch retorno` quando o handoff funciona.
 2. Espere quatro segundos, entre em **Configurações → Atualizações do app → A**.
    Veja instalada `0.3.2-f26-n · #2601`, candidata `0.3.2-f26-good`, tamanho e **A Atualizar**.
@@ -136,7 +136,7 @@ Para cancelar downloads mais demorados, aumente `--chunk-delay 0.1` no servidor.
 
 1. Volte à tela e aperte A. Aguarde **Atualização pronta**. UDP/`update.log`:
    `staged build=2602 sha256=...`. `update-app-state.json`: `phase=staged`, `highest=2602`.
-   O `tube360.xex` em execução ainda é N; o candidato está em `tube360.next.xex`.
+   O `nexus.xex` em execução ainda é N; o candidato está em `tube360.next.xex`.
 2. Saia normalmente para o Aurora e abra o mesmo `default.xex`.
    `launcher.log`: assinatura/journal válidos, progresso `hash bytes=...`,
    `prepare rename app -> previous`, `prepare rename next -> app`,

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Prova F26 por XBDM, sem controle: usa e limpa apenas Games/Tube360 Teste; nunca reinicia o console."""
+"""Prova F26 por XBDM, sem controle: usa e limpa apenas Games/NEXUS Teste; nunca reinicia o console."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -22,7 +22,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[2]
 TOOL = Path(os.environ.get('XBDM_TOOL', 'xbdm.py'))
 AURORA = r'Usb0:\Aurora\Aurora.xex'
-TEST_FOLDER = 'Tube360 Teste'
+TEST_FOLDER = 'NEXUS Teste'
 
 
 def remaining(deadline):
@@ -190,7 +190,7 @@ class Runner:
                     or doc['url'] != self.meta['base'] + label + '.xex' or not re.fullmatch(rb'[0-9a-f]{128}\n?', sig)):
                 raise ValueError('candidato/manifesto inconsistente: ' + label)
             self.payloads[label], self.documents[label], self.signatures[label], self.manifests[label] = payload, raw, sig, doc
-        for payload in [files['tube360.xex'], *self.payloads.values()]:
+        for payload in [files['nexus.xex'], *self.payloads.values()]:
             if key not in payload or b'TEST auto-download requested build=' not in payload:
                 raise ValueError('XEX sem chave/gatilho descartável')
         if key not in files['default.xex']:
@@ -338,7 +338,7 @@ class Runner:
             self.remote.cmd(f'mkdir name="{self.root}\\{directory.replace(chr(47), chr(92))}"', deadline)
         for name, data in self.files.items():
             self.remote.put(self.root + '\\' + name.replace('/', '\\'), data, deadline)
-        for name in ('default.xex', 'tube360.xex'):
+        for name in ('default.xex', 'nexus.xex'):
             if digest(self.remote.get(self.root + '\\' + name, deadline)) != digest(self.files[name]):
                 raise RuntimeError('leitura após put divergiu: ' + name)
         return f'sendfile OK para {len(self.files)} arquivos; getfile/SHA256 dos dois XEX = ZIP N; settings/net_log/update-auto gravados'
@@ -429,10 +429,10 @@ class Runner:
                         proof = e('TEST boot confirmation intentionally withheld build=2603')
                 elif phase == 'rollback':
                     if self.journal(current, 'rollback', 'fail') and e('TEST app started build=2602') and e('TEST boot healthy build=2602'):
-                        proof = e('rollback fim: ' + 'tube360.xex')
+                        proof = e('rollback fim: ' + 'nexus.xex')
                 if proof:
                     target = {'good-confirmed': 'good', 'fail-unconfirmed': 'fail', 'rollback': 'good'}.get(phase)
-                    if target and digest(self.remote.get(self.root + '\\tube360.xex', deadline)) != self.manifests[target]['sha256']:
+                    if target and digest(self.remote.get(self.root + '\\nexus.xex', deadline)) != self.manifests[target]['sha256']:
                         raise RuntimeError('XEX instalado diverge do hash de ' + target)
                     self.snapshot(phase, deadline, strict=False)
                     state = current['journal']

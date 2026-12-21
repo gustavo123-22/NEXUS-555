@@ -54,7 +54,7 @@ def clean_xex(build, converter, app_name, stem="tube360"):
         if section[2] & 4 and elf[offset:offset + size] != sanitized[offset:offset + size]:
             raise ValueError("Path replacement would alter an executable section")
     read_file(converter)
-    with tempfile.TemporaryDirectory(prefix="tube360-package-") as directory:
+    with tempfile.TemporaryDirectory(prefix="nexus-package-") as directory:
         stage = Path(directory)
         command = [sys.executable, str(converter), "--title-id", "0x58545542",
                    "--title-name", app_name, "--version", "1.0.0.0",
@@ -125,7 +125,7 @@ def main():
         files["licenses/" + name] = read_file(ROOT / source)
     # SDL's notice is in its matching source checkout, located via its build cache.
     title = re.search(r"^APP_NAME:[^=]+=(.+)$", cache, re.M)
-    app_name = args.app_name or (title[1] if title else "Tube360")
+    app_name = args.app_name or (title[1] if title else "NEXUS")
     match = re.search(r"^SDL3_DIR:[^=]+=(.+)$", cache, re.M)
     if not match:
         raise ValueError("SDL3_DIR is missing from the Xbox CMake cache")
@@ -146,18 +146,18 @@ def main():
     launcher, launcher_original, launcher_replacements = clean_xex(
         args.build_dir, args.xex_converter, app_name, "tube360-launcher")
     # O cache pode estar OFF com um XEX antigo: conferir também os bytes que sairão no pacote.
-    for name, data in (("tube360.xex", executable), ("default.xex", launcher)):
+    for name, data in (("nexus.xex", executable), ("default.xex", launcher)):
         for marker in BENCHMARK_MARKERS:
             if marker in data:
                 raise ValueError(f"{name}: benchmark/mute marker {marker.decode()!r}")
-    # Tube360 Ultra: regras com a chave do projeto original (só no app); versões do app com a chave do fork (app e launcher).
+    # Regras upstream usam a chave do projeto-base; atualizações NEXUS usam a chave do fork (app e launcher).
     keys = read_file(ROOT / "client/src/update/public_key.hpp")
     production_key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"', keys)[1]
     app_key = re.search(rb'appKeyHex = "([0-9a-f]{64})"', keys)[1]
     if not args.test_package and (production_key not in executable or app_key not in executable or app_key not in launcher):
         raise ValueError("Public app must embed the rules and app keys, and the launcher the app key")
     files["default.xex"] = launcher
-    files["tube360.xex"] = executable
+    files["nexus.xex"] = executable
     # Carátula, fondo, banner e ícone para o Aurora (o ícone também vai dentro dos XEX).
     for art in sorted((ROOT / "client/x360/aurora").glob("*.png")):
         files["aurora-assets/" + art.name] = read_file(art)
@@ -166,36 +166,36 @@ def main():
         "ES: El icono y el nombre ya van dentro de default.xex: Aurora y FSD los muestran solos.\n"
         "Para ver tambien la caratula, el fondo y el banner como en un juego:\n"
         "  1. En el PC abre Aurora Asset Editor y conectalo por FTP a la consola (Aurora con FTP activado).\n"
-        "  2. Busca NEXUS (Title ID 58545542; mismo ID heredado de Tube360).\n"
+        "  2. Busca NEXUS (Title ID 58545542; mismo ID heredado de la base).\n"
         "  3. Carga boxart-900x600.png (caratula), background-1280x720.png (fondo),\n"
         "     banner-420x96.png (banner) e icon-64x64.png (icono) y guarda/sube los cambios.\n"
         "  Si no ves el icono nuevo, vuelve a escanear la carpeta en Aurora.\n\n"
         "EN: The icon and name are already inside default.xex; Aurora and FSD show them on their own.\n"
         "For the cover, background and banner: open Aurora Asset Editor on a PC, connect to the console over FTP,\n"
-        "pick NEXUS (Title ID 58545542, inherited from Tube360), load the PNG files and save/upload them.\n"
+        "pick NEXUS (Title ID 58545542, inherited from the base client), load the PNG files and save/upload them.\n"
         "This folder is optional: the app does not use it.\n"
     ).encode()
     files["START-HERE.txt"] = (
         f"NEXUS {args.version} - Xbox 360\n\n"
         "EN: Copy this entire NEXUS folder to writable Xbox storage. Open default.xex with Aurora, FSD or XeXMenu.\n"
-        "Keep default.xex (launcher), tube360.xex (app), all eight fonts and the other files together.\n"
-        "Back up an existing Tube360 folder first. NEXUS currently shares its inherited Title ID (58545542),\n"
+        "Keep default.xex (launcher), nexus.xex (app), all eight fonts and the other files together.\n"
+        "Back up the existing installation first. NEXUS currently shares its inherited Title ID (58545542),\n"
         "so Aurora may show it as the same title; do not expect side-by-side installation.\n"
         "NEXUS app-binary auto-updates are disabled until a NEXUS-signed release manifest is configured.\n"
         "YouTube rule updates still use the upstream rule source. Replace BOTH XEX files together when testing a new build.\n"
         "PRIVACY: Error reports are OFF by default in NEXUS. If enabled in Settings, sanitized diagnostics\n"
-        "are sent to the upstream Tube360 Ultra service; review docs/PRIVACY.md before enabling.\n"
+        "are sent to the configured upstream report service; review docs/PRIVACY.md before enabling.\n"
         "Reports exclude IPs, video IDs, Cast names and tokens. Keep them disabled with Settings > Error reports or create\n"
         "no-error-reports.txt beside default.xex before launching. Details: docs/PRIVACY.md.\n"
         "Nest and TV-code login/Cast features remain inherited from the community base.\n\n"
         "PT: Copie esta pasta NEXUS inteira para o armazenamento gravavel do Xbox. Abra default.xex no Aurora/FSD/XeXMenu.\n"
-        "Mantenha default.xex (lancador), tube360.xex (app), as oito fontes e os demais arquivos juntos.\n"
-        "Faca backup de uma pasta Tube360 existente. O NEXUS ainda compartilha o Title ID herdado (58545542),\n"
+        "Mantenha default.xex (lancador), nexus.xex (app), as oito fontes e os demais arquivos juntos.\n"
+        "Faca backup da instalacao existente. O NEXUS ainda compartilha o Title ID herdado (58545542),\n"
         "entao o Aurora pode identifica-lo como o mesmo titulo; nao conte com instalacao lado a lado.\n"
         "As atualizacoes automaticas do binario NEXUS estao desligadas ate configurar um manifesto assinado pelo NEXUS.\n"
         "As regras do YouTube continuam usando a origem upstream. Ao testar outro build, substitua OS DOIS XEX juntos.\n"
         "PRIVACIDADE: Relatorios de erro DESLIGADOS por padrao no NEXUS. Se ativados em Configuracoes,\n"
-        "diagnosticos limpos sao enviados ao servico upstream do Tube360 Ultra; leia docs/PRIVACY.md antes.\n"
+        "diagnosticos limpos sao enviados ao servico upstream configurado; leia docs/PRIVACY.md antes.\n"
         "Nao incluem IPs, IDs de video, nomes Cast ou tokens. Mantenha desligado em Relatorios de erro ou crie\n"
         "no-error-reports.txt junto do default.xex antes de abrir. Detalhes: docs/PRIVACY.md.\n"
         "Nest e login/Cast por codigo de TV continuam herdados da base comunitaria.\n\n"
@@ -203,7 +203,7 @@ def main():
         "Keep LICENSE and THIRD_PARTY notices with redistributed copies.\n"
     ).encode()
     if args.test_package:
-        files["TEST-ONLY.txt"] = b"Disposable signing key and LAN HTTP. Never publish or copy over your normal Tube360 folder.\n"
+        files["TEST-ONLY.txt"] = b"Disposable signing key and LAN HTTP. Never publish or copy over your normal NEXUS folder.\n"
     try:
         revision = subprocess.check_output(["git", "-C", str(ROOT), "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL).strip()
         source_dirty = bool(subprocess.check_output(["git", "-C", str(ROOT), "status", "--porcelain"], stderr=subprocess.DEVNULL))
@@ -226,11 +226,11 @@ def main():
             raise ValueError(f"Private home path or 192.168 address found in package member: {name}")
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    for name, data in (("tube360.xex", executable),):
+    for name, data in (("nexus.xex", executable),):
         (args.output_dir / name).write_bytes(data)
         (args.output_dir / (name + ".sha256")).write_text(f"{digest(data)}  {name}\n")
     folder_name = "NEXUS Teste" if args.test_package else "NEXUS"
-    output = args.output_dir / f"tube360-v{args.version}-xbox360.zip"
+    output = args.output_dir / f"nexus-v{args.version}-xbox360.zip"
     fd, temporary = tempfile.mkstemp(prefix=output.name + ".", dir=args.output_dir)
     try:
         with os.fdopen(fd, "wb") as stream:
@@ -249,7 +249,7 @@ def main():
     if not sevenzip:
         raise ValueError("7z or 7zz is required to create the matching .7z archive")
     seven = output.with_suffix(".7z")
-    with tempfile.TemporaryDirectory(prefix="tube360-archive-", dir=args.output_dir.resolve()) as directory:
+    with tempfile.TemporaryDirectory(prefix="nexus-archive-", dir=args.output_dir.resolve()) as directory:
         stage = Path(directory)
         for name, data in sorted(files.items()):
             target = stage / folder_name / name

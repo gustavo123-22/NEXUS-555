@@ -54,7 +54,7 @@ namespace yt {
 struct ReportTransport:Transport {
     Response request(const string&,const string&,bool) override {return {};}
     Response send(const Request& r) override {
-        assert(r.url=="https://tube360-rank.tube360ultra.workers.dev/v1/report" && r.agent=="Tube360/1.0");
+        assert(r.url=="https://tube360-rank.tube360ultra.workers.dev/v1/report" && r.agent=="NEXUS/1.0");
         assert(r.timeoutMs==1500 && r.connectTimeoutMs==1000 && r.maxBytes==1024);
         const char* mode=std::getenv("SDK_REPORT");
         if(mode && !std::strcmp(mode,"dns-hang")){timespec delay{10,0};nanosleep(&delay,nullptr);return {};}
@@ -99,7 +99,9 @@ NTSTATUS xsdk_thread_sleep(uint32_t ms){slept=ms;return 0;}
 void XamLoaderTerminateTitle(){assert(!gpu && !present && !text && slept==20000);mark("terminated.txt","deadline 20000");std::_Exit(124);}
 int xsdk_launch(const char* path,const void*,size_t){
     assert(!gpu && !present && !text && deadline);
-    assert(!std::strcmp(path,"game:\\tube360.xex"));
+    const char* legacy=std::getenv("SDK_EXPECT_LEGACY");
+    const char* expected=legacy && *legacy?"game:\\tube360.xex":"game:\\nexus.xex";
+    assert(!std::strcmp(path,expected));
     mark("launched.txt",path);
     if(mode("hang"))deadline(deadlineData);
     errno=ENOEXEC;return -1;
@@ -125,23 +127,30 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
                     '-o', str(binary)], check=True)
     cases = [('pt', '', 'abrindo'), ('en', '', 'opening'), ('es', '', 'abriendo')]
     cases += [('pt', fail, '') for fail in ('gpu', 'present', 'text', 'begin', 'wait', 'close', 'thread', 'hang')]
+    cases += [('pt', 'legacy', '')]
     for index, (lang, fail, label) in enumerate(cases):
         folder = base / str(index)
         folder.mkdir()
         (folder / 'settings.txt').write_text('lang=' + lang + '\n')
-        (folder / 'tube360.xex').write_bytes(b'XEX2simulated')
+        if fail == 'legacy':
+            (folder / 'tube360.xex').write_bytes(b'XEX2legacy')
+        else:
+            (folder / 'nexus.xex').write_bytes(b'XEX2nexus')
+            (folder / 'tube360.xex').write_bytes(b'XEX2legacy')
         for weight in ('300','400','600','700'):
             (folder / f'inter-{weight}.ttf').write_bytes(b'\0\1\0\0')
         (folder / 'default.log').write_text('app sentinel')
-        result = subprocess.run([str(binary)], cwd=folder, env={**os.environ, 'SDK_FAIL': fail}, timeout=4)
+        result = subprocess.run([str(binary)], cwd=folder, env={**os.environ, 'SDK_FAIL': fail,
+                                      'SDK_EXPECT_LEGACY': '1' if fail == 'legacy' else ''}, timeout=4)
         assert result.returncode == 1, (fail, result.returncode)
         log = (folder / 'launcher.log').read_text()
         sdk = (folder / 'sdk.log').read_text()
         assert all(line in sdk for line in log.splitlines()), 'all launcher events must reach SDK network logger'
         assert (folder/'startup.log').exists(), 'failure remains visible and persists until B'
         assert (folder / 'default.log').read_text() == 'app sentinel'
-        if not fail or fail == 'hang':
-            assert (folder / 'launched.txt').read_text().strip() == r'game:\tube360.xex'
+        if not fail or fail in ('hang', 'legacy'):
+            expected = r'game:\tube360.xex' if fail == 'legacy' else r'game:\nexus.xex'
+            assert (folder / 'launched.txt').read_text().strip() == expected
         else:
             assert not (folder / 'launched.txt').exists(), fail
         if label:
@@ -156,7 +165,8 @@ with tempfile.TemporaryDirectory(prefix='tube360-launcher-sdk-') as temp:
     report_modes = ('receipt','dns-hang','slow','offline','garbage','huge-code','control-code','opt-out','settings-opt-out')
     for mode in report_modes:
         folder=base/('report-'+mode);folder.mkdir()
-        (folder/'tube360.xex').write_bytes(b'XEX2simulated')
+        (folder/'nexus.xex').write_bytes(b'XEX2nexus')
+        (folder/'tube360.xex').write_bytes(b'XEX2legacy')
         (folder/'session.txt').write_text('open\n')
         (folder/'boot-app.log').write_text('boot app error gpu.fence status=dead\n')
         if mode=='opt-out':(folder/'no-error-reports.txt').touch()

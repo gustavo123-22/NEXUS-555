@@ -1,4 +1,4 @@
-// Renderizador 2D do Tube360 em Vulkan 1.0: retângulos arredondados, imagens, texto e o quadro do vídeo (YUV).
+// Renderizador 2D do NEXUS em Vulkan 1.0: retângulos arredondados, imagens, texto e o quadro do vídeo (YUV).
 // O mesmo código no Fedora (Mesa + janela do SDL) e no 360 (vulkan4xenon, VK_KHR_display). Só 2D: sem profundidade
 // e sem pós-processamento.
 #pragma once
@@ -445,7 +445,7 @@ inline bool loadArabic(Gfx& g) {
     auto& data=files[file];
     if (data.empty()) {
       FILE* f=std::fopen((g.fontDir+file).c_str(),"rb");
-      if (!f) { stbtt_PackEnd(&pc); LOG("Arabic font missing: %s. Copy all inter-*.ttf and noto-sans-arabic-*.ttf beside default.xex and tube360.xex.",file.c_str()); return false; }
+      if (!f) { stbtt_PackEnd(&pc); LOG("Arabic font missing: %s. Copy all inter-*.ttf and noto-sans-arabic-*.ttf beside default.xex and nexus.xex.",file.c_str()); return false; }
       std::fseek(f,0,SEEK_END); long n=std::ftell(f); std::fseek(f,0,SEEK_SET);
       if (n<=0 || n>4*1024*1024) { std::fclose(f); stbtt_PackEnd(&pc); return false; }
       data.resize((size_t)n); size_t got=std::fread(data.data(),1,data.size(),f); std::fclose(f);

@@ -29,8 +29,8 @@ private_path = kit / 'private/disposable-ed25519.pem'
 private_pem = private_path.read_bytes()
 private_seed = subprocess.check_output(['openssl', 'pkey', '-in', str(private_path), '-outform', 'DER'])[-32:]
 with zipfile.ZipFile(archive) as zipped:
-    installed = zipped.read('Tube360 Teste/tube360.xex')
-    launcher = zipped.read('Tube360 Teste/default.xex')
+    installed = zipped.read('NEXUS Teste/nexus.xex')
+    launcher = zipped.read('NEXUS Teste/default.xex')
 for binary in (installed, launcher, *(f.read_bytes() for f in (kit / 'public').glob('*.xex'))):
     # O parser PEM do mbedTLS contém o rótulo genérico; a prova procura a chave real da bancada.
     assert public_key in binary and private_pem not in binary and private_seed not in binary
@@ -57,7 +57,7 @@ with tempfile.TemporaryDirectory(prefix='tube360-real-kit-') as temporary:
                     '-DTUBE360_UPDATE_TEST_CONFIG="' + str(kit / 'private/test-config.hpp') + '"',
                     str(ROOT / 'tests/update/kit.cpp'), str(ROOT / 'client/src/update/common.cpp'),
                     str(ROOT / 'client/src/update/app.cpp'), *libs, '-o', str(executable)], check=True)
-    (folder / 'tube360.xex').write_bytes(installed)
+    (folder / 'nexus.xex').write_bytes(installed)
     subprocess.run([str(executable), str(kit / 'public'), str(folder)], check=True)
 print('PASS test trust/version/failure isolation: production key unchanged, test key in all four XEX, failure hook only in failure candidate')
 spec = importlib.util.spec_from_file_location('console_kit', ROOT / 'tests/update/console-kit.py')

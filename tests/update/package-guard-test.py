@@ -41,7 +41,7 @@ with zipfile.ZipFile(a.public_zip) as archive:
     files = {name.split('/', 1)[1]: archive.read(name) for name in archive.namelist()}
 version = json.loads(files['manifest.json'])['version']
 verify(a.public_zip.resolve(), label='real public')
-with tempfile.TemporaryDirectory(prefix='tube360-package-guard-') as temporary:
+with tempfile.TemporaryDirectory(prefix='nexus-package-guard-') as temporary:
     base = Path(temporary)
     build = base/'build'
     build.mkdir()
@@ -63,14 +63,14 @@ with tempfile.TemporaryDirectory(prefix='tube360-package-guard-') as temporary:
         (build/'tube360.xex').write_bytes(app)
         (build/'tube360-launcher.xex').write_bytes(launcher)
 
-    app, launcher = files['tube360.xex'], files['default.xex']
+    app, launcher = files['nexus.xex'], files['default.xex']
     with zipfile.ZipFile(a.benchmark_zip) as archive:
         benchmark = {name.split('/', 1)[1]: archive.read(name) for name in archive.namelist()}
-    stage(benchmark['tube360.xex'], benchmark['default.xex'])
+    stage(benchmark['nexus.xex'], benchmark['default.xex'])
     package(build, 'real F40/stale OFF cache', 'benchmark/mute marker')
     stage(app, launcher)
     package(build, 'public XEX/OFF')
-    verify(output/f'tube360-v{version}-xbox360.zip', label='repackaged public')
+    verify(output/f'nexus-v{version}-xbox360.zip', label='repackaged public')
     for option in ('TUBE360_F33_BENCH', 'TUBE360_F40_BENCH'):
         stage(app, launcher, cache.replace(f'{option}:BOOL=OFF', f'{option}:BOOL=ON'))
         package(build, option, option)
@@ -82,18 +82,18 @@ with tempfile.TemporaryDirectory(prefix='tube360-package-guard-') as temporary:
         changed[name] = data
         manifest = json.loads(changed['manifest.json'])
         manifest['files'][name] = hashlib.sha256(data).hexdigest()
-        field = 'packaged_xex_sha256' if name == 'tube360.xex' else 'packaged_launcher_sha256'
+        field = 'packaged_xex_sha256' if name == 'nexus.xex' else 'packaged_launcher_sha256'
         manifest[field] = hashlib.sha256(data).hexdigest()
         changed['manifest.json'] = json.dumps(manifest).encode()
         with zipfile.ZipFile(mutant, 'w') as archive:
             for member, content in changed.items():
-                archive.writestr('Tube360/' + member, content)
-        (base/'tube360.xex').write_bytes(changed['tube360.xex'])
+                archive.writestr('NEXUS/' + member, content)
+        (base/'nexus.xex').write_bytes(changed['nexus.xex'])
 
-    for name in ('tube360.xex', 'default.xex'):
+    for name in ('nexus.xex', 'default.xex'):
         for marker in (b'f40-playback.txt', b'f33-playback.txt', b'F40 APP', b'mudo.txt', b'bancada: mudo'):
             data = files[name] + b'\0' + marker
-            stage(data if name == 'tube360.xex' else app, data if name == 'default.xex' else launcher)
+            stage(data if name == 'nexus.xex' else app, data if name == 'default.xex' else launcher)
             package(build, name + '/' + marker.decode(), 'benchmark/mute marker')
             mutated_archive(name, data)
             verify(mutant, label=name + '/' + marker.decode(), reject='benchmark/mute marker')
@@ -101,12 +101,12 @@ with tempfile.TemporaryDirectory(prefix='tube360-package-guard-') as temporary:
     keys = (ROOT/'client/src/update/public_key.hpp').read_bytes()
     rules_key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"', keys)[1]
     app_key = re.search(rb'appKeyHex = "([0-9a-f]{64})"', keys)[1]
-    for name, key, label in (('tube360.xex', rules_key, 'rules'),
-                             ('tube360.xex', app_key, 'app'),
+    for name, key, label in (('nexus.xex', rules_key, 'rules'),
+                             ('nexus.xex', app_key, 'app'),
                              ('default.xex', app_key, 'app')):
         assert key in files[name]
         data = files[name].replace(key, b'0'*64)
-        stage(data if name == 'tube360.xex' else app, data if name == 'default.xex' else launcher)
+        stage(data if name == 'nexus.xex' else app, data if name == 'default.xex' else launcher)
         package(build, name + '/wrong ' + label + ' key', 'Public app must embed')
         mutated_archive(name, data)
         verify(mutant, label=name + '/wrong ' + label + ' key', reject=label + ' public key')
