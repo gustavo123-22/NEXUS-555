@@ -72,9 +72,9 @@ class Model:
         self.kit, self.installed, self.fault, self.alias = kit, installed, fault, alias
         self.lock, self.stop = threading.RLock(), threading.Event()
         self.files = {self.norm(r'Usb0:\Aurora\Aurora.xex'): b'XEX2fake Aurora',
-                      self.norm(r'HDD:\Games\Tube360\sentinel.txt'): b'DO NOT TOUCH NORMAL INSTALL'}
-        self.dirs = {self.norm(r'Usb0:\Aurora'), self.norm(r'HDD:\Games'), self.norm(r'HDD:\Games\Tube360')}
-        self.root = self.norm(r'HDD:\Games\Tube360 Teste')
+                      self.norm(r'HDD:\Games\NEXUS\sentinel.txt'): b'DO NOT TOUCH NORMAL INSTALL'}
+        self.dirs = {self.norm(r'Usb0:\Aurora'), self.norm(r'HDD:\Games'), self.norm(r'HDD:\Games\NEXUS')}
+        self.root = self.norm(r'HDD:\Games\NEXUS Teste')
         self.commands, self.runs, self.workers, self.errors = [], [], [], []
         self.title, self.generation, self.sequence = 'aurora', 0, 0
         if existing:

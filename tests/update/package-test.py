@@ -38,16 +38,18 @@ assert files['nexus.xex'] == (a.zip.parent / 'nexus.xex').read_bytes()
 assert manifest['packaged_xex_sha256'] == hashlib.sha256(files['nexus.xex']).hexdigest()
 assert manifest['packaged_launcher_sha256'] == hashlib.sha256(files['default.xex']).hexdigest()
 assert ('TEST-ONLY.txt' in files) == a.test
+root = Path(__file__).resolve().parents[2]
+assert files['intro-1.mpg'] == (root / 'client/assets/intro-1.mpg').read_bytes()
+assert not any(f'intro-{number}.mpg' in files for number in range(2, 9))
 assert (b'TUBE360-DISPOSABLE-UPDATE-TEST' in files['nexus.xex']) == a.test
 for name in ('default.xex', 'nexus.xex'):
     for marker in (b'f40-playback.txt', b'f33-playback.txt', b'F40 APP', b'mudo.txt', b'bancada: mudo'):
         assert marker not in files[name], f'{name}: benchmark/mute marker {marker.decode()!r}'
 if not a.test:
-    root = Path(__file__).resolve().parents[2]
     keys = (root / 'client/src/update/public_key.hpp').read_bytes()
     rules_key = re.search(rb'publicKeyHex = "([0-9a-f]{64})"', keys)[1]
     app_key = re.search(rb'appKeyHex = "([0-9a-f]{64})"', keys)[1]
-    assert rules_key in files['nexus.xex'], 'tube360.xex: missing rules public key'
+    assert rules_key in files['nexus.xex'], 'nexus.xex: missing rules public key'
     for name in ('default.xex', 'nexus.xex'):
         assert app_key in files[name], f'{name}: missing app public key'
 for weight in (300, 400, 600, 700):
