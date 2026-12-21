@@ -70,22 +70,24 @@ bool AppUpdate::stage(const string& raw,const string& signature,string& error) {
     if(!save()){bytes=ob;sig=os;phase=op;highest=oh;error="disk";return false;}
     error.clear();return true;
 }
-bool AppUpdate::restore(string& error) {
+bool AppUpdate::restore(string& error,const string& targetPath) {
     if(trace)trace("rollback inicio");
     phase="rollback";if(!save()){error="journal";return false;}
+    const auto target=targetPath.empty()?executable():targetPath;
     auto backup=dir+"tube360.previous.xex";
     if(exists(backup)) {
         if(exists(dir+"tube360.failed.xex") && std::remove((dir+"tube360.failed.xex").c_str())){error="remove_failed";return false;}
-        if(exists(executable()) && std::rename(executable().c_str(),(dir+"tube360.failed.xex").c_str())){error="move_failed";return false;}
-        if(std::rename(backup.c_str(),executable().c_str())){error="restore";return false;}
+        if(exists(target) && std::rename(target.c_str(),(dir+"tube360.failed.xex").c_str())){error="move_failed";return false;}
+        if(std::rename(backup.c_str(),target.c_str())){error="restore";return false;}
     }
-    if(!exists(executable())){error="missing_backup";return false;}
-    if(trace)trace("rollback fim: "+executable());
+    if(!exists(target)){error="missing_backup";return false;}
+    if(trace)trace("rollback fim: "+target);
     error.clear();return true;
 }
 string AppUpdate::prepare(string& error) {
     if(trace)trace("prepare inicio fase="+(phase.empty()?string("initial"):phase));
     error.clear();
+    const auto target=executable();
     if(!valid){
         // Journal ilegível não pode impedir a abertura da reserva já instalada, nem promover .next.
         auto backup=dir+"tube360.previous.xex";
@@ -93,16 +95,16 @@ string AppUpdate::prepare(string& error) {
         if(exists(executable()))return executable();
         error="state";return {};
     }
-    if(phase=="trial" || phase=="rollback")return restore(error)?executable():"";
+    if(phase=="trial" || phase=="rollback")return restore(error,target)?executable():"";
     if(phase=="staged" || phase=="swapping") {
         bool checked=false;
         Manifest m;if(!verify(bytes,sig,key) || !decodeManifest(bytes,m)){error="signature";return {};}
         auto backup=dir+"tube360.previous.xex";
         if(phase=="staged") {
-            if(!exists(executable())){error="missing_app";return {};}
+            if(!exists(target)){error="missing_app";return {};}
             if(!checkPending(m)){
                 phase="good";if(!save()){error="journal";return {};}
-                std::remove(pending().c_str());error="pending";return executable();
+                std::remove(pending().c_str());error="pending";return target;
             }
             checked=true;
             if(exists(backup) && std::remove(backup.c_str())){error="backup";return {};}
@@ -113,13 +115,13 @@ string AppUpdate::prepare(string& error) {
             if(!checked && !checkPending(m)){error="hash";return exists(backup) && restore(error)?executable():"";}
             if(!exists(backup)) {
                 if(trace)trace("prepare rename app -> previous");
-                if(std::rename(executable().c_str(),backup.c_str())){error="backup";return {};}
-            } else if(exists(executable())) {error="ambiguous_swap";return {};}
+                if(std::rename(target.c_str(),backup.c_str())){error="backup";return {};}
+            } else if(exists(target)) {error="ambiguous_swap";return {};}
             if(trace)trace("prepare rename next -> app");
-            if(std::rename(pending().c_str(),executable().c_str())){restore(error);return error.empty()?executable():"";}
+            if(std::rename(pending().c_str(),target.c_str())){restore(error,target);return error.empty()?target:"";}
         }
-        if(!exists(backup) || fileHash(executable(),trace)!=m.hash){error="swap_hash";return restore(error)?executable():"";}
-        phase="trial";if(!save()){restore(error);return error.empty()?executable():"";}
+        if(!exists(backup) || fileHash(target,trace)!=m.hash){error="swap_hash";return restore(error,target)?target:"";}
+        phase="trial";if(!save()){restore(error,target);return error.empty()?target:"";}
     }
     if(!exists(executable())){error="missing_app";return {};}
     return executable();

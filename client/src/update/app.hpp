@@ -30,7 +30,7 @@ class AppUpdate {
     bool valid=true;
     bool save();
     bool checkPending(const Manifest&);
-    bool restore(string&);
+    bool restore(string&,const string& target = {});
 public:
     AppUpdate(string directory,string publicKey,Trace observer = {});
     string pending() const {return dir+"tube360.next.xex";}
