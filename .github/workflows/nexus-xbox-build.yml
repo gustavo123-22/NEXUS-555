@@ -13,7 +13,7 @@ jobs:
       run:
         shell: bash
     env:
-      TUBE360_VERSION: 0.4.0-nexus.1
+      TUBE360_VERSION: 0.4.0-nexus.2
       TUBE360_BUILD_ID: ${{ github.run_number }}
       APP_NAME: NEXUS
     steps:
@@ -26,7 +26,7 @@ jobs:
         run: |
           mkdir -p out
           python3 tools/package-xbox.py --version "$TUBE360_VERSION" --app-name NEXUS --output-dir out
-          python3 tests/update/package-test.py "out/tube360-v${TUBE360_VERSION}-xbox360.zip"
+          python3 tests/update/package-test.py "out/nexus-v${TUBE360_VERSION}-xbox360.zip"
           (cd out && sha256sum *.zip *.7z *.xex > SHA256SUMS)
           (cd out && sha256sum -c SHA256SUMS)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
